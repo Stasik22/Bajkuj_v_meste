@@ -22,11 +22,11 @@ router = APIRouter(prefix="/auth", tags=["Účet"])
 EMAIL_TAKEN = "Účet s týmto e-mailom už existuje. Prihláste sa."
 
 
-def _set_session(response: Response, user: User, remember: bool) -> None:
+def set_session(response: Response, user: User, remember: bool) -> None:
     """Prihlási používateľa: pošle prehliadaču cookie s podpísaným tokenom."""
     response.set_cookie(
         COOKIE_NAME,
-        create_token(user.id),
+        create_token(user.id, user.password_hash),
         # S „Zapamätať" cookie prežije zatvorenie prehliadača, inak zanikne s ním
         max_age=int(timedelta(days=settings.session_days).total_seconds()) if remember else None,
         httponly=True,  # JavaScript na stránke k cookie nemá prístup
@@ -59,7 +59,7 @@ def register(data: RegisterIn, db: DB, response: Response) -> User:
     except IntegrityError:  # dve registrácie s rovnakým e-mailom v tej istej chvíli
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, EMAIL_TAKEN)
-    _set_session(response, user, remember=False)
+    set_session(response, user, remember=False)
     return user
 
 
@@ -84,7 +84,7 @@ def login(data: LoginIn, db: DB, request: Request, response: Response) -> User:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Nesprávny e-mail alebo heslo.")
 
     login_limiter.reset(key)
-    _set_session(response, user, data.remember)
+    set_session(response, user, data.remember)
     return user
 
 
