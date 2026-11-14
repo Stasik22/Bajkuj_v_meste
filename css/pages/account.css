@@ -1,0 +1,797 @@
+/* =========================================================
+   Môj účet – Prehľad, Profil, Prenájmy, Platby, Dokumenty, Notifikácie
+   ========================================================= */
+
+/* Veľkosť ikon v tejto časti (predvolene 24 px) */
+.notif__icon .icon,
+.pay-due__icon .icon,
+.saved-card__icon .icon,
+.request__icon .icon,
+.doc-item__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-head__title {
+  font: var(--type-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+.page-head__lead {
+  color: var(--text-secondary);
+}
+
+.acc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.acc-card > .badge {
+  align-self: flex-start;
+}
+
+.acc-card:focus {
+  outline: none;
+}
+
+.kv__value.is-placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ---------- Prehľad: rozloženie ---------- */
+.dash-row {
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.dash-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dash-row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.dash-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Karta – Aktívny prenájom */
+.rental-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border-radius: 24px;
+}
+
+.rental-card__days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.rental-card__num {
+  font: var(--type-display-l);
+  letter-spacing: var(--ls-display-l);
+  color: var(--bg-accent);
+}
+
+.rental-card__unit {
+  font: var(--type-body-m-strong);
+}
+
+.rental-card__meta {
+  font: var(--type-body-s);
+  color: var(--text-disabled);
+}
+
+.rental-card :focus-visible {
+  outline-color: var(--bg-accent);
+}
+
+/* Žiadosti */
+.request {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.request__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 12px;
+}
+
+.request__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.request__title {
+  font: var(--type-body-m-strong);
+}
+
+.request__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.request__link:hover {
+  text-decoration-color: currentColor;
+}
+
+.request__meta {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Položka notifikácie ---------- */
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notif {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+}
+
+.notif--unread {
+  background-color: var(--bg-accent-soft);
+}
+
+.notif__dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 8px;
+  height: 40px;
+}
+
+.notif--unread .notif__dot::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--status-danger-fg);
+  border-radius: 999px;
+}
+
+.notif__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--status-warning-bg);
+  border-radius: 999px;
+}
+
+.notif__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.notif__title {
+  font: var(--type-body-m-strong);
+}
+
+.notif__desc {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.notif__time {
+  flex-shrink: 0;
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* ---------- Profil ---------- */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.profile-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-block: 12px; /* návrh: pravý stĺpec je posunutý o 12 px */
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-fs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-fs legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 16px;
+  font: var(--type-h4);
+}
+
+.profile-fs legend + * {
+  clear: both;
+}
+
+.profile-pass {
+  align-self: flex-start;
+}
+
+/* Návrh: karta „Osobné údaje" má zvislé odsadenie 12 px */
+.profile-grid > .acc-card {
+  padding-block: 12px;
+}
+
+/* ---------- Moje prenájmy ---------- */
+.section-label {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.active-rental {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 24px;
+}
+
+.active-rental__bike {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.photo-slot {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 96px;
+  height: 80px;
+  font: var(--type-caption);
+  color: var(--text-accent-strong);
+  background-color: var(--bg-accent-soft);
+  border: 2px dashed var(--border-accent);
+  border-radius: 16px;
+}
+
+.photo-slot .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.active-rental__name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.active-rental__title {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.active-rental__type {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.active-rental__data {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.active-rental__actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.table-card {
+  overflow-x: auto;
+}
+
+.data-table {
+  font: var(--type-body-s);
+  text-align: left;
+}
+
+.data-table thead th {
+  height: 44px;
+  padding: 0 16px;
+  font: var(--type-label-m);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  background-color: var(--bg-subtle);
+}
+
+.data-table td {
+  height: 64px;
+  padding: 0 16px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.data-table__id {
+  width: 180px;
+}
+
+.data-table__period {
+  width: 280px;
+}
+
+.data-table__sum {
+  width: 120px;
+}
+
+.data-table__state {
+  width: 170px;
+}
+
+.history-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.history-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-card__title {
+  font: var(--type-body-m-strong);
+}
+
+.history-card__meta {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.history-card__id {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+/* ---------- Platby ---------- */
+.pay-due {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background-color: var(--status-warning-bg);
+  border-radius: 16px;
+}
+
+.pay-due__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-surface);
+  border-radius: 999px;
+}
+
+.pay-due__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pay-due__title {
+  font: var(--type-body-m-strong);
+}
+
+.pay-due__desc {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.pay-due__btn {
+  flex-shrink: 0;
+}
+
+.pay-table td {
+  height: 65px;
+}
+
+.pay-table__name {
+  white-space: normal;
+}
+
+.pay-table__title {
+  display: block;
+  font: var(--type-body-s-strong);
+}
+
+.pay-table__vs {
+  display: block;
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+
+.pay-table__sum {
+  width: 120px;
+}
+
+.pay-table__due {
+  width: 150px;
+}
+
+.pay-table__state {
+  width: 190px;
+}
+
+.data-table .pay-table__action {
+  width: 170px;
+  text-align: right;
+}
+
+.pay-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pay-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.pay-card > .badge {
+  align-self: flex-start;
+}
+
+.pay-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pay-card__title {
+  font: var(--type-body-m-strong);
+}
+
+.pay-card__vs {
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+
+.pay-card__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pay-card__amount {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.pay-card__due {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.saved-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saved-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saved-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 12px;
+}
+
+.saved-card__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.saved-card__name {
+  font: var(--type-body-m-strong);
+}
+
+.saved-card__meta {
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- Moje dokumenty ---------- */
+.doc-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  grid-template-areas: "icon text badge actions";
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.doc-item__icon {
+  display: inline-flex;
+  grid-area: icon;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 12px;
+}
+
+.doc-item__text {
+  display: flex;
+  grid-area: text;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.doc-item__title {
+  font: var(--type-body-m-strong);
+}
+
+.doc-item__meta {
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+
+.doc-item__badge {
+  grid-area: badge;
+  justify-self: start;
+}
+
+.doc-item__actions {
+  display: flex;
+  grid-area: actions;
+  gap: 16px;
+}
+
+/* ---------- Notifikácie ---------- */
+.notif-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.notif-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.notif-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notif-group__label {
+  font: var(--type-overline);
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* =========================================================
+   Medzistupne a mobil
+   ========================================================= */
+@media (max-width: 1279px) {
+  .dash-row--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-row--3 .rental-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .profile-col {
+    gap: 16px;
+  }
+
+  .active-rental {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .active-rental__actions {
+    flex-direction: row;
+  }
+
+  .dash-row,
+  .dash-row--3,
+  .dash-row--2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dash-col {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pay-due {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pay-due__icon {
+    align-self: flex-start;
+  }
+
+  .pay-due__btn {
+    width: 100%;
+  }
+
+  .doc-item {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon text text"
+      "badge badge actions";
+    gap: 12px;
+  }
+
+  .doc-item__icon {
+    align-self: start;
+    width: 40px;
+    height: 40px;
+  }
+
+  .doc-item__actions {
+    gap: 0;
+  }
+
+  .notif-tools {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .profile-actions .btn {
+    width: 100%;
+  }
+
+  .active-rental__actions .btn {
+    flex: 1 1 0;
+  }
+}
+
+/* Prvky len pre mobil / len pre desktop */
+@media (min-width: 768px) {
+  .pay-cards,
+  .history-cards {
+    display: none;
+  }
+}

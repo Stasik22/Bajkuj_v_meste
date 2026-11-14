@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prehľad – Môj účet – Bajkuj v meste</title>
+  <meta name="description" content="Prehľad vášho prenájmu Žltého bajku: prenájom, platby, údaje, žiadosti a notifikácie.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <script src="../js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item is-active" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Prehľad</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <main id="obsah" class="app__content">
+      <div class="page-head">
+        <h2 class="page-head__title">Dobrý deň, Jana</h2>
+        <p class="page-head__lead">Tu je prehľad vášho prenájmu Žltého bajku.</p>
+      </div>
+
+      <div class="dash-row dash-row--3">
+        <div class="rental-card">
+          <span class="badge badge--info">Aktívny prenájom</span>
+          <p class="rental-card__days"><span class="rental-card__num">323</span><span class="rental-card__unit">dní zostáva</span></p>
+          <p class="rental-card__meta">Bajk č. 0009 · do 30. 09. 2027</p>
+          <a class="btn btn--m" href="moj-prenajom.html">Zobraziť prenájom<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+        </div>
+
+        <section class="card card--pad acc-card" aria-labelledby="dash-platby">
+          <div class="card__head">
+            <h3 class="card__title" id="dash-platby">Platby</h3>
+            <a class="link" href="platby.html">Všetky platby<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+          </div>
+          <span class="badge badge--success">Zaplatené</span>
+          <dl class="kv">
+            <div class="kv__row"><dt class="kv__key">Nájomné</dt><dd class="kv__value">30 € / 365 dní</dd></div>
+            <div class="kv__row"><dt class="kv__key">Posledná platba</dt><dd class="kv__value">01. 10. 2026</dd></div>
+          </dl>
+        </section>
+
+        <section class="card card--pad acc-card" aria-labelledby="dash-udaje">
+          <div class="card__head">
+            <h3 class="card__title" id="dash-udaje">Moje údaje</h3>
+            <a class="link" href="profil.html">Upraviť<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+          </div>
+          <dl class="kv">
+            <div class="kv__row"><dt class="kv__key">Meno</dt><dd class="kv__value">Jana Nováková</dd></div>
+            <div class="kv__row"><dt class="kv__key">E-mail</dt><dd class="kv__value">jana.novakova@email.sk</dd></div>
+            <div class="kv__row"><dt class="kv__key">Telefón</dt><dd class="kv__value">+421 900 000 000</dd></div>
+            <div class="kv__row"><dt class="kv__key">Adresa</dt><dd class="kv__value is-placeholder">[adresa pobytu]</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="dash-row dash-row--2">
+        <div class="dash-col">
+          <section class="card card--pad acc-card" id="moje-ziadosti" aria-labelledby="dash-ziadosti" tabindex="-1">
+            <div class="card__head">
+              <h3 class="card__title" id="dash-ziadosti">Moje žiadosti</h3>
+            </div>
+            <ul class="list-reset">
+              <li class="request">
+                <span class="request__icon"><img class="icon" src="../assets/icons/send.svg" alt=""></span>
+                <div class="request__text">
+                  <p class="request__title"><a class="request__link" href="rezervacia.html">Žiadosť [Z-2026-0001]</a></p>
+                  <p class="request__meta">Mestský bicykel · odoslaná 18. 09. 2026</p>
+                  <span class="badge badge--success">Schválená</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card card--pad acc-card" aria-labelledby="dash-akcie">
+            <div class="card__head">
+              <h3 class="card__title" id="dash-akcie">Rýchle akcie</h3>
+            </div>
+            <div class="quick-actions">
+              <a class="btn btn--m" href="odomknutie.html"><img class="icon" src="../assets/icons/unlock.svg" alt="">Odomknúť bajk</a>
+              <a class="btn btn--m btn--outline" href="mapa.html"><img class="icon" src="../assets/icons/location-pin.svg" alt="">Mapa bajkov</a>
+              <a class="btn btn--m btn--outline" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Nahlásiť problém</a>
+            </div>
+          </section>
+        </div>
+
+        <section class="card card--pad acc-card" aria-labelledby="dash-notifikacie">
+          <div class="card__head">
+            <h3 class="card__title" id="dash-notifikacie">Posledné notifikácie</h3>
+            <a class="link" href="notifikacie.html">Všetky<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+          </div>
+          <ul class="notif-list list-reset">
+            <li class="notif notif--unread">
+              <span class="notif__dot" aria-hidden="true"></span>
+              <span class="notif__icon"><img class="icon" src="../assets/icons/lock-orange.svg" alt=""></span>
+              <div class="notif__text">
+                <p class="notif__title">Bajk je zamknutý</p>
+                <p class="notif__desc">Bajk č. 0009 ste zamkli o 08:57.</p>
+              </div>
+              <p class="notif__time">pred 2 h</p>
+            </li>
+            <li class="notif notif--unread">
+              <span class="notif__dot" aria-hidden="true"></span>
+              <span class="notif__icon"><img class="icon" src="../assets/icons/unlock-orange.svg" alt=""></span>
+              <div class="notif__text">
+                <p class="notif__title">Bajk je odomknutý</p>
+                <p class="notif__desc">Bajk č. 0009 ste odomkli o 08:15.</p>
+              </div>
+              <p class="notif__time">pred 3 h</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Navigácia účtu (mobil)">
+  <ul class="bottom-nav__list">
+    <li><a class="bottom-nav__item is-active" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Prehľad</a></li>
+    <li><a class="bottom-nav__item" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Prenájmy</a></li>
+    <li><a class="bottom-nav__item" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Platby</a></li>
+    <li><a class="bottom-nav__item" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Dokumenty</a></li>
+    <li><button class="bottom-nav__item" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>Viac</button></li>
+  </ul>
+</nav>
+<div class="more-sheet" id="viac-menu" hidden>
+  <ul class="more-sheet__list">
+    <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+    <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+    <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Odhlásiť sa</a></li>
+  </ul>
+</div>
+</body>
+</html>
