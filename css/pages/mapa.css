@@ -1,0 +1,669 @@
+/* =========================================================
+   Mapa bajkov – zoznam vľavo + mapa (desktop), mapa so spodným panelom (mobil)
+   Podklad mapy je zástupný obrázok, polohy značiek sú nižšie v tomto súbore.
+   ========================================================= */
+
+/* Veľkosť ikon v tejto časti (predvolene 24 px) */
+.map-item .icon,
+.map-search__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.map-page {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  height: calc(100vh - var(--app-topbar-h));
+  min-height: 560px;
+}
+
+.map-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-default);
+}
+
+/* ---------- Vyhľadávanie a čipy ---------- */
+.map-search {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 0;
+}
+
+.map-search__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-search__back {
+  display: none;
+}
+
+.map-search__box {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 4px 0 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+
+.map-search__box:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 1px var(--border-focus);
+}
+
+.map-search__icon {
+  display: inline-flex;
+}
+
+.map-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  font: var(--type-body-m);
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.map-search__input::placeholder {
+  color: var(--text-secondary);
+}
+
+.map-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+/* ---------- Panel ---------- */
+.map-sheet {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.map-sheet__handle {
+  display: none;
+}
+
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.map-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-panel__title {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+/* nadpis panelu dostane fokus programovo (po otvorení detailu) – bez rámika */
+.map-panel h2:focus {
+  outline: none;
+}
+
+.map-panel__sub {
+  margin-top: -8px;
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+
+.map-show-all,
+.map-scan {
+  display: none;
+}
+
+.map-list li + li {
+  border-top: 1px solid var(--border-default);
+}
+
+.map-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 0;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.map-item:hover .map-item__title {
+  text-decoration: underline;
+}
+
+.map-item:focus-visible {
+  outline-offset: 2px;
+}
+
+.map-item__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 999px;
+}
+
+.map-item__icon--station,
+.map-station-icon {
+  background-color: var(--bg-inverse);
+  border-radius: 12px;
+}
+
+.map-item__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-item__title {
+  font: var(--type-body-m-strong);
+}
+
+.map-item__meta {
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+
+.map-item > .icon {
+  flex-shrink: 0;
+}
+
+/* Detail */
+.map-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.map-detail__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.map-detail__title {
+  font: var(--type-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.map-detail__sub {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.map-station-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+
+.map-kv {
+  padding: 0 16px;
+  background-color: var(--bg-subtle);
+  border-radius: 16px;
+}
+
+.map-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-actions .btn {
+  width: 100%;
+}
+
+/* Filtre */
+.map-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.map-fs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.map-fs legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  font: var(--type-body-m-strong);
+}
+
+.map-fs legend + * {
+  clear: both;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Legenda (panel) */
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.legend li > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.legend__title {
+  font: var(--type-body-m-strong);
+}
+
+.legend__text {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.legend__marker {
+  flex-shrink: 0;
+  width: 48px;
+  height: auto;
+  margin: -8px -4px -14px;
+}
+
+.legend__station {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+}
+
+.legend__station img {
+  display: block;
+}
+
+.legend__station span,
+.marker__num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  font: var(--type-label-l);
+  line-height: 40px;
+  color: var(--bg-accent);
+  text-align: center;
+}
+
+.legend__station--empty span,
+.marker--station-empty .marker__num {
+  color: var(--text-secondary);
+}
+
+.legend__cluster,
+.marker--cluster {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font: var(--type-label-l);
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border: 2px solid var(--bg-surface);
+  border-radius: 999px;
+  box-shadow: var(--shadow-m);
+}
+
+.legend__me {
+  flex-shrink: 0;
+  margin: 0 -2px;
+}
+
+/* Prázdne stavy */
+.map-empty {
+  align-items: center;
+  padding-top: 24px;
+  text-align: center;
+}
+
+.map-empty__title {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.map-empty__text {
+  margin-top: -8px;
+  color: var(--text-secondary);
+}
+
+.map-empty .map-actions {
+  align-self: stretch;
+  margin-top: 8px;
+}
+
+/* ---------- Mapa ---------- */
+.map-view {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.map-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1200px;
+  height: 1000px;
+  transform: translate(-50%, -50%);
+}
+
+.map-canvas__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marker {
+  position: absolute;
+  display: block;
+  padding: 0;
+  line-height: 0;
+  border-radius: 8px;
+}
+
+.marker img {
+  display: block;
+}
+
+.marker:focus-visible {
+  outline-offset: -6px;
+}
+
+.marker--bike {
+  width: 62px;
+}
+
+.marker--station,
+.marker--station-empty {
+  width: 40px;
+}
+
+/* zvolený bajk má väčšiu značku – špička ostáva na tom istom mieste */
+.marker--bike.is-selected {
+  width: 82px;
+  margin: -18px 0 0 -10px;
+}
+
+.marker--cluster {
+  position: absolute;
+  line-height: 1;
+}
+
+.marker-me {
+  position: absolute;
+  top: calc(50% - 22px);
+  left: calc(50% - 22px);
+}
+
+/* Polohy značiek na podklade mapy (plátno 1200 × 1000 px, vaša poloha v strede) */
+.marker--s1 { left: 520px; top: 346px; }
+.marker--s2 { left: 700px; top: 697px; }
+.marker--s3 { left: 310px; top: 247px; }
+.marker--k1 { left: 820px; top: 220px; }
+.marker--0009 { left: 629px; top: 272px; }
+.marker--0142 { left: 329px; top: 394px; }
+.marker--0271 { left: 769px; top: 517px; }
+.marker--0318 { left: 849px; top: 394px; }
+.marker--0056 { left: 429px; top: 617px; }
+
+.map-controls {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-control {
+  box-shadow: var(--shadow-m);
+}
+
+.map-control--legend {
+  display: none;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  font: var(--type-caption);
+  background-color: var(--bg-surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-l);
+}
+
+.map-legend__title {
+  font: var(--type-body-s-strong);
+}
+
+.map-legend ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.map-legend__dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--bg-accent);
+  border-radius: 999px;
+}
+
+.map-legend__dot--rented {
+  background-color: var(--bg-inverse);
+}
+
+.map-legend__dot--unavailable {
+  background-color: var(--status-neutral-fg);
+}
+
+.map-legend__dot--station {
+  background-color: var(--bg-inverse);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   Mobil – mapa na celú obrazovku, panel dole
+   ========================================================= */
+@media (max-width: 1023px) {
+  .map-page {
+    position: relative;
+    display: block;
+    height: 100vh;
+    min-height: 600px;
+  }
+
+  .map-side {
+    display: contents;
+  }
+
+  .map-view {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* vaša poloha približne v strede viditeľnej časti mapy (nad spodným panelom) */
+  .map-canvas {
+    top: 44%;
+  }
+
+  /* návrh: vyhľadávanie a čipy „plávajú" nad mapou */
+  .map-search {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    gap: 12px;
+    padding: 16px;
+    pointer-events: none;
+  }
+
+  .map-search > * {
+    pointer-events: auto;
+  }
+
+  .map-search__back {
+    display: inline-flex;
+    flex-shrink: 0;
+    background-color: var(--bg-surface);
+    border-color: transparent;
+    border-radius: 999px;
+    box-shadow: var(--shadow-m);
+  }
+
+  /* filtre a legenda – vyšší panel, ktorý prekryje vyhľadávanie */
+  .map-page[data-open-panel="filters"] .map-sheet,
+  .map-page[data-open-panel="legend"] .map-sheet {
+    z-index: 20;
+    max-height: calc(100vh - 96px);
+  }
+
+  .map-search__box {
+    height: 52px;
+    border-color: var(--border-default);
+    box-shadow: var(--shadow-m);
+  }
+
+  .map-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .map-sheet {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    flex: none;
+    max-height: 62vh;
+    padding: 8px 16px 16px;
+    overflow-y: auto;
+    background-color: var(--bg-surface);
+    border-radius: 24px 24px 0 0;
+    box-shadow: var(--shadow-l);
+  }
+
+  .map-sheet__handle {
+    display: block;
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    margin-bottom: 16px;
+    background-color: var(--border-strong);
+    border-radius: 999px;
+  }
+
+  .map-page:not(.is-expanded) .map-list li:nth-child(n + 4),
+  .map-page:not(.is-expanded) .map-count,
+  .map-page:not(.is-expanded) .map-sort,
+  .map-page:not(.is-expanded) .map-panel__sub {
+    display: none;
+  }
+
+  .map-page:not(.is-expanded) .map-show-all,
+  .map-page:not(.is-expanded) .map-scan {
+    display: inline-flex;
+  }
+
+  .map-scan {
+    width: 100%;
+  }
+
+  .map-panel__title {
+    font: var(--type-h3);
+  }
+
+  .map-controls {
+    top: 200px;
+    right: 16px;
+    bottom: auto;
+  }
+
+  .map-control {
+    background-color: var(--bg-surface);
+  }
+
+  .map-control--legend {
+    display: inline-flex;
+  }
+
+  .map-legend {
+    display: none;
+  }
+
+  .map-detail__title {
+    font: var(--type-h2);
+    font-weight: 800;
+  }
+
+  /* Na užšej mape sú značky bližšie k vašej polohe (ako v návrhu pre mobil) */
+  .marker--s1 { left: 553px; top: 367px; }
+  .marker--s2 { left: 634px; top: 648px; }
+  .marker--s3 { left: 459px; top: 288px; }
+  .marker--k1 { left: 688px; top: 272px; }
+  .marker--0009 { left: 596px; top: 306px; }
+  .marker--0142 { left: 461px; top: 404px; }
+  .marker--0271 { left: 659px; top: 502px; }
+  .marker--0318 { left: 695px; top: 404px; }
+  .marker--0056 { left: 506px; top: 582px; }
+}
