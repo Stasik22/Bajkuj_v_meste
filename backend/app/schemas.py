@@ -1,4 +1,13 @@
-"""Vstupy a výstupy API. Pravidlá validácie zodpovedajú js/validation.js."""
+"""Vstupy a výstupy API. Pravidlá validácie zodpovedajú js/validation.js.
+
+Konvencia názvov:
+  ...In   – čo posiela front (telo požiadavky); Pydantic ho overí ešte pred endpointom
+            a chyby vráti ako 422 so slovenskými textmi (app/errors.py)
+  ...Out  – čo API vracia; z databázového objektu sa vytvorí automaticky (from_attributes)
+
+Validátory check_* hádžu ValueError so slovenským textom – ten uvidí používateľ pod poľom.
+Rovnaké pravidlá kontroluje aj front, server ich však overuje znova, lebo front sa dá obísť.
+"""
 
 import re
 from datetime import UTC, date, datetime
@@ -16,6 +25,7 @@ from app.models import (
     RentalStatus,
 )
 
+# Meno alebo priezvisko: povinné, najviac 100 znakov
 Name = Field(min_length=1, max_length=100)
 
 # SQLite vracia čas bez zóny, PostgreSQL v zóne servera; v databáze je vždy UTC.
@@ -27,16 +37,19 @@ Timestamp = Annotated[
 
 
 def _digits(text: str) -> str:
+    """Len číslice z textu: „+421 900 123 456" -> „421900123456"."""
     return re.sub(r"\D", "", text)
 
 
 def check_phone(value: str) -> str:
+    """Telefón v ľubovoľnom zápise, ale 9 až 12 číslic (900 123 456 aj +421 900 123 456)."""
     if not 9 <= len(_digits(value)) <= 12:
         raise ValueError("Zadajte telefónne číslo v tvare +421 900 000 000.")
     return value.strip()
 
 
 def check_postal(value: str) -> str:
+    """PSČ „917 01" alebo „91701"."""
     if not re.fullmatch(r"\d{3} ?\d{2}", value.strip()):
         raise ValueError("Zadajte PSČ v tvare 917 01.")
     return value.strip()
@@ -49,6 +62,7 @@ def check_password(value: str) -> str:
 
 
 def check_consent(value: bool) -> bool:
+    """Zaškrtávacie políčko, ktoré musí byť zaškrtnuté (súhlas s podmienkami, GDPR…)."""
     if not value:
         raise ValueError("Na pokračovanie je potrebný váš súhlas.")
     return value
@@ -61,6 +75,8 @@ def check_birth_date(value: date) -> date:
 
 
 class Out(BaseModel):
+    """Základ pre odpovede, ktoré sa skladajú priamo z databázových objektov."""
+
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -84,10 +100,12 @@ class RegisterIn(BaseModel):
 class LoginIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=200)
-    remember: bool = False
+    remember: bool = False  # „Zapamätať" – inak prihlásenie skončí zatvorením prehliadača
 
 
 class SessionStatus(BaseModel):
+    """Odpoveď /api/auth/status – pre hlavičku verejných stránok."""
+
     logged_in: bool
     first_name: str | None
 
@@ -106,6 +124,8 @@ class UserOut(Out):
 
 
 class ProfileUpdate(BaseModel):
+    """Úprava profilu. Posielajú sa len zmenené polia; neposlané polia ostanú, ako boli."""
+
     first_name: str | None = Field(None, min_length=1, max_length=100)
     last_name: str | None = Field(None, min_length=1, max_length=100)
     email: EmailStr | None = None
@@ -135,6 +155,8 @@ class ProfileUpdate(BaseModel):
 
 
 class StationOut(BaseModel):
+    """Stanovište na mape a počty voľných bajkov podľa typu."""
+
     code: str
     name: str
     address: str | None
@@ -142,7 +164,7 @@ class StationOut(BaseModel):
     lng: float
     available: int
     available_by_type: dict[BikeType, int]
-    distance_m: int | None = None
+    distance_m: int | None = None  # len ak front poslal svoju polohu (lat, lng)
 
 
 class BikeOut(BaseModel):
@@ -160,6 +182,8 @@ class BikeOut(BaseModel):
 
 
 class RentalCreate(BaseModel):
+    """Rezervácia z rezervacia.html. Konkrétny bajk vyberie server (prvý voľný daného typu)."""
+
     bike_type: BikeType
     start_date: date
     accept_terms: bool
@@ -193,6 +217,8 @@ class RentalOut(Out):
 
 
 class PayIn(BaseModel):
+    """Spôsob platby z platba.html."""
+
     method: PaymentMethod = PaymentMethod.CARD
 
 
@@ -209,6 +235,8 @@ class PaymentOut(Out):
 
 
 class BankDetails(BaseModel):
+    """Údaje, ktoré používateľ zadá do bankovej aplikácie pri prevode."""
+
     recipient: str
     iban: str
     variable_symbol: str
@@ -216,12 +244,16 @@ class BankDetails(BaseModel):
 
 
 class PayResult(BaseModel):
+    """Výsledok platby. Pri prevode obsahuje aj bankové údaje, pri karte je bank = None."""
+
     payment: PaymentOut
     rental: RentalOut
     bank: BankDetails | None = None
 
 
 class UnlockIn(BaseModel):
+    """Číslo bajku z rámu (4 číslice) – overí sa, že je to naozaj bajk z prenájmu."""
+
     bike_number: str = Field(pattern=r"^\d{4}$")
 
 
@@ -236,6 +268,8 @@ class LockIn(BaseModel):
 
 
 class EndRequestIn(BaseModel):
+    """Žiadosť o predčasné ukončenie prenájmu (moj-prenajom.html)."""
+
     reason: str = Field(min_length=1, max_length=300)
 
 
@@ -262,7 +296,9 @@ class OverviewOut(BaseModel):
 
 
 class InterestIn(BaseModel):
-    renter_kind: Literal["obyvatel", "zastupca"]
+    """Registrácia záujmu (registracia-zaujmu.html) – bez účtu."""
+
+    renter_kind: Literal["obyvatel", "zastupca"]  # obyvateľ sám alebo zákonný zástupca
     first_name: str = Name
     last_name: str = Name
     email: EmailStr
@@ -295,9 +331,13 @@ class ContactIn(BaseModel):
 
 
 class Message(BaseModel):
+    """Jednoduchá odpoveď s textom pre používateľa."""
+
     detail: str
 
 
 class InterestResult(Message):
+    """Odpoveď na registráciu záujmu – číslo žiadosti sa ukáže na obrazovke „Ďakujeme"."""
+
     code: str
     created_at: Timestamp

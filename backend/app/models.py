@@ -1,5 +1,15 @@
 """Databázové tabuľky. Hodnoty enumov sú rovnaké ako vo fronte (data-type, data-status).
 Po zmene tu vytvorte migráciu: uv run alembic revision --autogenerate -m "popis"
+
+Prehľad:
+  User                 – účet zákazníka (aj administrátora, is_admin)
+  Station, Bike        – stanovištia a bajky na mape
+  Rental               – ročný prenájom jedného bajku
+  Payment              – platba za prenájom (kartou alebo prevodom)
+  Notification         – správy v účte (notifikacie.html)
+  InterestRegistration, NotifySubscription, ContactMessage – verejné formuláre bez účtu
+
+Sumy sú v centoch (int), nikdy nie v desatinných číslach – 0,1 + 0,2 by inak nebolo 0,3.
 """
 
 from datetime import date, datetime, timedelta
@@ -14,35 +24,50 @@ from app.db import Base
 
 
 def _enum(cls: type[StrEnum]) -> Enum:
+    """Enum uložený ako obyčajný text (napr. "mestsky"), nie ako typ databázy.
+
+    Pridanie novej hodnoty potom nepotrebuje zložitú migráciu a v databáze je
+    rovnaký text, aký posiela front.
+    """
     return Enum(cls, native_enum=False, length=20, values_callable=lambda e: [m.value for m in e])
 
 
 class BikeType(StrEnum):
+    """Typ bicykla podľa veku jazdca."""
+
     MESTSKY = "mestsky"
     JUNIORSKY = "juniorsky"
     SENIORSKY = "seniorsky"
 
 
 class BikeStatus(StrEnum):
-    AVAILABLE = "available"
-    RENTED = "rented"
-    UNAVAILABLE = "unavailable"
+    AVAILABLE = "available"  # voľný, dá sa prenajať
+    RENTED = "rented"  # pridelený niektorému prenájmu
+    UNAVAILABLE = "unavailable"  # v servise, poškodený a pod. – nastavuje administrátor
 
 
 class RentalStatus(StrEnum):
-    PENDING_PAYMENT = "pending_payment"
-    ACTIVE = "active"
-    END_REQUESTED = "end_requested"
-    ENDED = "ended"
-    CANCELLED = "cancelled"
+    """Životný cyklus prenájmu:
+
+        PENDING_PAYMENT ──platba──▶ ACTIVE ──žiadosť──▶ END_REQUESTED ──admin──▶ ENDED
+              │
+              ├── používateľ zruší ──▶ CANCELLED
+              └── nezaplatí včas  ──▶ EXPIRED (bajk sa uvoľní)
+    """
+
+    PENDING_PAYMENT = "pending_payment"  # rezervovaný, čaká na platbu; bajk je už pridelený
+    ACTIVE = "active"  # zaplatený, bajk sa dá odomykať a zamykať
+    END_REQUESTED = "end_requested"  # používateľ chce skončiť skôr; bajk zatiaľ stále používa
+    ENDED = "ended"  # ukončený (nastavuje administrátor po vrátení bajku)
+    CANCELLED = "cancelled"  # zrušený pred zaplatením
     EXPIRED = "expired"  # nezaplatený do splatnosti
 
 
 class PaymentStatus(StrEnum):
-    PENDING = "pending"
+    PENDING = "pending"  # bankový prevod čaká, kým peniaze prídu na účet
     PAID = "paid"
-    FAILED = "failed"
-    REFUNDED = "refunded"
+    FAILED = "failed"  # neúspešná alebo nahradená inou platbou
+    REFUNDED = "refunded"  # vrátená (rieši administrátor)
 
 
 class PaymentMethod(StrEnum):
@@ -60,14 +85,17 @@ class NotificationCategory(StrEnum):
 
 
 class User(Base):
+    """Účet zákazníka. Administrátor je bežný používateľ s is_admin = True."""
+
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(255))
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)  # vždy malými písmenami
+    password_hash: Mapped[str] = mapped_column(String(255))  # odtlačok hesla, nie heslo (app/security.py)
     first_name: Mapped[str] = mapped_column(String(100))
     last_name: Mapped[str] = mapped_column(String(100))
     phone: Mapped[str] = mapped_column(String(30))
+    # Adresu a dátum narodenia používateľ dopĺňa neskôr v profile, preto môžu byť prázdne
     birth_date: Mapped[date | None]
     residence: Mapped[str | None] = mapped_column(String(20))  # trvaly | prechodny
     street: Mapped[str | None] = mapped_column(String(200))
@@ -83,10 +111,12 @@ class User(Base):
 
 
 class Station(Base):
+    """Stanovište, kde bajky stoja. Súradnice sú GPS (lat = zemepisná šírka, lng = dĺžka)."""
+
     __tablename__ = "stations"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    code: Mapped[str] = mapped_column(String(20), unique=True)
+    code: Mapped[str] = mapped_column(String(20), unique=True)  # krátky identifikátor pre front, napr. „s1"
     name: Mapped[str] = mapped_column(String(200))
     address: Mapped[str | None] = mapped_column(String(200))
     lat: Mapped[float]
@@ -99,16 +129,18 @@ class Station(Base):
 
 
 class Bike(Base):
+    """Jeden fyzický bicykel so zámkom. Číslo je napísané na ráme."""
+
     __tablename__ = "bikes"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     number: Mapped[str] = mapped_column(String(10), unique=True, index=True)  # „0009"
     type: Mapped[BikeType] = mapped_column(_enum(BikeType))
     status: Mapped[BikeStatus] = mapped_column(_enum(BikeStatus), default=BikeStatus.AVAILABLE)
-    is_locked: Mapped[bool] = mapped_column(default=True)
-    lat: Mapped[float]
+    is_locked: Mapped[bool] = mapped_column(default=True)  # stav zámku podľa poslednej akcie v aplikácii
+    lat: Mapped[float]  # posledná známa poloha
     lng: Mapped[float]
-    station_id: Mapped[int | None] = mapped_column(ForeignKey("stations.id"))
+    station_id: Mapped[int | None] = mapped_column(ForeignKey("stations.id"))  # None = mimo stanovišťa
 
     station: Mapped[Station | None] = relationship(back_populates="bikes")
 
@@ -117,6 +149,12 @@ class Bike(Base):
 
 
 class Rental(Base):
+    """Prenájom jedného bajku na rok. Stavy a prechody medzi nimi: pozri RentalStatus.
+
+    Vlastnosti (@property) nižšie sa v databáze neukladajú – počítajú sa z uložených
+    stĺpcov a API ich posiela frontu (RentalOut v app/schemas.py).
+    """
+
     __tablename__ = "rentals"
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -124,10 +162,10 @@ class Rental(Base):
     bike_id: Mapped[int | None] = mapped_column(ForeignKey("bikes.id"))
     bike_type: Mapped[BikeType] = mapped_column(_enum(BikeType))
     status: Mapped[RentalStatus] = mapped_column(_enum(RentalStatus), default=RentalStatus.PENDING_PAYMENT)
-    start_date: Mapped[date]
-    end_date: Mapped[date]
-    price_cents: Mapped[int]
-    end_reason: Mapped[str | None] = mapped_column(String(300))
+    start_date: Mapped[date]  # prvý deň, kedy sa dá bajk odomknúť
+    end_date: Mapped[date]  # posledný deň (vrátane)
+    price_cents: Mapped[int]  # cena v čase rezervácie – neskoršia zmena ceny ho neovplyvní
+    end_reason: Mapped[str | None] = mapped_column(String(300))  # dôvod zo žiadosti o ukončenie
     created_at: Mapped[datetime] = mapped_column(default=clock.now)
 
     user: Mapped[User] = relationship(back_populates="rentals")
@@ -144,19 +182,23 @@ class Rental(Base):
 
     @property
     def variable_symbol(self) -> str:
+        """Variabilný symbol pre bankový prevod: rok + ID na 6 miest, napr. 2026000001."""
         return f"{clock.to_local(self.created_at).year}{self.id:06d}"
 
     @property
     def payment_due(self) -> date:
+        """Dokedy treba zaplatiť; potom prenájom vyprší (expire_unpaid v routers/rentals.py)."""
         return clock.to_local(self.created_at).date() + timedelta(days=settings.payment_due_days)
 
     @property
     def days_left(self) -> int | None:
+        """Koľko dní prenájmu ešte zostáva (vrátane dneška); None, ak prenájom nebeží."""
         if self.status not in (RentalStatus.ACTIVE, RentalStatus.END_REQUESTED):
             return None
-        start = max(self.start_date, clock.today())
+        start = max(self.start_date, clock.today())  # pred začiatkom sa počíta celé obdobie
         return max(0, (self.end_date - start).days + 1)
 
+    # Pohodlné skratky pre API, aby front nemusel čítať vnorený objekt bajku
     @property
     def bike_number(self) -> str | None:
         return self.bike.number if self.bike else None
@@ -171,6 +213,8 @@ class Rental(Base):
 
 
 class Payment(Base):
+    """Platba za prenájom. Jeden prenájom môže mať viac platieb (napr. zrušený prevod a potom karta)."""
+
     __tablename__ = "payments"
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -181,7 +225,7 @@ class Payment(Base):
     method: Mapped[PaymentMethod] = mapped_column(_enum(PaymentMethod), default=PaymentMethod.CARD)
     status: Mapped[PaymentStatus] = mapped_column(_enum(PaymentStatus), default=PaymentStatus.PENDING)
     provider: Mapped[str] = mapped_column(String(20))  # „dev", „stripe", „bank"
-    provider_ref: Mapped[str | None] = mapped_column(String(100))
+    provider_ref: Mapped[str | None] = mapped_column(String(100))  # variabilný symbol alebo ID platby v Stripe
     created_at: Mapped[datetime] = mapped_column(default=clock.now)
     paid_at: Mapped[datetime | None]
 
@@ -192,6 +236,7 @@ class Payment(Base):
 
     @property
     def code(self) -> str:
+        """Číslo platby, ako ho ukazuje web: PL-2026-00001."""
         return f"PL-{clock.to_local(self.created_at).year}-{self.id:05d}"
 
     @property
@@ -200,6 +245,8 @@ class Payment(Base):
 
 
 class Notification(Base):
+    """Správa v účte používateľa (notifikacie.html). Vytvára ju services/notify.py."""
+
     __tablename__ = "notifications"
 
     id: Mapped[int] = mapped_column(primary_key=True)
