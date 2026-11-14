@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odomknúť bajk – Bajkuj v meste</title>
+  <meta name="description" content="Odomknutie Žltého bajku naskenovaním QR kódu alebo zadaním čísla bicykla.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/flow.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/steps.js" defer></script>
+</head>
+<body>
+<div class="app app--flow">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Odomknúť bajk</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <div class="flow-header">
+  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Späť"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""><img class="icon icon--on-dark" src="../assets/icons/arrow-left-white.svg" alt=""></button>
+  <p class="flow-header__title" data-screen-title>Odomknúť bajk</p>
+  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Zavrieť a prejsť na prehľad"><img class="icon" src="../assets/icons/close.svg" alt=""><img class="icon icon--on-dark" src="../assets/icons/close-white.svg" alt=""></a>
+</div>
+    <main id="obsah" class="app__content flow" data-steps data-start="number" data-start-mobile="scan" data-back="prehlad.html">
+
+      <!-- 1 · Skenovanie QR kódu (fotoaparát sa v ukážke nespúšťa) -->
+      <section class="flow-step flow-step--dark" data-step="scan" data-dark aria-labelledby="odo-scan-title" hidden>
+        <div class="scan">
+          <h2 class="scan__title" id="odo-scan-title">Naskenujte QR kód na bicykli</h2>
+          <p class="scan__text">Namierte fotoaparát na QR kód na ráme bicykla.</p>
+          <div class="scan__frame" role="img" aria-label="Náhľad fotoaparátu – zástupný rámik">
+            <img class="icon" src="../assets/icons/qr-code-gray-light.svg" alt="">
+            <span class="scan__line" aria-hidden="true"></span>
+          </div>
+          <button class="scan__torch" type="button"><img class="icon" src="../assets/icons/flashlight-white.svg" alt="">Baterka</button>
+        </div>
+        <div class="flow-actions">
+          <button class="btn btn--light" type="button" data-go="number"><img class="icon" src="../assets/icons/keypad.svg" alt="">Zadať číslo bicykla</button>
+        </div>
+      </section>
+
+      <!-- 2 · Zadanie čísla -->
+      <section class="flow-step" data-step="number" aria-labelledby="odo-number-title">
+        <form class="flow-step__form" data-validate novalidate data-next="confirm" aria-labelledby="odo-number-title">
+          <div class="flow-step__head">
+            <h2 class="flow-title" id="odo-number-title">Zadajte číslo bicykla</h2>
+            <p class="flow-lead">Štvormiestne číslo nájdete na štítku na ráme, napr. TRNAVA 0009.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="odo-cislo">Číslo bicykla <span class="field__req" aria-hidden="true">*</span></label>
+            <div class="field__control">
+              <span class="field__icon"><img class="icon" src="../assets/icons/bike-gray-light.svg" alt=""></span>
+              <input class="input" id="odo-cislo" name="cislo" inputmode="numeric" autocomplete="off" maxlength="4" required data-rule="digits" data-length="4" aria-describedby="odo-cislo-error">
+            </div>
+            <p class="field__error" id="odo-cislo-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+          </div>
+          <div class="alert">
+            <span class="alert__icon"><img class="icon" src="../assets/icons/info-blue.svg" alt=""></span>
+            <div class="alert__body">
+              <p class="alert__title">Nevidíte číslo?</p>
+              <p class="alert__text">Naskenujte QR kód na ráme alebo nám napíšte na bajkujvmeste@trnava.sk.</p>
+            </div>
+          </div>
+          <div class="flow-actions">
+            <button class="btn" type="submit">Pokračovať<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+            <button class="btn btn--text" type="button" data-go="scan"><img class="icon" src="../assets/icons/scan.svg" alt="">Skenovať QR kód</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3 · Potvrdenie -->
+      <section class="flow-step" data-step="confirm" aria-labelledby="odo-confirm-title" hidden>
+        <div class="bike-hero"><img src="../assets/illustrations/illustration-bike.svg" alt="" width="320" height="200"></div>
+        <div class="bike-head">
+          <h2 class="bike-head__title" id="odo-confirm-title">Bajk č. 0009</h2>
+          <span class="badge badge--success">Dostupný</span>
+        </div>
+        <dl class="kv kv--box">
+          <div class="kv__row"><dt class="kv__key">Typ</dt><dd class="kv__value">Mestský bicykel</dd></div>
+          <div class="kv__row"><dt class="kv__key">Stanovište</dt><dd class="kv__value is-placeholder">[názov stanovišťa]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Vzdialenosť</dt><dd class="kv__value is-placeholder">[vzdialenosť]</dd></div>
+        </dl>
+        <p class="flow-note">Pred jazdou skontrolujte brzdy, svetlá a pneumatiky.</p>
+        <div class="flow-actions">
+          <button class="btn" type="button" data-go="success"><img class="icon" src="../assets/icons/unlock.svg" alt="">Odomknúť bajk</button>
+          <button class="btn btn--text" type="button" data-back-step>Zrušiť</button>
+        </div>
+      </section>
+
+      <!-- 4 · Odomykanie -->
+      <section class="flow-step" data-step="unlocking" aria-labelledby="odo-unlocking-title" hidden>
+        <div class="result">
+          <div class="unlocking" aria-hidden="true">
+            <span class="unlocking__ring"></span>
+            <span class="unlocking__core"><img class="icon" src="../assets/icons/unlock-dark-yellow.svg" alt=""></span>
+          </div>
+          <h2 class="result__title" id="odo-unlocking-title">Odomykám bajk č. 0009…</h2>
+          <p class="result__text">Zostaňte pri bicykli. Zvyčajne to trvá niekoľko sekúnd.</p>
+          <ol class="progress-list list-reset" aria-label="Priebeh odomykania">
+            <li data-state="done"><span class="progress-list__mark"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>Bicykel nájdený</li>
+            <li data-state="done"><span class="progress-list__mark"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>Spojenie so zámkom</li>
+            <li data-state="active"><span class="progress-list__mark"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>Odomykanie zámku…</li>
+          </ol>
+        </div>
+        <div class="flow-actions">
+          <button class="btn" type="button"><span class="btn__spinner" aria-hidden="true"></span>Odomyká sa…</button>
+          <button class="btn btn--text" type="button" data-back-step>Zrušiť</button>
+        </div>
+      </section>
+
+      <!-- 5 · Úspech -->
+      <section class="flow-step" data-step="success" aria-labelledby="odo-success-title" hidden>
+        <div class="result">
+          <span class="result__icon"><img class="icon" src="../assets/icons/unlock-green.svg" alt=""></span>
+          <h2 class="result__title" id="odo-success-title">Bajk č. 0009 je odomknutý</h2>
+          <p class="result__text">Šťastnú cestu! Po skončení jazdy bajk zamknite v aplikácii.</p>
+        </div>
+        <dl class="kv kv--box">
+          <div class="kv__row"><dt class="kv__key">Bajk</dt><dd class="kv__value">č. 0009 · Mestský</dd></div>
+          <div class="kv__row"><dt class="kv__key">Odomknuté</dt><dd class="kv__value">12. 11. 2026, 08:15</dd></div>
+          <div class="kv__row"><dt class="kv__key">Stanovište</dt><dd class="kv__value is-placeholder">[názov stanovišťa]</dd></div>
+        </dl>
+        <div class="flow-actions">
+          <a class="btn" href="moj-prenajom.html">Zobraziť prenájom<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn btn--text" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Nahlásiť problém</a>
+        </div>
+      </section>
+
+      <!-- Chyba · Bicykel sa nenašiel -->
+      <section class="flow-step" data-step="notfound" aria-labelledby="odo-notfound-title" hidden>
+        <div class="result">
+          <span class="result__icon result__icon--danger"><img class="icon" src="../assets/icons/search-red.svg" alt=""></span>
+          <h2 class="result__title" id="odo-notfound-title">Bicykel sa nenašiel</h2>
+          <p class="result__text">Bajk s číslom 0090 nepoznáme. Skontrolujte číslo na ráme alebo naskenujte QR kód.</p>
+        </div>
+        <div class="flow-actions">
+          <button class="btn" type="button" data-go="number"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
+          <button class="btn btn--outline" type="button" data-go="scan"><img class="icon" src="../assets/icons/scan.svg" alt="">Skenovať QR kód</button>
+        </div>
+      </section>
+
+      <!-- Chyba · Slabé pripojenie -->
+      <section class="flow-step" data-step="connection" aria-labelledby="odo-connection-title" hidden>
+        <div class="result">
+          <span class="result__icon result__icon--warning"><img class="icon" src="../assets/icons/no-signal-orange.svg" alt=""></span>
+          <h2 class="result__title" id="odo-connection-title">Slabé pripojenie</h2>
+          <p class="result__text">Nepodarilo sa spojiť so zámkom. Skontrolujte internet a Bluetooth v telefóne a skúste to znova.</p>
+        </div>
+        <div class="flow-actions">
+          <button class="btn" type="button"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
+          <a class="btn btn--text" href="prehlad.html">Zavrieť</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

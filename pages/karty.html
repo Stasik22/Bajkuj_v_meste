@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platobné karty – Bajkuj v meste</title>
+  <meta name="description" content="Pridanie platobnej karty a správa uložených kariet. Ukladajú sa len posledné 4 číslice.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <link rel="stylesheet" href="../css/pages/flow.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/pages/karty.js" defer></script>
+</head>
+<body>
+<div class="app app--flow">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item is-active" href="platby.html"><img class="icon" src="../assets/icons/pay-euro.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Platobné karty</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <div class="flow-header">
+  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Späť"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
+  <p class="flow-header__title" data-screen-title>Platobné karty</p>
+  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Zavrieť a prejsť na prehľad"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+</div>
+    <main id="obsah" class="app__content flow">
+      <div class="cards-page" data-cards-page data-view="list">
+
+        <!-- Pridať kartu -->
+        <section class="flow-step cards-page__form" aria-labelledby="ka-add-title">
+          <form class="flow-step__form" data-validate novalidate data-card-form aria-labelledby="ka-add-title">
+            <h2 class="flow-title" id="ka-add-title">Pridať kartu</h2>
+            <div class="card-preview" aria-hidden="true">
+              <p class="card-preview__top"><span>Platobná karta</span><img class="icon" src="../assets/icons/pay-card-yellow.svg" alt=""></p>
+              <p class="card-preview__number">•••• •••• •••• ••••</p>
+              <p class="card-preview__bottom"><span>Jana Nováková</span><span>MM/RR</span></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ka-cislo">Číslo karty <span class="field__req" aria-hidden="true">*</span></label>
+              <div class="field__control">
+                <span class="field__icon"><img class="icon" src="../assets/icons/pay-card-gray-light.svg" alt=""></span>
+                <input class="input" id="ka-cislo" name="cislo" inputmode="numeric" autocomplete="cc-number" required data-rule="card" aria-describedby="ka-cislo-error">
+              </div>
+              <p class="field__error" id="ka-cislo-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label class="field__label" for="ka-platnost">Platnosť (MM/RR) <span class="field__req" aria-hidden="true">*</span></label>
+                <input class="input" id="ka-platnost" name="platnost" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/RR" required data-rule="expiry" aria-describedby="ka-platnost-error">
+                <p class="field__error" id="ka-platnost-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="ka-cvc">CVC <span class="field__req" aria-hidden="true">*</span></label>
+                <input class="input" id="ka-cvc" name="cvc" type="password" inputmode="numeric" autocomplete="off" maxlength="3" required data-rule="digits" data-length="3" aria-describedby="ka-cvc-error">
+                <p class="field__error" id="ka-cvc-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ka-meno">Meno na karte <span class="field__req" aria-hidden="true">*</span></label>
+              <input class="input" id="ka-meno" value="Jana Nováková" name="meno" autocomplete="cc-name" maxlength="60" required aria-describedby="ka-meno-error">
+              <p class="field__error" id="ka-meno-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+            </div>
+            <label class="check"><span class="check__box"><input class="check__input" name="ulozit" type="checkbox" checked><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Uložiť kartu pre ďalšie platby</span></label>
+            <p class="secure-note"><img class="icon" src="../assets/icons/shield-gray.svg" alt="">Údaje karty spracúva platobná brána [názov doplniť].</p>
+            <div class="flow-actions">
+              <button class="btn" type="submit">Pridať kartu</button>
+              <button class="btn btn--text" type="button" data-card-cancel>Zrušiť</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Uložené karty -->
+        <section class="flow-step cards-page__list" aria-labelledby="ka-list-title">
+          <h2 class="flow-title" id="ka-list-title">Uložené karty</h2>
+          <ul class="flow-body list-reset" aria-label="Uložené karty">
+            <li class="card-row">
+              <span class="card-row__icon"><img class="icon" src="../assets/icons/pay-card-dark-yellow.svg" alt=""></span>
+              <div class="card-row__text">
+                <p class="card-row__name">Visa <span aria-hidden="true">•••• </span>4242</p>
+                <p class="card-row__meta">Platnosť 08/28</p>
+                <span class="badge badge--accent">Predvolená</span>
+              </div>
+              <button class="icon-btn icon-btn--text" type="button" aria-label="Možnosti karty Visa končiacej na 4242"><img class="icon" src="../assets/icons/more.svg" alt=""></button>
+
+            </li>
+          </ul>
+          <!-- Prázdny stav: zobrazí sa namiesto zoznamu, keď nie je uložená žiadna karta -->
+          <div class="empty-state empty-state--card" hidden>
+            <span class="empty-state__icon"><img class="icon" src="../assets/icons/pay-card.svg" alt=""></span>
+            <p class="empty-state__title">Zatiaľ nemáte uloženú kartu</p>
+            <p class="empty-state__text">Pridajte kartu a ďalšiu platbu vybavíte rýchlejšie.</p>
+          </div>
+          <p class="flow-note">Predvolená karta sa ponúkne pri ďalšej platbe.</p>
+          <div class="flow-actions">
+            <button class="btn" type="button" data-card-add><img class="icon" src="../assets/icons/plus.svg" alt="">Pridať kartu</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
