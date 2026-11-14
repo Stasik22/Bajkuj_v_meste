@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifikácie – Môj účet – Bajkuj v meste</title>
+  <meta name="description" content="Upozornenia k prenájmu Žltého bajku, platbám a dokumentom.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/pages/notifikacie.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item is-active" href="notifikacie.html"><img class="icon" src="../assets/icons/notification.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Notifikácie</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <main id="obsah" class="app__content">
+      <div class="page-head">
+        <h2 class="page-head__title">Notifikácie</h2>
+        <p class="page-head__lead">Upozornenia k prenájmu, platbám a dokumentom.</p>
+      </div>
+
+      <div class="notif-tools">
+        <div class="chips notif-chips" role="group" aria-label="Filtrovať notifikácie">
+          <button class="chip is-active" type="button" data-filter="all"><img class="icon" src="../assets/icons/check-white.svg" alt="">Všetky</button>
+          <button class="chip" type="button" data-filter="unread"><img class="icon" src="../assets/icons/check-white.svg" alt=""><span>Neprečítané (<span>2</span>)</span></button>
+          <button class="chip" type="button" data-filter="payments"><img class="icon" src="../assets/icons/check-white.svg" alt="">Platby</button>
+          <button class="chip" type="button" data-filter="rental"><img class="icon" src="../assets/icons/check-white.svg" alt="">Prenájom</button>
+        </div>
+        <button class="btn btn--m btn--text" type="button"><img class="icon" src="../assets/icons/check.svg" alt="">Označiť všetky ako prečítané</button>
+      </div>
+
+      <section class="notif-group" aria-labelledby="notif-dnes" data-group="today">
+        <h3 class="notif-group__label" id="notif-dnes">Dnes</h3>
+        <ul class="notif-list list-reset">
+          <li class="notif notif--unread" data-category="rental">
+            <span class="notif__dot" aria-hidden="true"></span>
+            <span class="notif__icon"><img class="icon" src="../assets/icons/lock-orange.svg" alt=""></span>
+            <div class="notif__text">
+              <p class="notif__title">Bajk je zamknutý</p>
+              <p class="notif__desc">Bajk č. 0009 ste zamkli o 08:57.</p>
+            </div>
+            <p class="notif__time">pred 2 h</p>
+          </li>
+          <li class="notif notif--unread" data-category="rental">
+            <span class="notif__dot" aria-hidden="true"></span>
+            <span class="notif__icon"><img class="icon" src="../assets/icons/unlock-orange.svg" alt=""></span>
+            <div class="notif__text">
+              <p class="notif__title">Bajk je odomknutý</p>
+              <p class="notif__desc">Bajk č. 0009 ste odomkli o 08:15.</p>
+            </div>
+            <p class="notif__time">pred 3 h</p>
+          </li>
+        </ul>
+      </section>
+      <section class="notif-group" aria-labelledby="notif-skor" data-group="earlier">
+        <h3 class="notif-group__label" id="notif-skor">Skôr</h3>
+        <ul class="notif-list list-reset">
+          <li class="notif" data-category="payments">
+            <span class="notif__dot" aria-hidden="true"></span>
+            <span class="notif__icon"><img class="icon" src="../assets/icons/pay-euro-orange.svg" alt=""></span>
+            <div class="notif__text">
+              <p class="notif__title">Platba prijatá</p>
+              <p class="notif__desc">Nájomné 30 € bolo uhradené.</p>
+            </div>
+            <p class="notif__time">01. 10. 2026</p>
+          </li>
+          <li class="notif" data-category="documents">
+            <span class="notif__dot" aria-hidden="true"></span>
+            <span class="notif__icon"><img class="icon" src="../assets/icons/document-orange.svg" alt=""></span>
+            <div class="notif__text">
+              <p class="notif__title">Zmluva je pripravená</p>
+              <p class="notif__desc">Nájomnú zmluvu nájdete v Dokumentoch.</p>
+            </div>
+            <p class="notif__time">01. 10. 2026</p>
+          </li>
+          <li class="notif" data-category="requests">
+            <span class="notif__dot" aria-hidden="true"></span>
+            <span class="notif__icon"><img class="icon" src="../assets/icons/check-orange.svg" alt=""></span>
+            <div class="notif__text">
+              <p class="notif__title">Žiadosť schválená</p>
+              <p class="notif__desc">Vaša žiadosť o Žltý bajk bola schválená.</p>
+            </div>
+            <p class="notif__time">28. 09. 2026</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Navigácia účtu (mobil)">
+  <ul class="bottom-nav__list">
+    <li><a class="bottom-nav__item" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Prehľad</a></li>
+    <li><a class="bottom-nav__item" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Prenájmy</a></li>
+    <li><a class="bottom-nav__item" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Platby</a></li>
+    <li><a class="bottom-nav__item" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Dokumenty</a></li>
+    <li><button class="bottom-nav__item is-active" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>Viac</button></li>
+  </ul>
+</nav>
+<div class="more-sheet" id="viac-menu" hidden>
+  <ul class="more-sheet__list">
+    <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+    <li><a class="menu-item is-active" href="notifikacie.html"><img class="icon" src="../assets/icons/notification.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+    <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Odhlásiť sa</a></li>
+  </ul>
+</div>
+</body>
+</html>

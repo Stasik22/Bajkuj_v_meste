@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platby – Môj účet – Bajkuj v meste</title>
+  <meta name="description" content="Platby za prenájom Žltého bajku, ich stav a uložené platobné karty.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <script src="../js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item is-active" href="platby.html"><img class="icon" src="../assets/icons/pay-euro.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Platby</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <main id="obsah" class="app__content">
+      <div class="page-head">
+        <h2 class="page-head__title">Platby</h2>
+        <p class="page-head__lead">Platby za prenájom a ich stav. Ukážkové údaje – zobrazujú všetky tri stavy.</p>
+      </div>
+
+      <section class="pay-due" aria-labelledby="platby-nezaplatene">
+        <span class="pay-due__icon"><img class="icon" src="../assets/icons/warning-orange.svg" alt=""></span>
+        <div class="pay-due__text">
+          <h3 class="pay-due__title" id="platby-nezaplatene">Máte nezaplatené platby</h3>
+          <p class="pay-due__desc">Uhraďte ich kartou alebo bankovým prevodom s QR kódom.</p>
+        </div>
+        <a class="btn btn--m pay-due__btn" href="platba.html">Prejsť na platbu</a>
+      </section>
+
+      <div class="card table-card desktop-only">
+        <table class="table data-table pay-table">
+          <thead>
+            <tr>
+              <th scope="col">Platba</th>
+              <th scope="col" class="pay-table__sum">Suma</th>
+              <th scope="col" class="pay-table__due">Splatnosť</th>
+              <th scope="col" class="pay-table__state">Stav</th>
+              <th scope="col" class="pay-table__action"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="pay-table__name"><span class="pay-table__title">Predĺženie prenájmu 10/2027 – 09/2028</span><span class="pay-table__vs">VS [variabilný symbol]</span></td>
+              <td>30,00 €</td>
+              <td>30. 09. 2027</td>
+              <td><span class="badge badge--warning">Nezaplatené</span></td>
+              <td class="pay-table__action"><a class="btn btn--s" href="platba.html" aria-label="Zaplatiť – Predĺženie prenájmu 10/2027 – 09/2028">Zaplatiť</a></td>
+            </tr>
+            <tr>
+              <td class="pay-table__name"><span class="pay-table__title">Prenájom 10/2026 – 09/2027</span><span class="pay-table__vs">VS [variabilný symbol]</span></td>
+              <td>30,00 €</td>
+              <td>01. 10. 2026</td>
+              <td><span class="badge badge--success">Zaplatené</span></td>
+              <td class="pay-table__action"></td>
+            </tr>
+            <tr>
+              <td class="pay-table__name"><span class="pay-table__title">Prenájom 10/2025 – 09/2026</span><span class="pay-table__vs">VS [variabilný symbol]</span></td>
+              <td>30,00 €</td>
+              <td>01. 10. 2025</td>
+              <td><span class="badge badge--danger">Po splatnosti</span></td>
+              <td class="pay-table__action"><a class="btn btn--s" href="platba.html" aria-label="Zaplatiť – Prenájom 10/2025 – 09/2026">Zaplatiť</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="pay-cards list-reset" aria-label="Platby za prenájom">
+        <li class="card pay-card">
+          <span class="badge badge--warning">Nezaplatené</span>
+          <div class="pay-card__head">
+            <p class="pay-card__title">Predĺženie prenájmu 10/2027 – 09/2028</p>
+            <p class="pay-card__vs">VS [variabilný symbol]</p>
+          </div>
+          <div class="pay-card__line">
+            <p class="pay-card__amount">30,00 €</p>
+            <p class="pay-card__due">Splatnosť 30. 09. 2027</p>
+          </div>
+          <a class="btn btn--m btn--block" href="platba.html" aria-label="Zaplatiť 30 € – Predĺženie prenájmu 10/2027 – 09/2028">Zaplatiť 30 €</a>
+        </li>
+        <li class="card pay-card">
+          <span class="badge badge--success">Zaplatené</span>
+          <div class="pay-card__head">
+            <p class="pay-card__title">Prenájom 10/2026 – 09/2027</p>
+            <p class="pay-card__vs">VS [variabilný symbol]</p>
+          </div>
+          <div class="pay-card__line">
+            <p class="pay-card__amount">30,00 €</p>
+            <p class="pay-card__due">Splatnosť 01. 10. 2026</p>
+          </div>
+        </li>
+        <li class="card pay-card">
+          <span class="badge badge--danger">Po splatnosti</span>
+          <div class="pay-card__head">
+            <p class="pay-card__title">Prenájom 10/2025 – 09/2026</p>
+            <p class="pay-card__vs">VS [variabilný symbol]</p>
+          </div>
+          <div class="pay-card__line">
+            <p class="pay-card__amount">30,00 €</p>
+            <p class="pay-card__due">Splatnosť 01. 10. 2025</p>
+          </div>
+          <a class="btn btn--m btn--block" href="platba.html" aria-label="Zaplatiť 30 € – Prenájom 10/2025 – 09/2026">Zaplatiť 30 €</a>
+        </li>
+      </ul>
+
+      <section class="card acc-card" aria-labelledby="platby-karty">
+        <div class="card__head">
+          <h3 class="card__title" id="platby-karty">Platobné karty</h3>
+          <a class="link" href="karty.html">Spravovať karty<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+        </div>
+        <ul class="saved-cards list-reset">
+          <li class="saved-card">
+            <span class="saved-card__icon"><img class="icon" src="../assets/icons/pay-card-dark-yellow.svg" alt=""></span>
+            <div class="saved-card__text">
+              <p class="saved-card__name">Visa <span aria-hidden="true">•••• </span>4242</p>
+              <p class="saved-card__meta">Platnosť 08/28</p>
+            </div>
+            <span class="badge badge--accent">Predvolená</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Navigácia účtu (mobil)">
+  <ul class="bottom-nav__list">
+    <li><a class="bottom-nav__item" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Prehľad</a></li>
+    <li><a class="bottom-nav__item" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Prenájmy</a></li>
+    <li><a class="bottom-nav__item is-active" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Platby</a></li>
+    <li><a class="bottom-nav__item" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Dokumenty</a></li>
+    <li><button class="bottom-nav__item" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>Viac</button></li>
+  </ul>
+</nav>
+<div class="more-sheet" id="viac-menu" hidden>
+  <ul class="more-sheet__list">
+    <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+    <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+    <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Odhlásiť sa</a></li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moje dokumenty – Môj účet – Bajkuj v meste</title>
+  <meta name="description" content="Nájomná zmluva, odovzdávací protokol a obchodné podmienky na zobrazenie, stiahnutie a tlač.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <script src="../js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item is-active" href="dokumenty.html"><img class="icon" src="../assets/icons/document.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Dokumenty</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <main id="obsah" class="app__content">
+      <div class="page-head">
+        <h2 class="page-head__title">Moje dokumenty</h2>
+        <p class="page-head__lead">Zmluva, odovzdávací protokol a obchodné podmienky – na zobrazenie, stiahnutie a tlač.</p>
+      </div>
+
+      <ul class="doc-list list-reset" aria-label="Moje dokumenty">
+        <li class="card doc-item">
+          <span class="doc-item__icon"><img class="icon" src="../assets/icons/document-dark-yellow.svg" alt=""></span>
+          <div class="doc-item__text">
+            <p class="doc-item__title">Nájomná zmluva č. [číslo]</p>
+            <p class="doc-item__meta">PDF · podpísaná 01. 10. 2026</p>
+          </div>
+          <span class="badge badge--success doc-item__badge">Podpísaná</span>
+          <div class="doc-item__actions"><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Zobraziť – Nájomná zmluva č. [číslo]"><img class="icon" src="../assets/icons/view.svg" alt=""></button><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Stiahnuť – Nájomná zmluva č. [číslo]"><img class="icon" src="../assets/icons/download.svg" alt=""></button><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Vytlačiť – Nájomná zmluva č. [číslo]"><img class="icon" src="../assets/icons/print.svg" alt=""></button></div>
+        </li>
+        <li class="card doc-item">
+          <span class="doc-item__icon"><img class="icon" src="../assets/icons/document-dark-yellow.svg" alt=""></span>
+          <div class="doc-item__text">
+            <p class="doc-item__title">Odovzdávací protokol</p>
+            <p class="doc-item__meta">PDF · 01. 10. 2026</p>
+          </div>
+          <span class="badge badge--success doc-item__badge">Podpísaný</span>
+          <div class="doc-item__actions"><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Zobraziť – Odovzdávací protokol"><img class="icon" src="../assets/icons/view.svg" alt=""></button><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Stiahnuť – Odovzdávací protokol"><img class="icon" src="../assets/icons/download.svg" alt=""></button><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Vytlačiť – Odovzdávací protokol"><img class="icon" src="../assets/icons/print.svg" alt=""></button></div>
+        </li>
+        <li class="card doc-item">
+          <span class="doc-item__icon"><img class="icon" src="../assets/icons/document-dark-yellow.svg" alt=""></span>
+          <div class="doc-item__text">
+            <p class="doc-item__title">Všeobecné obchodné podmienky</p>
+            <p class="doc-item__meta">PDF · účinné od [dátum]</p>
+          </div>
+          <span class="badge badge--info doc-item__badge">Platné</span>
+          <div class="doc-item__actions"><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Zobraziť – Všeobecné obchodné podmienky"><img class="icon" src="../assets/icons/view.svg" alt=""></button><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Stiahnuť – Všeobecné obchodné podmienky"><img class="icon" src="../assets/icons/download.svg" alt=""></button><button class="icon-btn icon-btn--text doc-item__btn" type="button" aria-label="Vytlačiť – Všeobecné obchodné podmienky"><img class="icon" src="../assets/icons/print.svg" alt=""></button></div>
+        </li>
+      </ul>
+
+      <div class="alert">
+        <span class="alert__icon"><img class="icon" src="../assets/icons/info-blue.svg" alt=""></span>
+        <div class="alert__body">
+          <p class="alert__title">Chýba vám dokument?</p>
+          <p class="alert__text">Napíšte nám na bajkujvmeste@trnava.sk.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Navigácia účtu (mobil)">
+  <ul class="bottom-nav__list">
+    <li><a class="bottom-nav__item" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Prehľad</a></li>
+    <li><a class="bottom-nav__item" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Prenájmy</a></li>
+    <li><a class="bottom-nav__item" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Platby</a></li>
+    <li><a class="bottom-nav__item is-active" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Dokumenty</a></li>
+    <li><button class="bottom-nav__item" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>Viac</button></li>
+  </ul>
+</nav>
+<div class="more-sheet" id="viac-menu" hidden>
+  <ul class="more-sheet__list">
+    <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+    <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+    <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Odhlásiť sa</a></li>
+  </ul>
+</div>
+</body>
+</html>
