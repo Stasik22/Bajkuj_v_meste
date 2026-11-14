@@ -6,6 +6,7 @@ Prehľad:
   Station, Bike        – stanovištia a bajky na mape
   Rental               – ročný prenájom jedného bajku
   Payment              – platba za prenájom (kartou alebo prevodom)
+  PaymentCard          – uložená platobná karta (len bezpečné údaje, nikdy celé číslo)
   Notification         – správy v účte (notifikacie.html)
   InterestRegistration, NotifySubscription, ContactMessage – verejné formuláre bez účtu
 
@@ -226,6 +227,7 @@ class Payment(Base):
     status: Mapped[PaymentStatus] = mapped_column(_enum(PaymentStatus), default=PaymentStatus.PENDING)
     provider: Mapped[str] = mapped_column(String(20))  # „dev", „stripe", „bank"
     provider_ref: Mapped[str | None] = mapped_column(String(100))  # variabilný symbol alebo ID platby v Stripe
+    card_label: Mapped[str | None] = mapped_column(String(40))  # „Visa •••• 4242", ak sa platilo uloženou kartou
     created_at: Mapped[datetime] = mapped_column(default=clock.now)
     paid_at: Mapped[datetime | None]
 
@@ -242,6 +244,60 @@ class Payment(Base):
     @property
     def amount_eur(self) -> float:
         return self.amount_cents / 100
+
+
+class CardBrand(StrEnum):
+    VISA = "visa"
+    MASTERCARD = "mastercard"
+    MAESTRO = "maestro"
+    AMEX = "amex"
+    OTHER = "other"
+
+
+CARD_BRAND_NAMES = {
+    CardBrand.VISA: "Visa",
+    CardBrand.MASTERCARD: "Mastercard",
+    CardBrand.MAESTRO: "Maestro",
+    CardBrand.AMEX: "American Express",
+    CardBrand.OTHER: "Karta",
+}
+
+
+class PaymentCard(Base):
+    """Uložená platobná karta (karty.html).
+
+    Ukladáme len to, čo treba na zobrazenie: typ, posledné 4 číslice, platnosť a meno.
+    Celé číslo karty ani CVC sem nikdy neprídu – zadávajú sa do platobnej brány
+    (Stripe) a tá nám vráti len svoje ID karty (provider_ref).
+    """
+
+    __tablename__ = "payment_cards"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    brand: Mapped[CardBrand] = mapped_column(_enum(CardBrand))
+    last4: Mapped[str] = mapped_column(String(4))
+    exp_month: Mapped[int]
+    exp_year: Mapped[int]  # celý rok, napr. 2028
+    holder_name: Mapped[str] = mapped_column(String(100))
+    provider: Mapped[str] = mapped_column(String(20))  # „dev" (testovací režim) alebo „stripe"
+    provider_ref: Mapped[str | None] = mapped_column(String(100))  # ID karty v Stripe (pm_...)
+    is_default: Mapped[bool] = mapped_column(default=False)  # ponúkne sa ako prvá pri platbe
+    created_at: Mapped[datetime] = mapped_column(default=clock.now)
+
+    def __str__(self) -> str:
+        return self.label
+
+    @property
+    def label(self) -> str:
+        """Ako kartu ukazujeme používateľovi: „Visa •••• 4242"."""
+        return f"{CARD_BRAND_NAMES[self.brand]} •••• {self.last4}"
+
+    @property
+    def is_expired(self) -> bool:
+        """Karta platí do konca mesiaca uvedeného na nej."""
+        today = clock.today()
+        return (self.exp_year, self.exp_month) < (today.year, today.month)
 
 
 class Notification(Base):
