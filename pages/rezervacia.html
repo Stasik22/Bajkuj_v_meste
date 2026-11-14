@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nový prenájom – Bajkuj v meste</title>
+  <meta name="description" content="Rezervácia Žltého bajku: výber bicykla a obdobia, súhrn, náhľad zmluvy a potvrdenie.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <link rel="stylesheet" href="../css/pages/flow.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/steps.js" defer></script>
+</head>
+<body>
+<div class="app app--flow">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Nový prenájom</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <div class="flow-header">
+  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Späť"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
+  <p class="flow-header__title" data-screen-title>Nový prenájom</p>
+  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Zavrieť a prejsť na prehľad"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+</div>
+    <main id="obsah" class="app__content flow" data-steps data-back="prehlad.html" data-start="select">
+
+      <!-- Krok 1 · Výber bajku a obdobia -->
+      <section class="flow-step" data-step="select" aria-labelledby="rez-1-title">
+        <form class="flow-step__form" data-validate novalidate data-next="summary" aria-labelledby="rez-1-title">
+          <div class="step-progress">
+            <p class="step-progress__text"><span class="step-progress__count">Krok 1 z 3</span><span class="step-progress__label">Bajk a obdobie</span></p>
+            <div class="step-progress__bars" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
+          </div>
+          <h2 class="flow-title" id="rez-1-title">Vyberte bajk a obdobie</h2>
+          <fieldset class="option-group">
+            <legend>Typ bicykla</legend>
+            <label class="option">
+              <span class="check__box"><input class="check__input" type="radio" name="typ" value="mestsky" checked required></span>
+              <span class="option__text"><span class="option__name">Mestský bicykel</span><span class="option__note">Štandardný</span></span>
+            </label>
+            <label class="option">
+              <span class="check__box"><input class="check__input" type="radio" name="typ" value="juniorsky" required></span>
+              <span class="option__text"><span class="option__name">Juniorský bicykel</span><span class="option__note">Limitovaný počet · pre nižší vzrast</span></span>
+            </label>
+            <label class="option">
+              <span class="check__box"><input class="check__input" type="radio" name="typ" value="seniorsky" required></span>
+              <span class="option__text"><span class="option__name">Seniorský bicykel</span><span class="option__note">Limitovaný počet · nižší posed</span></span>
+            </label>
+          </fieldset>
+          <fieldset class="option-group">
+            <legend>Obdobie prenájmu</legend>
+            <label class="option">
+              <span class="check__box"><input class="check__input" type="radio" name="obdobie" value="365" checked required></span>
+              <span class="option__text"><span class="option__name">365 dní</span><span class="option__note">12. 11. 2026 – 11. 11. 2027</span></span>
+              <span class="option__aside">30 €</span>
+            </label>
+            <label class="option is-disabled">
+              <span class="check__box"><input class="check__input" type="radio" name="obdobie" value="jazda" disabled></span>
+              <span class="option__text"><span class="option__name">Jednorazová jazda</span><span class="option__note">[návrh – zatiaľ nedostupné]</span></span>
+              <span class="option__aside">[cena doplniť]</span>
+            </label>
+          </fieldset>
+          <div class="field">
+            <label class="field__label" for="rez-zaciatok">Začiatok prenájmu <span class="field__req" aria-hidden="true">*</span></label>
+            <div class="field__control">
+              <span class="field__icon"><img class="icon" src="../assets/icons/calendar-gray-light.svg" alt=""></span>
+              <input class="input" id="rez-zaciatok" value="12. 11. 2026" name="zaciatok" inputmode="numeric" placeholder="DD. MM. RRRR" required data-rule="date" data-min-today aria-describedby="rez-zaciatok-hint rez-zaciatok-error">
+            </div>
+            <p class="field__hint" id="rez-zaciatok-hint">Prenájom skončí 11. 11. 2027.</p>
+            <p class="field__error" id="rez-zaciatok-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+          </div>
+          <div class="flow-actions">
+            <button class="btn" type="submit">Pokračovať<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Krok 2 · Súhrn a podmienky -->
+      <section class="flow-step" data-step="summary" aria-labelledby="rez-2-title" hidden>
+        <form class="flow-step__form" data-validate novalidate data-next="contract" aria-labelledby="rez-2-title">
+          <div class="step-progress">
+            <p class="step-progress__text"><span class="step-progress__count">Krok 2 z 3</span><span class="step-progress__label">Súhrn a podmienky</span></p>
+            <div class="step-progress__bars" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span></span></div>
+          </div>
+          <h2 class="flow-title" id="rez-2-title">Súhrn prenájmu</h2>
+          <div class="bike-summary">
+            <span class="photo-slot" aria-hidden="true"><img class="icon" src="../assets/icons/bike-dark-yellow.svg" alt="">FOTO</span>
+            <div class="bike-summary__text">
+              <p class="bike-summary__title">Mestský bicykel</p>
+              <p class="bike-summary__sub">So zámkom v cene</p>
+              <span class="badge badge--accent">Štandardný</span>
+            </div>
+          </div>
+          <dl class="kv kv--box">
+            <div class="kv__row"><dt class="kv__key">Obdobie</dt><dd class="kv__value">365 dní</dd></div>
+            <div class="kv__row"><dt class="kv__key">Začiatok</dt><dd class="kv__value">12. 11. 2026</dd></div>
+            <div class="kv__row"><dt class="kv__key">Koniec</dt><dd class="kv__value">11. 11. 2027</dd></div>
+            <div class="kv__row"><dt class="kv__key">Nájomca</dt><dd class="kv__value">Jana Nováková</dd></div>
+          </dl>
+          <div class="total-bar"><span class="total-bar__label">Spolu na úhradu</span><span class="total-bar__value">30 €</span></div>
+          <div class="flow-body">
+            <label class="check"><span class="check__box"><input class="check__input" id="rez-vop" name="vop" type="checkbox" required aria-describedby="rez-vop-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Súhlasím so Všeobecnými obchodnými podmienkami. <span aria-hidden="true">*</span></span></label>
+            <p class="field__error" id="rez-vop-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+            <a class="link" href="podmienky.html">Zobraziť obchodné podmienky<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+            <label class="check"><span class="check__box"><input class="check__input" id="rez-zmluva" name="zmluva" type="checkbox" required aria-describedby="rez-zmluva-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Oboznámil/a som sa s návrhom zmluvy. <span aria-hidden="true">*</span></span></label>
+            <p class="field__error" id="rez-zmluva-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+          </div>
+          <div class="flow-actions">
+            <button class="btn" type="submit">Zobraziť zmluvu<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+            <button class="btn btn--text" type="button" data-back-step>Späť</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Krok 3 · Náhľad zmluvy -->
+      <section class="flow-step" data-step="contract" aria-labelledby="rez-3-title" hidden>
+        <div class="step-progress">
+          <p class="step-progress__text"><span class="step-progress__count">Krok 3 z 3</span><span class="step-progress__label">Zmluva a potvrdenie</span></p>
+          <div class="step-progress__bars" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span></div>
+        </div>
+        <h2 class="flow-title" id="rez-3-title">Náhľad zmluvy</h2>
+        <article class="contract" aria-labelledby="rez-zmluva-nazov">
+          <h3 class="contract__title" id="rez-zmluva-nazov">Zmluva o nájme bicykla</h3>
+          <p class="contract__number">č. [číslo zmluvy]</p>
+          <p class="contract__term">Prenajímateľ</p>
+          <p>Mesto Trnava, Hlavná ulica 1, 917 71 Trnava</p>
+          <p class="contract__term">Nájomca</p>
+          <p>Jana Nováková, [adresa pobytu v Trnave]</p>
+          <p class="contract__term">Predmet nájmu</p>
+          <p>Mestský bicykel so zámkom, č. [pridelí sa pri prevzatí]</p>
+          <p class="contract__term">Doba nájmu</p>
+          <p>365 dní, od 12. 11. 2026 do 11. 11. 2027</p>
+          <p class="contract__term">Nájomné</p>
+          <p>30 € za 365 dní</p>
+          <div class="contract__lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p class="contract__foot">[Plné znenie zmluvy doplní mesto]</p>
+        </article>
+        <p class="flow-note">Zmluvu podpíšete priamo na mieste pri prevzatí bajku.</p>
+        <div class="flow-actions">
+          <button class="btn" type="button" data-go="success"><img class="icon" src="../assets/icons/check.svg" alt="">Potvrdiť prenájom</button>
+          <button class="btn btn--outline" type="button"><img class="icon" src="../assets/icons/download.svg" alt="">Stiahnuť PDF</button>
+        </div>
+      </section>
+
+      <!-- Úspech -->
+      <section class="flow-step" data-step="success" aria-labelledby="rez-ok-title" hidden>
+        <div class="result">
+          <span class="result__icon"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>
+          <h2 class="result__title" id="rez-ok-title">Prenájom je potvrdený</h2>
+          <p class="result__text">Ďalší krok je platba 30 €. Zmluvu podpíšete pri prevzatí bajku.</p>
+        </div>
+        <dl class="kv kv--box">
+          <div class="kv__row"><dt class="kv__key">Číslo prenájmu</dt><dd class="kv__value is-placeholder">[P-2026-0001]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Bajk</dt><dd class="kv__value">Mestský bicykel</dd></div>
+          <div class="kv__row"><dt class="kv__key">Obdobie</dt><dd class="kv__value">12. 11. 2026 – 11. 11. 2027</dd></div>
+          <div class="kv__row"><dt class="kv__key">Suma</dt><dd class="kv__value">30 €</dd></div>
+        </dl>
+        <div class="flow-actions">
+          <a class="btn" href="platba.html?platba=rezervacia">Prejsť na platbu<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn btn--outline" href="moj-prenajom.html">Zobraziť môj prenájom</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
