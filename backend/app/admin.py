@@ -1,5 +1,9 @@
 """Administrácia na /admin – správa bajkov, stanovíšť, prenájmov a formulárov.
-Prístup majú len používatelia s is_admin = True (vytvorí ich `python -m app.seed --admin ...`)."""
+
+Prístup majú len používatelia s is_admin = True (vytvorí ich `python -m app.seed --admin ...`).
+Každá trieda *Admin nižšie je jedna sekcia v menu administrácie: ktoré stĺpce ukázať,
+podľa čoho hľadať a čo sa smie upravovať. Postavené na knižnici sqladmin.
+"""
 
 from fastapi import FastAPI
 from sqladmin import Admin, ModelView, action
@@ -27,6 +31,11 @@ from app.services.payments import mark_paid
 
 
 class AdminAuth(AuthenticationBackend):
+    """Prihlásenie do administrácie – rovnaký e-mail a heslo ako na webe, ale len pre adminov.
+
+    Administrácia má vlastnú session (podpísanú settings.secret_key), nezávislú od webu.
+    """
+
     async def login(self, request: Request) -> bool:
         form = await request.form()
         email = str(form.get("username", "")).lower()
@@ -43,6 +52,7 @@ class AdminAuth(AuthenticationBackend):
         return True
 
     async def authenticate(self, request: Request) -> bool:
+        """Volá sa pri každej stránke administrácie. Odobraté práva admina platia hneď."""
         admin_id = request.session.get("admin_id")
         if not admin_id:
             return False
@@ -55,8 +65,8 @@ class UserAdmin(ModelView, model=User):
     name, name_plural, icon = "Používateľ", "Používatelia", "fa-solid fa-user"
     column_list = [User.id, User.email, User.first_name, User.last_name, User.phone, User.is_admin, User.created_at]
     column_searchable_list = [User.email, User.last_name]
-    form_excluded_columns = [User.password_hash, User.rentals]
-    can_create = False
+    form_excluded_columns = [User.password_hash, User.rentals]  # odtlačok hesla sa neukazuje ani neupravuje
+    can_create = False  # účty si zakladajú používatelia sami (alebo app.seed pre admina)
 
 
 class StationAdmin(ModelView, model=Station):
@@ -85,6 +95,7 @@ class PaymentAdmin(ModelView, model=Payment):
                    Payment.provider_ref, Payment.created_at, Payment.paid_at]
     column_labels = {Payment.amount_cents: "Suma (centy)", Payment.provider_ref: "VS / referencia"}
     column_searchable_list = [Payment.provider_ref]
+    # Platby sa ručne nemenia – jediná povolená zmena je akcia nižšie
     can_create = can_edit = can_delete = False
 
     @action(
@@ -95,10 +106,11 @@ class PaymentAdmin(ModelView, model=Payment):
         add_in_list=True,
     )
     async def mark_paid_action(self, request: Request) -> RedirectResponse:
+        """Potvrdenie bankového prevodu: prenájom sa aktivuje a používateľ dostane notifikáciu."""
         ids = [int(pk) for pk in request.query_params.get("pks", "").split(",") if pk]
         with SessionLocal() as db:
             for payment in db.scalars(select(Payment).where(Payment.id.in_(ids))):
-                if payment.status == PaymentStatus.PENDING:
+                if payment.status == PaymentStatus.PENDING:  # už zaplatené alebo zrušené preskočíme
                     mark_paid(db, payment)
             db.commit()
         return RedirectResponse(request.url_for("admin:list", identity=self.identity), status_code=302)
@@ -115,7 +127,7 @@ class InterestAdmin(ModelView, model=InterestRegistration):
         InterestRegistration.bike_type,
     ]
     column_searchable_list = [InterestRegistration.email, InterestRegistration.last_name]
-    can_export = True
+    can_export = True  # stiahnutie zoznamu ako CSV
 
 
 class NotifyAdmin(ModelView, model=NotifySubscription):
@@ -135,6 +147,7 @@ class NotificationAdmin(ModelView, model=Notification):
 
 
 def setup_admin(app: FastAPI) -> None:
+    """Pripojí administráciu k aplikácii. Poradie sekcií v menu = poradie nižšie."""
     admin = Admin(
         app,
         engine,
