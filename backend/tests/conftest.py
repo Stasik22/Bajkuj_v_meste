@@ -4,6 +4,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app import seed as seed_module
 from app.config import settings
 from app.db import Base, get_db
 from app.main import app
@@ -18,10 +19,12 @@ USER = {
 
 @pytest.fixture
 def db_session(monkeypatch):
-    """Každý test má vlastnú databázu v pamäti."""
+    """Každý test má vlastnú databázu v pamäti s ukážkovými dátami."""
     engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     Session = sessionmaker(engine, expire_on_commit=False)
     Base.metadata.create_all(engine)
+    monkeypatch.setattr(seed_module, "SessionLocal", Session)
+    seed_module.seed()
     return Session
 
 
