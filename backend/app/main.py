@@ -17,6 +17,7 @@ from app.config import settings
 from app.errors import setup_errors
 from app.middleware import setup_middleware
 from app.migrate import migrate
+from app.routers import auth
 from app.static import NoCacheStaticFiles
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2]
@@ -49,6 +50,9 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
+
+for module in (auth,):
+    app.include_router(module.router, prefix="/api")
 
 @app.get("/api/health", tags=["Systém"])
 def health() -> dict[str, str]:
