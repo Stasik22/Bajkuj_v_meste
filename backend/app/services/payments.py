@@ -20,6 +20,7 @@ from app.models import (
     BikeStatus,
     NotificationCategory,
     Payment,
+    PaymentCard,
     PaymentMethod,
     PaymentStatus,
     Rental,
@@ -39,14 +40,19 @@ def pending_transfer(db: Session, rental: Rental) -> Payment | None:
     )
 
 
-def pay_by_card(db: Session, rental: Rental) -> Payment:
-    """Platba kartou – v testovacom režime („dev") je hneď zaplatená."""
+def pay_by_card(db: Session, rental: Rental, card: PaymentCard | None = None) -> Payment:
+    """Platba kartou – v testovacom režime („dev") je hneď zaplatená.
+
+    card = uložená karta, ktorou sa platí (None = karta zadaná priamo pri platbe).
+    So Stripe by sa tu uloženej karte (card.provider_ref) poslala platba „off-session".
+    """
     payment = Payment(
         user_id=rental.user_id,
         rental_id=rental.id,
         amount_cents=rental.price_cents,
         method=PaymentMethod.CARD,
         provider="dev",
+        card_label=card.label if card else None,  # popis ostane, aj keď kartu neskôr odstráni
     )
     db.add(payment)
     db.flush()  # pridelí ID platbe, aby sa dalo zostaviť jej číslo
