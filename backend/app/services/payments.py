@@ -8,6 +8,8 @@ proces. Pre ostrú prevádzku sem patrí Stripe:
 
 Bankový prevod: vznikne čakajúca platba s variabilným symbolom. Keď peniaze prídu,
 administrátor ju v /admin → Platby označí ako zaplatenú (akcia „Označiť ako zaplatené").
+
+Funkcie tu necommitujú – o uložení rozhoduje endpoint, ktorý ich zavolal.
 """
 
 from sqlalchemy import select
@@ -27,6 +29,7 @@ from app.services.notify import notify
 
 
 def pending_transfer(db: Session, rental: Rental) -> Payment | None:
+    """Bankový prevod k prenájmu, ktorý ešte čaká na peniaze (ak existuje)."""
     return db.scalar(
         select(Payment).where(
             Payment.rental_id == rental.id,
@@ -37,6 +40,7 @@ def pending_transfer(db: Session, rental: Rental) -> Payment | None:
 
 
 def pay_by_card(db: Session, rental: Rental) -> Payment:
+    """Platba kartou – v testovacom režime („dev") je hneď zaplatená."""
     payment = Payment(
         user_id=rental.user_id,
         rental_id=rental.id,
@@ -45,8 +49,8 @@ def pay_by_card(db: Session, rental: Rental) -> Payment:
         provider="dev",
     )
     db.add(payment)
-    db.flush()
-    # Ak čakal bankový prevod, už nie je potrebný
+    db.flush()  # pridelí ID platbe, aby sa dalo zostaviť jej číslo
+    # Ak čakal bankový prevod, už nie je potrebný – prípadné peniaze z neho vráti administrátor
     transfer = pending_transfer(db, rental)
     if transfer:
         transfer.status = PaymentStatus.FAILED
@@ -55,6 +59,7 @@ def pay_by_card(db: Session, rental: Rental) -> Payment:
 
 
 def pay_by_transfer(db: Session, rental: Rental) -> Payment:
+    """Čakajúci bankový prevod. Opakovaná voľba prevodu vráti ten istý (nevzniknú duplicity)."""
     existing = pending_transfer(db, rental)
     if existing:
         return existing
@@ -64,7 +69,7 @@ def pay_by_transfer(db: Session, rental: Rental) -> Payment:
         amount_cents=rental.price_cents,
         method=PaymentMethod.TRANSFER,
         provider="bank",
-        provider_ref=rental.variable_symbol,
+        provider_ref=rental.variable_symbol,  # podľa VS administrátor spáruje platbu z výpisu
     )
     db.add(payment)
     db.flush()
@@ -72,6 +77,10 @@ def pay_by_transfer(db: Session, rental: Rental) -> Payment:
 
 
 def mark_paid(db: Session, payment: Payment) -> None:
+    """Platba prišla: označí ju ako zaplatenú, aktivuje prenájom a pošle notifikáciu.
+
+    Volá sa po platbe kartou a z administrácie po prijatí bankového prevodu.
+    """
     rental = payment.rental
     payment.status = PaymentStatus.PAID
     payment.paid_at = clock.now()
@@ -84,7 +93,7 @@ def mark_paid(db: Session, payment: Payment) -> None:
         rental.status = RentalStatus.ACTIVE
         rental.bike.status = BikeStatus.RENTED
 
-    amount = f"{payment.amount_cents / 100:.2f}".replace(".", ",")
+    amount = f"{payment.amount_cents / 100:.2f}".replace(".", ",")  # slovenský zápis: 30,00
     notify(
         db,
         rental.user_id,

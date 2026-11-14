@@ -13,10 +13,13 @@
   <link rel="stylesheet" href="../css/pages/account.css">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
   <script src="../js/validation.js" defer></script>
   <script src="../js/steps.js" defer></script>
+  <script src="../js/pages/moj-prenajom.js" defer></script>
 </head>
-<body>
+<body data-auth="required">
 <div class="app app--flow">
   <aside class="sidebar" aria-label="Môj účet">
   <a class="logo" href="../index.html">
@@ -113,7 +116,7 @@
 
       <!-- Ukončenie (potvrdenie) -->
       <section class="flow-step" data-step="end" data-header-title="Ukončiť prenájom" aria-labelledby="mp-end-title" hidden>
-        <form class="flow-step__form" data-validate novalidate aria-labelledby="mp-end-title">
+        <form class="flow-step__form" data-validate novalidate data-async aria-labelledby="mp-end-title">
           <div class="result">
             <span class="result__icon result__icon--warning"><img class="icon" src="../assets/icons/warning-orange.svg" alt=""></span>
             <h2 class="result__title" id="mp-end-title">Ukončiť prenájom skôr?</h2>

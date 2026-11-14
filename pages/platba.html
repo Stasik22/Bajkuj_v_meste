@@ -13,10 +13,13 @@
   <link rel="stylesheet" href="../css/pages/account.css">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
   <script src="../js/validation.js" defer></script>
   <script src="../js/steps.js" defer></script>
+  <script src="../js/pages/platba.js" defer></script>
 </head>
-<body>
+<body data-auth="required">
 <div class="app app--flow">
   <aside class="sidebar" aria-label="Môj účet">
   <a class="logo" href="../index.html">
@@ -82,7 +85,7 @@
 
       <!-- 2 · Spôsob platby -->
       <section class="flow-step" data-step="method" aria-labelledby="pl-2-title" hidden>
-        <form class="flow-step__form" data-validate novalidate data-next="success" aria-labelledby="pl-2-title">
+        <form class="flow-step__form" data-validate novalidate data-next="success" data-async aria-labelledby="pl-2-title">
           <h2 class="flow-title" id="pl-2-title">Spôsob platby</h2>
           <fieldset class="option-group">
             <label class="option">
@@ -128,7 +131,7 @@
         </div>
         <div class="flow-actions">
           <a class="btn" href="platby.html">Hotovo</a>
-          <button class="btn btn--outline" type="button">Kopírovať platobné údaje</button>
+          <button class="btn btn--outline" type="button" data-action="copy-bank">Kopírovať platobné údaje</button>
         </div>
       </section>
 
@@ -163,7 +166,7 @@
           <div class="kv__row"><dt class="kv__key">Spôsob platby</dt><dd class="kv__value">Visa •••• 4242</dd></div>
         </dl>
         <div class="flow-actions">
-          <button class="btn" type="button"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
+          <button class="btn" type="button" data-action="retry-pay"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
           <button class="btn btn--outline" type="button" data-go="method">Zmeniť spôsob platby</button>
         </div>
       </section>

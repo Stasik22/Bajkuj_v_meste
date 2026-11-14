@@ -54,4 +54,24 @@
       { passive: true }
     );
   });
+
+  /* ---------- Kontaktný formulár ---------- */
+  var contact = document.querySelector(".contact-form");
+  if (contact) {
+    Api.onValid(
+      contact,
+      async function () {
+        var f = contact.elements;
+        var result = await Api.post("/contact", {
+          name: f.meno.value.trim() || null,
+          email: f.email.value.trim(),
+          message: f.sprava.value.trim(),
+          consent: f.suhlas.checked
+        });
+        contact.reset();
+        Api.alert(contact, result.detail, { kind: "success", title: "Ďakujeme" });
+      },
+      { fields: { name: "meno", message: "sprava", consent: "suhlas" }, allowAnonymous: true }
+    );
+  }
 })();

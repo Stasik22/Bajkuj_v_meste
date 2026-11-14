@@ -12,10 +12,13 @@
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
   <script src="../js/validation.js" defer></script>
   <script src="../js/steps.js" defer></script>
+  <script src="../js/pages/zamknutie.js" defer></script>
 </head>
-<body>
+<body data-auth="required">
 <div class="app app--flow">
   <aside class="sidebar" aria-label="Môj účet">
   <a class="logo" href="../index.html">
@@ -56,7 +59,7 @@
 
       <!-- 1 · Potvrdenie parkovania -->
       <section class="flow-step" data-step="confirm" aria-labelledby="zam-title">
-        <form class="flow-step__form" data-validate novalidate data-next="success" aria-labelledby="zam-title">
+        <form class="flow-step__form" data-validate novalidate data-next="success" data-async aria-labelledby="zam-title">
           <div class="flow-step__head">
             <h2 class="flow-title" id="zam-title">Zamknutie bajku č. 0009</h2>
             <p class="flow-lead">Pred zamknutím skontrolujte, že je bajk správne zaparkovaný.</p>
@@ -116,7 +119,7 @@
           </div>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
+          <button class="btn" type="button" data-action="lock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
           <a class="btn btn--outline" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Nahlásiť problém</a>
         </div>
       </section>
@@ -129,7 +132,7 @@
           <p class="result__text">Nepodarilo sa spojiť so zámkom. Skontrolujte internet a Bluetooth v telefóne a skúste to znova.</p>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
+          <button class="btn" type="button" data-action="lock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
           <a class="btn btn--text" href="moj-prenajom.html">Zavrieť</a>
         </div>
       </section>

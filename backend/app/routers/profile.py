@@ -1,3 +1,9 @@
+"""Môj účet: prehľad, profil, platby a notifikácie (stránky v sekcii účtu).
+
+Všetky endpointy sú len pre prihláseného používateľa (CurrentUser) a vždy pracujú
+iba s jeho vlastnými dátami – filtrujú podľa user.id.
+"""
+
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import func, select, update
 
@@ -9,10 +15,18 @@ from app.schemas import NotificationOut, OverviewOut, PaymentOut, ProfileUpdate,
 
 router = APIRouter(prefix="/me", tags=["Môj účet"])
 
+# Tieto údaje sa pri úprave profilu nedajú vymazať (prázdna hodnota sa ignoruje)
+REQUIRED_FIELDS = ("first_name", "last_name", "email", "phone")
+
 
 @router.get("/overview", response_model=OverviewOut)
 def overview(user: CurrentUser, db: DB) -> OverviewOut:
-    expire_unpaid(db)
+    """Všetko pre hlavičku a bočné menu účtu jednou požiadavkou.
+
+    Meno do menu, počet neprečítaných notifikácií a nezaplatených prenájmov (červené
+    odznaky), aktuálny prenájom a posledná platba (karty na prehlad.html).
+    """
+    expire_unpaid(db)  # nech sa nezaplatené rezervácie po splatnosti neukazujú ako otvorené
     unread = db.scalar(
         select(func.count()).select_from(Notification).where(
             Notification.user_id == user.id, Notification.is_read.is_(False)
@@ -23,6 +37,7 @@ def overview(user: CurrentUser, db: DB) -> OverviewOut:
             Rental.user_id == user.id, Rental.status == RentalStatus.PENDING_PAYMENT
         )
     )
+    # Najnovší otvorený prenájom (používateľ môže mať naraz najviac jeden, pozri create_rental)
     rental = db.scalar(
         select(Rental)
         .where(Rental.user_id == user.id, Rental.status.in_(OPEN))
@@ -44,14 +59,15 @@ def overview(user: CurrentUser, db: DB) -> OverviewOut:
 
 @router.patch("", response_model=UserOut)
 def update_profile(data: ProfileUpdate, user: CurrentUser, db: DB) -> User:
-    changes = data.model_dump(exclude_unset=True)
+    """Uloží zmeny z profil.html. 409, ak nový e-mail už používa iný účet."""
+    changes = data.model_dump(exclude_unset=True)  # len polia, ktoré front naozaj poslal
     if "email" in changes:
         changes["email"] = changes["email"].lower()
         other = find_by_email(db, changes["email"])
         if other and other.id != user.id:
             raise HTTPException(status.HTTP_409_CONFLICT, EMAIL_TAKEN)
     for field, value in changes.items():
-        if value is None and field in ("first_name", "last_name", "email", "phone"):
+        if value is None and field in REQUIRED_FIELDS:
             continue  # povinné údaje sa nedajú vymazať
         setattr(user, field, value)
     db.commit()
@@ -60,15 +76,18 @@ def update_profile(data: ProfileUpdate, user: CurrentUser, db: DB) -> User:
 
 @router.get("/payments", response_model=list[PaymentOut])
 def my_payments(user: CurrentUser, db: DB) -> list[Payment]:
+    """Všetky platby používateľa, najnovšie prvé (platby.html)."""
     query = select(Payment).where(Payment.user_id == user.id).order_by(Payment.created_at.desc())
     return list(db.scalars(query))
 
 
 @router.get("/notifications", response_model=list[NotificationOut])
 def my_notifications(user: CurrentUser, db: DB, limit: int = 50) -> list[Notification]:
+    """Notifikácie, najnovšie prvé (notifikacie.html). limit = koľko ich vrátiť, najviac 200."""
     query = (
         select(Notification)
         .where(Notification.user_id == user.id)
+        # Pri rovnakom čase rozhodne ID, aby poradie bolo vždy rovnaké
         .order_by(Notification.created_at.desc(), Notification.id.desc())
         .limit(min(max(limit, 1), 200))
     )
@@ -77,12 +96,14 @@ def my_notifications(user: CurrentUser, db: DB, limit: int = 50) -> list[Notific
 
 @router.post("/notifications/read-all", status_code=status.HTTP_204_NO_CONTENT)
 def mark_all_read(user: CurrentUser, db: DB) -> None:
+    """Tlačidlo „Označiť všetko ako prečítané"."""
     db.execute(update(Notification).where(Notification.user_id == user.id).values(is_read=True))
     db.commit()
 
 
 @router.post("/notifications/{notification_id}/read", response_model=NotificationOut)
 def mark_read(notification_id: int, user: CurrentUser, db: DB) -> Notification:
+    """Označí jednu notifikáciu ako prečítanú. Cudzia notifikácia vráti 404, akoby neexistovala."""
     notification = db.get(Notification, notification_id)
     if not notification or notification.user_id != user.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Notifikácia neexistuje.")

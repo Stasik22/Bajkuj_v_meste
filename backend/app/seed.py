@@ -2,6 +2,9 @@
 
     uv run python -m app.seed
     uv run python -m app.seed --admin admin@bajkuj.sk --password TajneHeslo123
+
+Dá sa spustiť opakovane: čo už v databáze je, sa nepridá druhý raz.
+S --admin vytvorí administrátora, alebo existujúcemu účtu dá práva admina a nové heslo.
 """
 
 import argparse
@@ -36,12 +39,14 @@ BIKES = [
 
 def seed(admin_email: str | None = None, admin_password: str | None = None) -> None:
     with SessionLocal() as db:
+        # Stanovištia – pridáme len tie, ktoré ešte nie sú (podľa kódu)
         stations = {s.code: s for s in db.scalars(select(Station))}
         for code, name, lat, lng in STATIONS:
             if code not in stations:
                 stations[code] = Station(code=code, name=name, lat=lat, lng=lng)
                 db.add(stations[code])
 
+        # Bajky – pridáme len tie, ktoré ešte nie sú (podľa čísla)
         existing = set(db.scalars(select(Bike.number)))
         for number, type_, status, station, lat, lng in BIKES:
             if number not in existing:
@@ -67,5 +72,5 @@ if __name__ == "__main__":
     parser.add_argument("--admin", help="e-mail administrátora")
     parser.add_argument("--password", help="heslo administrátora")
     args = parser.parse_args()
-    migrate()
+    migrate()  # tabuľky musia existovať skôr, než do nich niečo vložíme
     seed(args.admin, args.password)
