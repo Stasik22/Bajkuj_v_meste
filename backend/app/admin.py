@@ -21,6 +21,7 @@ from app.models import (
     Notification,
     NotifySubscription,
     Payment,
+    PaymentCard,
     PaymentStatus,
     Rental,
     Station,
@@ -116,6 +117,14 @@ class PaymentAdmin(ModelView, model=Payment):
         return RedirectResponse(request.url_for("admin:list", identity=self.identity), status_code=302)
 
 
+class CardAdmin(ModelView, model=PaymentCard):
+    name, name_plural, icon = "Karta", "Platobné karty", "fa-solid fa-credit-card"
+    column_list = [PaymentCard.user_id, PaymentCard.brand, PaymentCard.last4, PaymentCard.exp_month,
+                   PaymentCard.exp_year, PaymentCard.holder_name, PaymentCard.provider, PaymentCard.is_default]
+    # Karty spravuje len používateľ sám; administrátor ich vidí kvôli podpore
+    can_create = can_edit = False
+
+
 class InterestAdmin(ModelView, model=InterestRegistration):
     name, name_plural, icon = "Záujemca", "Registrácie záujmu", "fa-solid fa-clipboard-list"
     column_list = [
@@ -159,6 +168,7 @@ def setup_admin(app: FastAPI) -> None:
         StationAdmin,
         RentalAdmin,
         PaymentAdmin,
+        CardAdmin,
         UserAdmin,
         InterestAdmin,
         NotifyAdmin,

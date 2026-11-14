@@ -39,6 +39,7 @@ from app.schemas import (
     RentalOut,
     UnlockIn,
 )
+from app.routers.cards import get_own_card
 from app.services import locks, payments
 from app.services.notify import notify
 
@@ -168,6 +169,7 @@ def pay(rental_id: int, user: CurrentUser, db: DB, data: PayIn | None = None) ->
     """Zaplatenie prenájmu.
 
     Karta:  prenájom je hneď aktívny (zatiaľ testovací režim, pozri services/payments.py).
+            S card_id sa platí uloženou kartou (karty.html); musí patriť používateľovi a platiť.
     Prevod: vznikne čakajúca platba a odpoveď obsahuje bankové údaje; prenájom sa
             aktivuje, až keď administrátor potvrdí prijatie peňazí.
     409, ak prenájom už nečaká na platbu (zaplatený, zrušený, vypršaný).
@@ -187,7 +189,10 @@ def pay(rental_id: int, user: CurrentUser, db: DB, data: PayIn | None = None) ->
             amount_eur=rental.price_eur,
         )
     else:
-        payment = payments.pay_by_card(db, rental)
+        card = get_own_card(db, user, data.card_id) if data and data.card_id else None
+        if card and card.is_expired:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Karta je po dátume platnosti. Vyberte inú.")
+        payment = payments.pay_by_card(db, rental, card)
         bank = None
     db.commit()
     return PayResult(
