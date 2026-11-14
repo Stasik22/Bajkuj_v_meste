@@ -7,6 +7,13 @@ from sqlalchemy.pool import StaticPool
 from app.config import settings
 from app.db import Base, get_db
 from app.main import app
+from app.ratelimit import login_limiter
+
+USER = {
+    "first_name": "Jana", "last_name": "Nová", "email": "jana@example.sk",
+    "phone": "+421 900 123 456", "password": "heslo1234",
+    "accept_terms": True, "accept_gdpr": True,
+}
 
 
 @pytest.fixture
@@ -21,6 +28,7 @@ def db_session(monkeypatch):
 @pytest.fixture
 def client(db_session, monkeypatch):
     monkeypatch.setattr(settings, "auto_migrate", False)
+    login_limiter._failures.clear()
 
     def override():
         with db_session() as session:
@@ -30,3 +38,10 @@ def client(db_session, monkeypatch):
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def user(client):
+    r = client.post("/api/auth/register", json=USER)
+    assert r.status_code == 201, r.text
+    return r.json()
