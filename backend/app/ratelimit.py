@@ -49,5 +49,12 @@ class LoginLimiter:
         with self._lock:
             self._failures.pop(key, None)
 
+    def reset_user(self, email: str) -> None:
+        """Zabudne chyby pre e-mail zo všetkých IP adries (napr. po obnovení hesla)."""
+        suffix = f"|{email.lower()}"
+        with self._lock:
+            for key in [k for k in self._failures if k.endswith(suffix)]:
+                del self._failures[key]
+
 
 login_limiter = LoginLimiter()

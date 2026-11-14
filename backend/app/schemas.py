@@ -111,6 +111,30 @@ class SessionStatus(BaseModel):
     first_name: str | None
 
 
+class ChangePasswordIn(BaseModel):
+    """Zmena hesla v profile – treba zadať aj súčasné heslo."""
+
+    current_password: str = Field(min_length=1, max_length=200)
+    new_password: str = Field(max_length=200)
+
+    _password = field_validator("new_password")(check_password)
+
+
+class ForgotPasswordIn(BaseModel):
+    """„Zabudli ste heslo?" – e-mail, kam poslať odkaz na obnovenie."""
+
+    email: EmailStr
+
+
+class ResetPasswordIn(BaseModel):
+    """Nové heslo z odkazu v e-maile (token je z adresy odkazu)."""
+
+    token: str = Field(min_length=1, max_length=2000)
+    password: str = Field(max_length=200)
+
+    _password = field_validator("password")(check_password)
+
+
 class UserOut(Out):
     id: int
     email: str
