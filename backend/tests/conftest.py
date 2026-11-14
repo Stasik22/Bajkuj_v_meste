@@ -4,6 +4,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app import clock
 from app import seed as seed_module
 from app.config import settings
 from app.db import Base, get_db
@@ -48,3 +49,12 @@ def user(client):
     r = client.post("/api/auth/register", json=USER)
     assert r.status_code == 201, r.text
     return r.json()
+
+
+TODAY = clock.today().isoformat()
+
+
+def new_rental(client, bike_type="seniorsky", start=TODAY):
+    return client.post("/api/rentals", json={
+        "bike_type": bike_type, "start_date": start, "accept_terms": True, "accept_contract": True,
+    })
