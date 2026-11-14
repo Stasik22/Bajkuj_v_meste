@@ -1,0 +1,1150 @@
+/* =========================================================
+   Domov – Figma „00 – Domov (finálna verzia s fotkami)"
+   Desktop 1440 (74:2386) · Mobil 390 (75:2851)
+   ========================================================= */
+
+/* Veľkosť ikon v tejto časti (predvolene 24 px) */
+.faq-item__plus .icon,
+.faq-item__close .icon,
+.notice__icon .icon,
+.float-card__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.price-card__check .icon,
+.pill__icon .icon,
+.photo-tag .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Oznam (registrácia pozastavená) ---------- */
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px var(--page-gutter);
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+}
+
+.notice__icon {
+  display: inline-flex;
+}
+
+.notice__text {
+  font: var(--type-label-m);
+}
+
+/* ---------- Spoločné: fotky ---------- */
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Výrez fotiek podľa návrhu */
+.photo--hero {
+  object-position: 35.9% 50%;
+}
+
+.photo--how {
+  object-position: 81.8% 50%;
+}
+
+.photo--bike-city {
+  object-position: 50% 78.5%;
+}
+
+.photo--benefits {
+  object-position: 50% 50%;
+}
+
+/* ---------- Spoločné: sekcie ---------- */
+.section {
+  padding-block: 96px;
+  background-color: var(--bg-surface);
+}
+
+.section--page {
+  background-color: var(--bg-page);
+}
+
+.section__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-head__title {
+  max-width: 656px;
+  font: var(--type-display-l);
+  letter-spacing: var(--ls-display-l);
+}
+
+.section-head__lead {
+  max-width: 640px;
+  font: var(--type-body-l);
+  color: var(--text-secondary);
+}
+
+.section-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Štítok (pill) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 8px 16px 8px 8px;
+  font: var(--type-label-m);
+  color: var(--text-accent-strong);
+  background-color: var(--bg-accent-subtle);
+  border-radius: 999px;
+}
+
+.pill__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--bg-accent);
+  border-radius: 999px;
+}
+
+.pill__icon .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-bottom: 67px;
+  background-color: var(--bg-surface);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ". photo"
+    "text photo"
+    "stats photo"
+    ". photo";
+  column-gap: 64px;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  grid-area: text;
+}
+
+.hero__title {
+  font: var(--type-display-xl);
+  letter-spacing: var(--ls-display-xl);
+}
+
+.hero__lead {
+  font: var(--type-body-l);
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__photo {
+  position: relative;
+  grid-area: photo;
+  align-self: center;
+  height: 620px;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.photo-tag {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font: var(--type-label-m);
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border-radius: 999px;
+}
+
+.photo-tag .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.float-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 16px 16px;
+  background-color: var(--bg-surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-l);
+}
+
+.float-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 12px;
+}
+
+.float-card__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.float-card__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.float-card__title {
+  font: var(--type-label-m);
+}
+
+.float-card__sub {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.stats {
+  display: flex;
+  grid-area: stats;
+  gap: 40px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-default);
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.stats__value {
+  margin: 0;
+  font: var(--type-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+.stats__label {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+/* ---------- Rozloženie: text + fotka ---------- */
+.split {
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 64px;
+}
+
+.split--photo-right {
+  grid-template-columns: minmax(0, 1fr) 560px;
+  grid-template-areas:
+    ". photo"
+    "head photo"
+    "body photo"
+    ". photo";
+}
+
+.split--photo-left {
+  grid-template-columns: 560px minmax(0, 1fr);
+  grid-template-areas:
+    "photo ."
+    "photo head"
+    "photo body"
+    "photo .";
+}
+
+.split__head {
+  grid-area: head;
+}
+
+.split__body {
+  grid-area: body;
+}
+
+.split__photo {
+  grid-area: photo;
+  align-self: center;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.split--photo-right .split__head {
+  margin-bottom: 32px;
+}
+
+.split--photo-left .split__head {
+  margin-bottom: 24px;
+}
+
+.split--photo-left .split__photo {
+  height: 640px;
+}
+
+/* ---------- Ako to funguje: karty krokov ---------- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+}
+
+.step-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font: var(--type-label-l);
+  background-color: var(--bg-accent);
+  border-radius: 999px;
+}
+
+.step-card__title {
+  font: var(--type-h4);
+}
+
+.step-card__text {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+/* ---------- Karty bicyklov a aktualít ---------- */
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+}
+
+.news-card__photo {
+  height: 200px;
+}
+
+.news-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.news-card__date {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.news-card__title {
+  font: var(--type-h4);
+}
+
+.news-card__text {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+/* Indikátor posunu (mobil) */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dots__dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--border-strong);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.dots__dot.is-active {
+  width: 24px;
+  background-color: var(--text-primary);
+}
+
+/* ---------- Výhody ---------- */
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  background-color: var(--bg-accent-soft);
+  border-radius: 24px;
+}
+
+.benefit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background-color: var(--bg-accent);
+  border-radius: 16px;
+}
+
+.benefit__icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.benefit__title {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.benefit__text {
+  color: var(--text-secondary);
+}
+
+.student-band {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 48px 56px;
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border-radius: 32px;
+}
+
+.student-band__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background-color: var(--bg-accent);
+  border-radius: 24px;
+}
+
+.student-band__icon .icon {
+  width: 48px;
+  height: 48px;
+}
+
+.student-band__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.student-band__title {
+  font: var(--type-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.student-band__sub {
+  color: var(--text-disabled);
+}
+
+.student-band__btn {
+  flex-shrink: 0;
+}
+
+.student-band :focus-visible {
+  outline-color: var(--bg-accent);
+}
+
+/* ---------- Cenník ---------- */
+.pricing {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.pricing__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.terms-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 32px;
+  background-color: var(--bg-page);
+  border-radius: 24px;
+}
+
+.terms-box__title {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.terms-box__text {
+  color: var(--text-secondary);
+}
+
+.price-card {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 400px;
+  padding: 40px;
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border-radius: 32px;
+}
+
+.price-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-card__amount {
+  font: var(--type-display-xl);
+  letter-spacing: var(--ls-display-xl);
+}
+
+.price-card__period {
+  font: var(--type-body-l);
+  color: var(--text-disabled);
+}
+
+.price-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.price-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .price-card__list li {
+    white-space: nowrap;
+  }
+}
+
+.price-card__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--bg-accent);
+  border-radius: 999px;
+}
+
+.price-card :focus-visible {
+  outline-color: var(--bg-accent);
+}
+
+/* ---------- Časté otázky ---------- */
+.faq {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.faq__intro {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 400px;
+}
+
+.faq__title {
+  font: var(--type-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+.faq__lead {
+  color: var(--text-secondary);
+}
+
+.faq__lead a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.faq__list {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.faq-item__heading {
+  font: inherit;
+}
+
+.faq-item__btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 24px 0;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.faq-item__q {
+  flex: 1 1 0;
+  font: var(--type-h4);
+  color: var(--text-primary);
+}
+
+.faq-item__toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border-radius: 999px;
+}
+
+.faq-item__close {
+  display: none;
+}
+
+.faq-item__btn.is-open .faq-item__toggle {
+  background-color: var(--bg-accent);
+}
+
+.faq-item__btn.is-open .faq-item__plus {
+  display: none;
+}
+
+.faq-item__btn.is-open .faq-item__close {
+  display: inline-flex;
+}
+
+.faq-item__a {
+  padding-bottom: 24px;
+  margin-top: -12px;
+  color: var(--text-secondary);
+}
+
+.faq-item__a a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ---------- Kontakt ---------- */
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.contact__info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.contact__info .section-head__title,
+.contact__info .section-head__lead {
+  max-width: 520px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-item__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 12px;
+}
+
+.contact-item__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item__label {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.contact-item__value {
+  font: var(--type-body-m-strong);
+  color: var(--text-primary);
+}
+
+.contact-form {
+  flex-shrink: 0;
+  width: 560px;
+  padding: 40px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+  box-shadow: var(--shadow-m);
+}
+
+/* =========================================================
+   Medzi desktopom a tabletom: dvojstĺpce sa zúžia a potom zložia
+   ========================================================= */
+@media (max-width: 1279px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    column-gap: 48px;
+  }
+
+  .split,
+  .pricing,
+  .faq,
+  .contact {
+    column-gap: 48px;
+    gap: 48px;
+  }
+
+  .split--photo-right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .split--photo-left {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .hero__title {
+    font: var(--type-display-l);
+    letter-spacing: var(--ls-display-l);
+  }
+
+  .contact-form {
+    width: 480px;
+  }
+
+  .faq__intro {
+    width: 320px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-block: 32px 56px;
+  }
+
+  .hero__inner,
+  .split--photo-right,
+  .split--photo-left {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 32px;
+  }
+
+  .hero__inner {
+    grid-template-areas:
+      "text"
+      "photo"
+      "stats";
+  }
+
+  .stats {
+    margin-top: 0;
+  }
+
+  .split--photo-right,
+  .split--photo-left {
+    grid-template-areas:
+      "head"
+      "photo"
+      "body";
+  }
+
+  .split .split__head {
+    margin-bottom: 0;
+  }
+
+  .hero__photo,
+  .split__photo,
+  .split--photo-left .split__photo {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .card-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing,
+  .faq,
+  .contact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .faq__intro,
+  .contact-form,
+  .price-card {
+    width: auto;
+  }
+
+  .student-band {
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 40px;
+  }
+}
+
+/* =========================================================
+   Mobil 390
+   ========================================================= */
+@media (max-width: 767px) {
+  .notice {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 12px 16px;
+  }
+
+  .notice__icon .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .notice__text {
+    flex: 1 1 0;
+    font: var(--type-caption);
+  }
+
+  .section {
+    padding-block: 56px;
+  }
+
+  .section__stack {
+    gap: 24px;
+  }
+
+  .section-head {
+    gap: 8px;
+  }
+
+  .section-head__title {
+    font: var(--type-h1);
+    letter-spacing: var(--ls-h1);
+  }
+
+  .section-head__lead {
+    font: var(--type-body-m);
+  }
+
+  /* Hero */
+  .hero {
+    padding-block: 24px;
+  }
+
+  .hero__inner {
+    row-gap: 24px;
+  }
+
+  .hero__text {
+    gap: 24px;
+  }
+
+  .pill {
+    padding: 8px 12px 8px 8px;
+  }
+
+  .pill__icon {
+    width: auto;
+    height: auto;
+    background-color: transparent;
+  }
+
+  .pill__icon .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero__title {
+    font: var(--type-display-m);
+    letter-spacing: var(--ls-display-m);
+  }
+
+  .hero__lead {
+    font: var(--type-body-m);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__photo {
+    height: 370px;
+    aspect-ratio: auto;
+    border-radius: 24px;
+  }
+
+  .photo-tag {
+    top: auto;
+    right: auto;
+    bottom: 16px;
+    left: 16px;
+    padding: 8px 12px;
+    font: var(--type-caption);
+  }
+
+  .photo-tag .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .stats {
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .stats__item {
+    gap: 0;
+  }
+
+  .stats__value {
+    font: var(--type-h2);
+    letter-spacing: var(--ls-h2);
+  }
+
+  .stats__label {
+    font: var(--type-caption);
+  }
+
+  /* Text + fotka */
+  .split--photo-right,
+  .split--photo-left {
+    row-gap: 24px;
+  }
+
+  .split__photo {
+    aspect-ratio: auto;
+    height: 384px;
+    border-radius: 24px;
+  }
+
+  .split--photo-left .split__photo {
+    aspect-ratio: auto;
+    height: 409px;
+  }
+
+  .steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Posúvateľné karty */
+  .card-row {
+    display: flex;
+    gap: 16px;
+    margin-right: calc(-1 * var(--page-gutter));
+    padding-right: var(--page-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    scrollbar-width: none;
+  }
+
+  .card-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-row > li {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+  }
+
+  .benefit {
+    padding: 32px;
+  }
+
+  .student-band {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+
+  .student-band__icon {
+    width: auto;
+    height: auto;
+    background-color: transparent;
+  }
+
+  .student-band__icon .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .student-band__text {
+    flex: none;
+    gap: 16px;
+  }
+
+  .student-band__title {
+    font: var(--type-h3);
+    letter-spacing: var(--ls-h3);
+  }
+
+  .student-band__sub {
+    font: var(--type-body-s);
+  }
+
+  .student-band__btn {
+    width: 100%;
+    height: 44px;
+    padding: 0 20px;
+  }
+
+  /* Cenník */
+  .pricing {
+    gap: 24px;
+  }
+
+  .pricing .link {
+    align-self: flex-start;
+  }
+
+  /* Časté otázky */
+  .faq {
+    gap: 8px;
+  }
+
+  /* Kontakt */
+  .contact__info {
+    gap: 24px;
+  }
+
+  .contact-item {
+    gap: 12px;
+  }
+
+  .contact-item__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contact-item__value {
+    font: var(--type-body-s-strong);
+  }
+}
+
+/* Prvky len pre mobil / len pre desktop */
+@media (min-width: 768px) {
+  .dots {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .float-card,
+  .terms-box,
+  .contact-item.desktop-only {
+    display: none;
+  }
+}
