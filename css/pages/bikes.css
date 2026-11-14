@@ -1,0 +1,745 @@
+/* =========================================================
+   Katalóg bicyklov (30:856 / 31:1405) a Detail bicykla (30:1225 / 31:1656)
+   ========================================================= */
+
+/* ---------- Úvod stránky (omrvinky + nadpis) ---------- */
+.page-intro {
+  padding-block: 56px;
+  background-color: var(--bg-surface);
+}
+
+.page-intro__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-intro__head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-intro__title {
+  font: var(--type-display-l);
+  letter-spacing: var(--ls-display-l);
+}
+
+.page-intro__lead {
+  max-width: 760px;
+  font: var(--type-body-l);
+  color: var(--text-secondary);
+}
+
+.section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title__h {
+  font: var(--type-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+/* ---------- Katalóg ---------- */
+.catalog {
+  padding-block: 48px;
+  background-color: var(--bg-page);
+}
+
+.catalog__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.catalog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.catalog__count {
+  font: var(--type-body-s);
+  color: var(--text-tertiary);
+}
+
+.catalog__grid,
+.more-bikes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+}
+
+/* ---------- Porovnanie (tabuľka) ---------- */
+.compare {
+  padding-block: 80px;
+  background-color: var(--bg-surface);
+}
+
+.compare__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+}
+
+.table {
+  font: var(--type-body-s);
+  text-align: left;
+}
+
+.table thead th {
+  height: 44px;
+  padding: 0 16px;
+  font: var(--type-label-m);
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+}
+
+.table tbody th,
+.table td {
+  height: 64px;
+  padding: 8px 16px;
+  font: var(--type-body-s);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table__first {
+  width: 320px;
+}
+
+/* ---------- Výzva (žltý pás) ---------- */
+.cta-section {
+  padding-block: 80px;
+  background-color: var(--bg-page);
+}
+
+.cta-band {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 56px;
+  color: var(--text-on-accent);
+  background-color: var(--bg-accent);
+  border-radius: 32px;
+}
+
+.cta-band__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cta-band__title {
+  font: var(--type-display-m);
+  letter-spacing: var(--ls-display-m);
+}
+
+.cta-band__sub {
+  font: var(--type-body-l);
+}
+
+.cta-band__btn {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Detail bicykla
+   ========================================================= */
+.product {
+  padding-block: 40px;
+  background-color: var(--bg-surface);
+}
+
+.product__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Galéria */
+.gallery__main {
+  position: relative;
+  height: 480px;
+  border-radius: 32px;
+}
+
+.gallery__main .gallery__img {
+  width: 576px;
+  max-width: 80%;
+}
+
+.gallery__label {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.gallery__count {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 8px;
+  font: var(--type-caption);
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border-radius: 999px;
+}
+
+.gallery__thumbs {
+  display: flex;
+  gap: 16px;
+}
+
+.gallery__thumb {
+  display: flex;
+  flex: 0 1 168px;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  background-color: var(--bg-accent-soft);
+  border: 2px solid transparent;
+  border-radius: 16px;
+}
+
+.gallery__thumb img {
+  width: 144px;
+  max-width: 86%;
+}
+
+.gallery__thumb.is-active {
+  border-color: var(--text-primary);
+}
+
+.gallery__thumb:hover {
+  border-color: var(--border-hover);
+}
+
+.gallery__thumb.is-active:hover {
+  border-color: var(--text-primary);
+}
+
+/* Informácie */
+.product__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.product__title {
+  font: var(--type-display-l);
+  letter-spacing: var(--ls-display-l);
+}
+
+.product__lead {
+  font: var(--type-body-l);
+  color: var(--text-secondary);
+}
+
+.price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 24px;
+  background-color: var(--bg-page);
+  border-radius: 24px;
+}
+
+.price-box__sum {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-box__amount {
+  font: var(--type-display-m);
+  letter-spacing: var(--ls-display-m);
+}
+
+.price-box__period {
+  font: var(--type-body-l);
+  color: var(--text-tertiary);
+}
+
+.price-box__note {
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font: var(--type-body-s);
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perks__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 8px;
+}
+
+.perks__icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Parametre a podmienky */
+.specs {
+  padding-block: 80px;
+  background-color: var(--bg-page);
+}
+
+.specs__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.specs__card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 40px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+}
+
+.specs__title,
+.needs__title {
+  font: var(--type-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.spec-list {
+  margin: 0;
+}
+
+.spec-list__row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.spec-list dt {
+  flex: 0 0 260px;
+  color: var(--text-secondary);
+}
+
+.spec-list dd {
+  margin: 0;
+  font: var(--type-body-m-strong);
+}
+
+.spec-list dd.is-placeholder {
+  color: var(--text-tertiary);
+}
+
+.needs {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 480px;
+  padding: 40px;
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+  border-radius: 24px;
+}
+
+.needs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.needs__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.needs__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--bg-accent);
+  border-radius: 999px;
+}
+
+.needs__check .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.needs__link {
+  color: var(--bg-accent);
+}
+
+.needs :focus-visible {
+  outline-color: var(--bg-accent);
+}
+
+/* Ďalšie bicykle */
+.more-bikes {
+  padding-block: 80px;
+  background-color: var(--bg-surface);
+}
+
+.more-bikes__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.more-bikes__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.more-bikes__grid {
+  align-items: stretch;
+}
+
+.more-bikes__grid .bike-card {
+  align-self: start;
+}
+
+.help-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  background-color: var(--bg-accent-soft);
+  border-radius: 24px;
+}
+
+.help-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background-color: var(--bg-accent);
+  border-radius: 16px;
+}
+
+.help-card__icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.help-card__title {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.help-card__text {
+  color: var(--text-secondary);
+}
+
+/* Lepiaca lišta (mobil) */
+.sticky-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-default);
+  box-shadow: var(--shadow-l);
+}
+
+.sticky-cta__value {
+  font: var(--type-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.sticky-cta__btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* =========================================================
+   Medzistupne
+   ========================================================= */
+@media (max-width: 1279px) {
+  .product__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .needs {
+    width: 400px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .catalog__grid,
+  .more-bikes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .specs__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .needs {
+    width: auto;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .catalog__bar {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================================
+   Mobil 390
+   ========================================================= */
+@media (max-width: 767px) {
+  .page-intro {
+    padding-block: 24px;
+  }
+
+  .page-intro__title {
+    font: var(--type-display-m);
+    letter-spacing: var(--ls-display-m);
+  }
+
+  .page-intro__lead {
+    font: var(--type-body-m);
+  }
+
+  .catalog-chips {
+    margin-right: calc(-1 * var(--page-gutter));
+    padding-right: var(--page-gutter);
+  }
+
+  .catalog {
+    padding-block: 24px;
+  }
+
+  .catalog__inner {
+    gap: 16px;
+  }
+
+  .catalog__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cta-section {
+    padding-block: 8px 40px;
+  }
+
+  .cta-band {
+    gap: 16px;
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+
+  .cta-band__text {
+    gap: 16px;
+  }
+
+  .cta-band__title {
+    font: var(--type-h1);
+    letter-spacing: var(--ls-h1);
+  }
+
+  .cta-band__sub {
+    font: var(--type-body-m);
+  }
+
+  .cta-band__btn {
+    width: 100%;
+  }
+
+  /* Detail */
+  .product {
+    padding-block: 16px;
+  }
+
+  .product__inner {
+    gap: 20px;
+  }
+
+  .product__grid {
+    gap: 20px;
+  }
+
+  .gallery__main {
+    height: 260px;
+    border-radius: 24px;
+  }
+
+  .gallery__main .gallery__img {
+    width: 320px;
+  }
+
+  .product__info {
+    gap: 20px;
+  }
+
+  .product__title {
+    font: var(--type-display-m);
+    letter-spacing: var(--ls-display-m);
+  }
+
+  .product__lead {
+    font: var(--type-body-m);
+  }
+
+  .price-box {
+    flex-direction: row;
+    padding: 16px 20px;
+    border-radius: 16px;
+  }
+
+  .price-box__amount {
+    font: var(--type-h1);
+    letter-spacing: var(--ls-h1);
+  }
+
+  .price-box__period {
+    font: var(--type-body-s);
+  }
+
+  .specs {
+    padding-block: 32px;
+  }
+
+  .specs__inner {
+    gap: 16px;
+  }
+
+  .specs__card {
+    gap: 16px;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+  }
+
+  .spec-list {
+    padding: 0 16px;
+    font: var(--type-body-s);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+  }
+
+  .spec-list__row {
+    justify-content: space-between;
+  }
+
+  .spec-list__row:last-of-type {
+    border-bottom: 0;
+  }
+
+  .spec-list dt {
+    flex: 0 1 auto;
+  }
+
+  .spec-list dd {
+    font: var(--type-body-s-strong);
+    text-align: right;
+  }
+
+  .needs {
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .needs__title {
+    font: var(--type-h3);
+    letter-spacing: var(--ls-h3);
+  }
+
+  .needs__list {
+    gap: 16px;
+    font: var(--type-body-s);
+  }
+}
+
+/* Prvky len pre mobil / len pre desktop */
+@media (min-width: 768px) {
+  .sticky-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery__thumbs,
+  .catalog__bar,
+  .breadcrumbs__list li.desktop-only,
+  .spec-list__row.desktop-only {
+    display: none;
+  }
+}
