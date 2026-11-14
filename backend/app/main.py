@@ -17,7 +17,7 @@ from app.config import settings
 from app.errors import setup_errors
 from app.middleware import setup_middleware
 from app.migrate import migrate
-from app.routers import auth, forms, map
+from app.routers import auth, forms, map, rentals
 from app.static import NoCacheStaticFiles
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2]
@@ -51,7 +51,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-for module in (auth, map, forms):
+for module in (auth, map, rentals, forms):
     app.include_router(module.router, prefix="/api")
 
 @app.get("/api/health", tags=["Systém"])
