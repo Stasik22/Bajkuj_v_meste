@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moje prenájmy – Môj účet – Bajkuj v meste</title>
+  <meta name="description" content="Aktívny prenájom Žltého bajku a história prenájmov.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/pages/account.css">
+  <script src="../js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Môj účet">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <nav aria-label="Navigácia účtu">
+    <ul class="sidebar__menu">
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
+      <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+      <li><a class="menu-item is-active" href="prenajmy.html"><img class="icon" src="../assets/icons/bike.svg" alt="">Moje prenájmy</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar__user">
+    <span class="avatar avatar--m" aria-hidden="true">JN</span>
+    <div class="sidebar__user-text">
+      <span class="sidebar__user-name">Jana Nováková</span>
+      <span class="sidebar__user-mail">jana.novakova@email.sk</span>
+    </div>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+  </div>
+</aside>
+  <div class="app__main">
+    <header class="app-topbar">
+  <h1 class="app-topbar__title">Moje prenájmy</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+</header>
+    <main id="obsah" class="app__content">
+      <div class="page-head">
+        <h2 class="page-head__title">Moje prenájmy</h2>
+        <p class="page-head__lead">Aktívny prenájom a história prenájmov.</p>
+      </div>
+
+      <h3 class="section-label">Aktívny prenájom</h3>
+      <section class="card active-rental" aria-label="Aktívny prenájom">
+        <div class="active-rental__bike">
+          <span class="photo-slot" aria-hidden="true"><img class="icon" src="../assets/icons/bike-dark-yellow.svg" alt="">FOTO</span>
+          <div class="active-rental__name">
+            <p class="active-rental__title">Bajk č. 0009</p>
+            <p class="active-rental__type">Mestský bicykel</p>
+            <span class="badge badge--info">Aktívny prenájom</span>
+          </div>
+        </div>
+        <dl class="kv active-rental__data">
+          <div class="kv__row"><dt class="kv__key">Obdobie</dt><dd class="kv__value">01. 10. 2026 – 30. 09. 2027</dd></div>
+          <div class="kv__row"><dt class="kv__key">Zostáva</dt><dd class="kv__value">323 dní</dd></div>
+          <div class="kv__row"><dt class="kv__key">Nájomné</dt><dd class="kv__value">30 € / 365 dní</dd></div>
+        </dl>
+        <div class="active-rental__actions">
+          <a class="btn btn--m" href="moj-prenajom.html">Detail prenájmu</a>
+          <a class="btn btn--m btn--outline" href="odomknutie.html"><img class="icon" src="../assets/icons/unlock.svg" alt="">Odomknúť</a>
+        </div>
+      </section>
+
+      <h3 class="section-label">História</h3>
+      <div class="card table-card desktop-only">
+        <table class="table data-table">
+          <thead>
+            <tr>
+              <th scope="col" class="data-table__id">Prenájom</th>
+              <th scope="col">Bicykel</th>
+              <th scope="col" class="data-table__period">Obdobie</th>
+              <th scope="col" class="data-table__sum">Suma</th>
+              <th scope="col" class="data-table__state">Stav</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>[P-2025-0042]</td>
+              <td>Mestský bicykel č. 0009</td>
+              <td>01. 10. 2025 – 30. 09. 2026</td>
+              <td>30,00 €</td>
+              <td><span class="badge badge--neutral">Ukončený</span></td>
+            </tr>
+            <tr>
+              <td>[P-2024-0017]</td>
+              <td>Mestský bicykel č. 0131</td>
+              <td>15. 09. 2024 – 14. 09. 2025</td>
+              <td>30,00 €</td>
+              <td><span class="badge badge--neutral">Ukončený</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="history-cards list-reset" aria-label="História prenájmov">
+        <li class="card history-card">
+          <div class="history-card__head">
+            <p class="history-card__title">Mestský bicykel č. 0009</p>
+            <span class="badge badge--neutral">Ukončený</span>
+          </div>
+          <p class="history-card__meta">01. 10. 2025 – 30. 09. 2026 · 30,00 €</p>
+          <p class="history-card__id">Prenájom [P-2025-0042]</p>
+        </li>
+        <li class="card history-card">
+          <div class="history-card__head">
+            <p class="history-card__title">Mestský bicykel č. 0131</p>
+            <span class="badge badge--neutral">Ukončený</span>
+          </div>
+          <p class="history-card__meta">15. 09. 2024 – 14. 09. 2025 · 30,00 €</p>
+          <p class="history-card__id">Prenájom [P-2024-0017]</p>
+        </li>
+      </ul>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Navigácia účtu (mobil)">
+  <ul class="bottom-nav__list">
+    <li><a class="bottom-nav__item" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Prehľad</a></li>
+    <li><a class="bottom-nav__item is-active" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Prenájmy</a></li>
+    <li><a class="bottom-nav__item" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Platby</a></li>
+    <li><a class="bottom-nav__item" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Dokumenty</a></li>
+    <li><button class="bottom-nav__item" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>Viac</button></li>
+  </ul>
+</nav>
+<div class="more-sheet" id="viac-menu" hidden>
+  <ul class="more-sheet__list">
+    <li><a class="menu-item" href="prehlad.html#moje-ziadosti"><img class="icon" src="../assets/icons/send-gray.svg" alt="">Moje žiadosti</a></li>
+    <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
+    <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Odhlásiť sa</a></li>
+  </ul>
+</div>
+</body>
+</html>
