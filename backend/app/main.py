@@ -1,8 +1,13 @@
-"""Spustenie: uv run uvicorn app.main:app --reload  (z priečinka backend/)
+"""Vstupný bod servera – tu sa poskladá celá aplikácia.
+
+Spustenie: uv run uvicorn app.main:app --reload  (z priečinka backend/)
 
 http://localhost:8000          – web (statické HTML z koreňa projektu)
 http://localhost:8000/api/docs – dokumentácia API
 http://localhost:8000/admin    – administrácia
+
+Poradie skladania: chyby → bezpečnostný middleware → CORS → API endpointy
+→ administrácia → statické súbory webu.
 """
 
 import logging
@@ -21,6 +26,7 @@ from app.migrate import migrate
 from app.routers import auth, forms, map, profile, rentals
 from app.static import NoCacheStaticFiles
 
+# Koreň projektu (o úroveň vyššie ako backend/) – tam je index.html, css/, js/, pages/
 FRONTEND_DIR = Path(__file__).resolve().parents[2]
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -28,7 +34,9 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Kód pred `yield` beží raz pri štarte servera, po `yield` pri jeho vypnutí."""
     if settings.auto_migrate:
+        # Databáza má vždy aktuálne tabuľky bez ručného `alembic upgrade head`
         migrate()
     yield
 
@@ -42,8 +50,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-setup_errors(app)
-setup_middleware(app)
+setup_errors(app)  # slovenské chyby v jednotnom tvare (app/errors.py)
+setup_middleware(app)  # CSRF a bezpečnostné hlavičky (app/middleware.py)
+# CORS: ktoré iné adresy webu smú volať API aj s prihlasovacou cookie
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -52,6 +61,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
+# Všetky endpointy sú pod /api, napr. auth.router s prefixom /auth → /api/auth/login
 for module in (auth, profile, map, rentals, forms):
     app.include_router(module.router, prefix="/api")
 
@@ -60,6 +70,7 @@ setup_admin(app)
 
 @app.get("/api/health", tags=["Systém"])
 def health() -> dict[str, str]:
+    """Kontrola, či server beží (napr. pre monitoring alebo hosting)."""
     return {"status": "ok"}
 
 

@@ -1,4 +1,10 @@
-"""Alembic – migrácie databázy. URL berie z app.config (.env), modely z app.models."""
+"""Alembic – migrácie databázy. URL berie z app.config (.env), modely z app.models.
+
+Nová migrácia po zmene app/models.py:
+    uv run alembic revision --autogenerate -m "popis zmeny"
+Skontrolujte vygenerovaný súbor v migrations/versions/ a potom:
+    uv run alembic upgrade head      (alebo len reštartujte server)
+"""
 
 from logging.config import fileConfig
 
@@ -22,6 +28,7 @@ RENDER_AS_BATCH = settings.database_url.startswith("sqlite")
 
 
 def run_migrations_offline() -> None:
+    """`alembic upgrade head --sql`: vypíše SQL príkazy namiesto ich spustenia."""
     context.configure(
         url=settings.database_url,
         target_metadata=target_metadata,
@@ -34,6 +41,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
+    """Bežný prípad: pripojí sa k databáze a migrácie vykoná."""
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
