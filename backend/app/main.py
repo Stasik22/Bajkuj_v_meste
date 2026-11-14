@@ -13,6 +13,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
+from app.admin import setup_admin
 from app.config import settings
 from app.errors import setup_errors
 from app.middleware import setup_middleware
@@ -53,6 +54,9 @@ app.add_middleware(
 
 for module in (auth, profile, map, rentals, forms):
     app.include_router(module.router, prefix="/api")
+
+setup_admin(app)
+
 
 @app.get("/api/health", tags=["Systém"])
 def health() -> dict[str, str]:
