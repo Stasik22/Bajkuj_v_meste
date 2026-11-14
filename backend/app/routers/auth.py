@@ -1,4 +1,6 @@
-"""Účet: registrácia, prihlásenie, odhlásenie (registracia.html, prihlasenie.html).
+"""Účet: registrácia, prihlásenie, odhlásenie a obnovenie zabudnutého hesla.
+
+Stránky: registracia.html, prihlasenie.html, nove-heslo.html (odkaz z e-mailu).
 
 Prihlásenie sa drží v HttpOnly cookie – JavaScript ju nevidí, takže ju nemôže
 ukradnúť ani prípadný podvrhnutý skript. Podrobnosti v app/security.py.
@@ -6,27 +8,35 @@ ukradnúť ani prípadný podvrhnutý skript. Podrobnosti v app/security.py.
 
 from datetime import timedelta
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
+from urllib.parse import quote
+
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
 from app.config import settings
-from app.deps import DB, CurrentUser, user_from_cookie
-from app.models import User
-from app.ratelimit import login_limiter
-from app.schemas import LoginIn, RegisterIn, SessionStatus, UserOut
+from app.deps import DB, CurrentUser, user_from_cookie, user_from_token
+from app.models import NotificationCategory, User
+from app.ratelimit import LoginLimiter, login_limiter
+from app.schemas import ForgotPasswordIn, LoginIn, Message, RegisterIn, ResetPasswordIn, SessionStatus, UserOut
 from app.security import COOKIE_NAME, create_token, hash_password, verify_password
+from app.services.email import send_email
+from app.services.notify import notify
 
 router = APIRouter(prefix="/auth", tags=["Účet"])
 
 EMAIL_TAKEN = "Účet s týmto e-mailom už existuje. Prihláste sa."
+RESET_LINK_INVALID = "Odkaz na obnovenie hesla je neplatný alebo už bol použitý. Požiadajte o nový."
+
+# Žiadostí o obnovenie hesla môže byť len pár za sebou – inak by sa dalo niekomu zahltiť schránku
+reset_limiter = LoginLimiter()
 
 
-def _set_session(response: Response, user: User, remember: bool) -> None:
+def set_session(response: Response, user: User, remember: bool) -> None:
     """Prihlási používateľa: pošle prehliadaču cookie s podpísaným tokenom."""
     response.set_cookie(
         COOKIE_NAME,
-        create_token(user.id),
+        create_token(user.id, user.password_hash),
         # S „Zapamätať" cookie prežije zatvorenie prehliadača, inak zanikne s ním
         max_age=int(timedelta(days=settings.session_days).total_seconds()) if remember else None,
         httponly=True,  # JavaScript na stránke k cookie nemá prístup
@@ -59,7 +69,7 @@ def register(data: RegisterIn, db: DB, response: Response) -> User:
     except IntegrityError:  # dve registrácie s rovnakým e-mailom v tej istej chvíli
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, EMAIL_TAKEN)
-    _set_session(response, user, remember=False)
+    set_session(response, user, remember=False)
     return user
 
 
@@ -84,7 +94,7 @@ def login(data: LoginIn, db: DB, request: Request, response: Response) -> User:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Nesprávny e-mail alebo heslo.")
 
     login_limiter.reset(key)
-    _set_session(response, user, data.remember)
+    set_session(response, user, data.remember)
     return user
 
 
@@ -102,6 +112,66 @@ def session_status(request: Request, db: DB) -> SessionStatus:
     """
     user = user_from_cookie(request, db)
     return SessionStatus(logged_in=user is not None, first_name=user.first_name if user else None)
+
+
+@router.post("/password/forgot", response_model=Message)
+def forgot_password(data: ForgotPasswordIn, request: Request, db: DB, background: BackgroundTasks) -> Message:
+    """„Zabudli ste heslo?" – pošle na e-mail odkaz na nastavenie nového hesla.
+
+    Odpoveď je rovnaká, či účet existuje alebo nie – inak by sa dalo zisťovať,
+    kto je zaregistrovaný. E-mail sa posiela na pozadí, aby ani čas odpovede nič neprezradil.
+    """
+    client = request.client.host if request.client else "?"
+    key = f"{client}|{data.email.lower()}"
+    if reset_limiter.is_blocked(key):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Príliš veľa žiadostí. Skúste to znova neskôr.")
+    reset_limiter.fail(key)  # každá žiadosť sa počíta, aj úspešná
+
+    user = find_by_email(db, data.email)
+    if user:
+        token = create_token(user.id, user.password_hash, purpose="password_reset",
+                             lifetime=timedelta(minutes=settings.password_reset_minutes))
+        link = f"{settings.public_url}/pages/nove-heslo.html?token={quote(token)}"
+        background.add_task(
+            send_email,
+            user.email,
+            "Obnovenie hesla – Bajkuj v meste",
+            f"Dobrý deň, {user.first_name},\n\n"
+            f"nové heslo si nastavíte na tomto odkaze (platí {settings.password_reset_minutes} minút "
+            f"a dá sa použiť len raz):\n{link}\n\n"
+            "Ak ste o obnovenie hesla nežiadali, e-mail ignorujte – vaše heslo sa nezmení.",
+        )
+    return Message(detail="Ak účet s týmto e-mailom existuje, poslali sme naň odkaz na obnovenie hesla.")
+
+
+@router.post("/password/reset", response_model=UserOut)
+def reset_password(data: ResetPasswordIn, db: DB, response: Response, background: BackgroundTasks) -> User:
+    """Nastaví nové heslo podľa odkazu z e-mailu a používateľa rovno prihlási.
+
+    Odkaz funguje len raz: po zmene hesla sa zmení otlačok hesla a token prestane platiť.
+    Zároveň sa odhlásia všetky ostatné zariadenia.
+    """
+    user = user_from_token(db, data.token, purpose="password_reset")
+    if user is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, RESET_LINK_INVALID)
+    user.password_hash = hash_password(data.password)
+    notify(db, user.id, NotificationCategory.REQUESTS, "Heslo bolo zmenené",
+           "Nové heslo ste si nastavili cez odkaz z e-mailu.")
+    db.commit()
+    login_limiter.reset_user(user.email)  # po obnovení hesla sa môže hneď prihlásiť
+    set_session(response, user, remember=False)
+    background.add_task(send_password_changed_email, user.email, user.first_name)
+    return user
+
+
+def send_password_changed_email(email: str, first_name: str) -> None:
+    """Upozornenie na zmenu hesla – ak ju nespravil majiteľ účtu, aspoň sa to dozvie."""
+    send_email(
+        email,
+        "Heslo bolo zmenené – Bajkuj v meste",
+        f"Dobrý deň, {first_name},\n\nheslo k vášmu účtu bolo práve zmenené. "
+        "Ak ste to neboli vy, ihneď nás kontaktujte.",
+    )
 
 
 @router.get("/me", response_model=UserOut)

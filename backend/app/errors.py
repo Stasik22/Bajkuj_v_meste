@@ -14,6 +14,20 @@ from fastapi.responses import JSONResponse
 
 log = logging.getLogger(__name__)
 
+
+class FieldError(Exception):
+    """Chyba jedného poľa formulára, ktorú zistí až endpoint (napr. zlé súčasné heslo).
+
+    Front ju ukáže pod daným poľom rovnako ako chyby validácie:
+        raise FieldError("current_password", "Súčasné heslo nie je správne.")
+    """
+
+    def __init__(self, field: str, message: str, status_code: int = 400) -> None:
+        super().__init__(message)
+        self.field = field
+        self.message = message
+        self.status_code = status_code
+
 # Slovenské texty pre typy chýb, ktoré hlási Pydantic (anglický „type" -> text pre používateľa)
 MESSAGES = {
     "missing": "Toto pole je povinné.",
@@ -55,6 +69,10 @@ async def validation_error(_: Request, exc: RequestValidationError) -> JSONRespo
     return JSONResponse({"detail": detail, "fields": fields}, 422)
 
 
+async def field_error(_: Request, exc: FieldError) -> JSONResponse:
+    return JSONResponse({"detail": exc.message, "fields": {exc.field: exc.message}}, exc.status_code)
+
+
 async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
     """Neošetrená chyba v kóde: podrobnosti len do logu, používateľ dostane zrozumiteľný text."""
     log.exception("Neočakávaná chyba pri %s %s", request.method, request.url.path)
@@ -66,4 +84,5 @@ async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
 
 def setup_errors(app: FastAPI) -> None:
     app.add_exception_handler(RequestValidationError, validation_error)
+    app.add_exception_handler(FieldError, field_error)
     app.add_exception_handler(Exception, unexpected_error)

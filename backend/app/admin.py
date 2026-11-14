@@ -28,7 +28,8 @@ from app.models import (
     User,
 )
 from app.security import verify_password
-from app.services.payments import mark_paid
+from app.services.payments import mark_paid, mark_refunded
+from app.services.rental_admin import end_rental
 
 
 class AdminAuth(AuthenticationBackend):
@@ -82,12 +83,34 @@ class BikeAdmin(ModelView, model=Bike):
     column_sortable_list = [Bike.number, Bike.type, Bike.status]
 
 
+def _selected_ids(request: Request) -> list[int]:
+    """ID záznamov, ktoré administrátor označil v zozname (sqladmin ich posiela ako ?pks=1,2,3)."""
+    return [int(pk) for pk in request.query_params.get("pks", "").split(",") if pk]
+
+
 class RentalAdmin(ModelView, model=Rental):
     name, name_plural, icon = "Prenájom", "Prenájmy", "fa-solid fa-key"
-    column_list = [Rental.id, Rental.user, Rental.bike, Rental.status, Rental.start_date, Rental.end_date, Rental.end_reason]
+    column_list = [Rental.id, Rental.user, Rental.bike, Rental.status, Rental.start_date, Rental.end_date,
+                   Rental.handed_over_at, Rental.end_reason]
+    column_labels = {Rental.handed_over_at: "Prevzatý", Rental.end_reason: "Dôvod ukončenia"}
     column_details_exclude_list = [Rental.payments]
     form_excluded_columns = [Rental.payments, Rental.created_at]
     column_sortable_list = [Rental.id, Rental.status, Rental.start_date]
+
+    @action(
+        name="end_rental",
+        label="Ukončiť prenájom",
+        confirmation_message="Bajk je vrátený a prenájom sa má ukončiť?",
+        add_in_detail=True,
+        add_in_list=True,
+    )
+    async def end_rental_action(self, request: Request) -> RedirectResponse:
+        """Po vrátení bajku (žiadosť o ukončenie alebo koniec obdobia): bajk sa uvoľní."""
+        with SessionLocal() as db:
+            for rental in db.scalars(select(Rental).where(Rental.id.in_(_selected_ids(request)))):
+                end_rental(db, rental)  # neukončiteľné (napr. už ukončené) preskočí
+            db.commit()
+        return RedirectResponse(request.url_for("admin:list", identity=self.identity), status_code=302)
 
 
 class PaymentAdmin(ModelView, model=Payment):
@@ -108,11 +131,25 @@ class PaymentAdmin(ModelView, model=Payment):
     )
     async def mark_paid_action(self, request: Request) -> RedirectResponse:
         """Potvrdenie bankového prevodu: prenájom sa aktivuje a používateľ dostane notifikáciu."""
-        ids = [int(pk) for pk in request.query_params.get("pks", "").split(",") if pk]
         with SessionLocal() as db:
-            for payment in db.scalars(select(Payment).where(Payment.id.in_(ids))):
+            for payment in db.scalars(select(Payment).where(Payment.id.in_(_selected_ids(request)))):
                 if payment.status == PaymentStatus.PENDING:  # už zaplatené alebo zrušené preskočíme
                     mark_paid(db, payment)
+            db.commit()
+        return RedirectResponse(request.url_for("admin:list", identity=self.identity), status_code=302)
+
+    @action(
+        name="mark_refunded",
+        label="Označiť ako vrátené",
+        confirmation_message="Peniaze ste naozaj poslali späť zákazníkovi?",
+        add_in_detail=True,
+        add_in_list=True,
+    )
+    async def mark_refunded_action(self, request: Request) -> RedirectResponse:
+        """Záznam o vrátení peňazí; zákazník dostane notifikáciu."""
+        with SessionLocal() as db:
+            for payment in db.scalars(select(Payment).where(Payment.id.in_(_selected_ids(request)))):
+                mark_refunded(db, payment)  # nezaplatené platby preskočí
             db.commit()
         return RedirectResponse(request.url_for("admin:list", identity=self.identity), status_code=302)
 

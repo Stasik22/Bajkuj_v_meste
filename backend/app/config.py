@@ -29,6 +29,18 @@ class Settings(BaseSettings):
     # Ochrana prihlásenia: po N neúspešných pokusoch počkať X minút
     login_max_attempts: int = 5
     login_lock_minutes: int = 15
+    # Ako dlho platí odkaz na obnovenie hesla z e-mailu
+    password_reset_minutes: int = 60
+
+    # --- E-maily ---
+    # Verejná adresa webu – z nej sa skladajú odkazy v e-mailoch (bez lomky na konci)
+    public_url: str = "http://localhost:8000"
+    # Bez SMTP_HOST sa e-maily neposielajú, len vypíšu do logu servera (stačí na vývoj)
+    smtp_host: str | None = None
+    smtp_port: int = 587  # 587 = STARTTLS (šifrované spojenie), bežné u väčšiny poskytovateľov
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    mail_from: str = "Bajkuj v meste <[e-mail odosielateľa]>"
 
     # --- Prenájom ---
     # Ročný prenájom podľa stránky rezervacia.html (sumy sú v centoch, aby nevznikali chyby zaokrúhlenia)

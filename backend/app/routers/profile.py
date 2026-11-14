@@ -4,14 +4,25 @@ Všetky endpointy sú len pre prihláseného používateľa (CurrentUser) a vžd
 iba s jeho vlastnými dátami – filtrujú podľa user.id.
 """
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Response, status
 from sqlalchemy import func, select, update
 
 from app.deps import DB, CurrentUser
-from app.models import Notification, Payment, PaymentStatus, Rental, RentalStatus, User
-from app.routers.auth import EMAIL_TAKEN, find_by_email
+from app.errors import FieldError
+from app.models import Notification, NotificationCategory, Payment, PaymentStatus, Rental, RentalStatus, User
+from app.routers.auth import EMAIL_TAKEN, find_by_email, send_password_changed_email, set_session
 from app.routers.rentals import OPEN, expire_unpaid
-from app.schemas import NotificationOut, OverviewOut, PaymentOut, ProfileUpdate, RentalOut, UserOut
+from app.schemas import (
+    ChangePasswordIn,
+    NotificationOut,
+    OverviewOut,
+    PaymentOut,
+    ProfileUpdate,
+    RentalOut,
+    UserOut,
+)
+from app.security import hash_password, verify_password
+from app.services.notify import notify
 
 router = APIRouter(prefix="/me", tags=["Môj účet"])
 
@@ -72,6 +83,27 @@ def update_profile(data: ProfileUpdate, user: CurrentUser, db: DB) -> User:
         setattr(user, field, value)
     db.commit()
     return user
+
+
+@router.post("/password", status_code=status.HTTP_204_NO_CONTENT)
+def change_password(data: ChangePasswordIn, user: CurrentUser, db: DB, response: Response,
+                    background: BackgroundTasks) -> None:
+    """„Zmeniť heslo" v profile.
+
+    Súčasné heslo treba zadať aj tu – keby niekto našiel odomknutý počítač, heslo nezmení.
+    Po zmene sa odhlásia ostatné zariadenia; toto ostane prihlásené (dostane novú cookie).
+    """
+    if not verify_password(data.current_password, user.password_hash):
+        raise FieldError("current_password", "Súčasné heslo nie je správne.")
+    if data.new_password == data.current_password:
+        raise FieldError("new_password", "Nové heslo musí byť iné ako súčasné.")
+    user.password_hash = hash_password(data.new_password)
+    notify(db, user.id, NotificationCategory.REQUESTS, "Heslo bolo zmenené",
+           "Heslo ste si zmenili v profile. Ostatné zariadenia sme odhlásili.")
+    db.commit()
+    # Bežné prihlásenie (do zatvorenia prehliadača) – nepredlžujeme ho viac, než bolo
+    set_session(response, user, remember=False)
+    background.add_task(send_password_changed_email, user.email, user.first_name)
 
 
 @router.get("/payments", response_model=list[PaymentOut])

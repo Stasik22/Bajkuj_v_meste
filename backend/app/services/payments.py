@@ -82,6 +82,21 @@ def pay_by_transfer(db: Session, rental: Rental) -> Payment:
     return payment
 
 
+def mark_refunded(db: Session, payment: Payment) -> bool:
+    """Peniaze sme vrátili (napr. prevod prišiel po splatnosti a bajk už mal niekto iný).
+
+    Zatiaľ len záznam – peniaze vracia administrátor ručne. So Stripe by tu bolo
+    volanie stripe.Refund.create(...). Vráti False, ak platba nie je zaplatená.
+    """
+    if payment.status != PaymentStatus.PAID:
+        return False
+    payment.status = PaymentStatus.REFUNDED
+    amount = f"{payment.amount_cents / 100:.2f}".replace(".", ",")
+    notify(db, payment.user_id, NotificationCategory.PAYMENTS, "Platba vrátená",
+           f"Sumu {amount} € za prenájom {payment.rental.code} sme vám vrátili.")
+    return True
+
+
 def mark_paid(db: Session, payment: Payment) -> None:
     """Platba prišla: označí ju ako zaplatenú, aktivuje prenájom a pošle notifikáciu.
 
