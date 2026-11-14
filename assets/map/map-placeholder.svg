@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000">
+  <!-- Zástupný podklad mapy (nie je to skutočná mapa Trnavy) -->
+  <rect width="1200" height="1000" fill="#EEEFF1"/>
+  <rect x="200" y="578" width="258" height="270" rx="24" fill="#DFF1E4"/>
+  <rect x="938" y="150" width="180" height="160" rx="24" fill="#DFF1E4"/>
+  <rect x="0" y="0" width="140" height="210" rx="24" fill="#DFF1E4"/>
+  <path d="M0 880 C 220 860 460 900 700 950 L 700 1000 L 0 1000 Z" fill="#DCE8F8"/>
+  <g fill="#FFFFFF">
+    <rect x="150" y="0" width="20" height="1000"/>
+    <rect x="330" y="0" width="20" height="1000"/>
+    <rect x="494" y="0" width="18" height="1000"/>
+    <rect x="668" y="0" width="20" height="1000"/>
+    <rect x="854" y="0" width="10" height="1000"/>
+    <rect x="1030" y="0" width="20" height="1000"/>
+    <rect x="0" y="120" width="1200" height="12"/>
+    <rect x="0" y="248" width="1200" height="20"/>
+    <rect x="0" y="374" width="1200" height="10"/>
+    <rect x="0" y="498" width="1200" height="20"/>
+    <rect x="0" y="624" width="1200" height="10"/>
+    <rect x="0" y="728" width="1200" height="20"/>
+    <rect x="0" y="880" width="1200" height="12"/>
+  </g>
+  <g stroke="#FFFFFF" fill="none">
+    <path d="M0 96 L1200 461" stroke-width="22"/>
+    <path d="M300 60 L1200 330" stroke-width="10"/>
+  </g>
+</svg>
