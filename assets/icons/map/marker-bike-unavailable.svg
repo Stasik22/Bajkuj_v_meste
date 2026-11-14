@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62" height="75.3566" viewBox="0 0 62 75.3566" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="bajkuj-assets/icons/map/marker-bike-unavailable" filter="url(#filter0_dd_0_504)">
+<path id="Tvar" d="M31 58C31 58 49 41.5 49 27C49 22.2261 47.1036 17.6477 43.7279 14.2721C40.3523 10.8964 35.7739 9 31 9C26.2261 9 21.6477 10.8964 18.2721 14.2721C14.8964 17.6477 13 22.2261 13 27C13 41.5 31 58 31 58Z" fill="#4A505A" stroke-width="2" stroke="white"/>
+<g id="Ikona">
+<path id="Vector" d="M33.25 22.25C33.0717 22.8292 33.0546 23.446 33.2006 24.0341C33.3466 24.6223 33.6502 25.1595 34.0787 25.588C34.5072 26.0165 35.0444 26.32 35.6326 26.4661C36.2207 26.6121 36.8375 26.595 37.4167 26.4167L38.5 27.8333L31.8333 34.5L29.3333 32L34.5833 26.75" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M33.25 22.25L31.8333 20.8333L24.3333 28.3333L26.3333 30.3333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_504" x="-3" y="-2" width="68" height="78" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0.06 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_504"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_504" result="effect2_dropShadow_0_504"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_504" result="shape"/>
+</filter>
+</defs>
+</svg>

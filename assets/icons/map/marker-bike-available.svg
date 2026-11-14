@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62" height="75.3566" viewBox="0 0 62 75.3566" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="bajkuj-assets/icons/map/marker-bike-available" filter="url(#filter0_dd_0_334)">
+<path id="Tvar" d="M31 58C31 58 49 41.5 49 27C49 22.2261 47.1036 17.6477 43.7279 14.2721C40.3523 10.8964 35.7739 9 31 9C26.2261 9 21.6477 10.8964 18.2721 14.2721C14.8964 17.6477 13 22.2261 13 27C13 41.5 31 58 31 58Z" fill="#FFC800" stroke-width="2" stroke="white"/>
+<g id="Ikona">
+<path id="Vector" d="M28.5 30.75C28.5 32.3608 27.1942 33.6667 25.5833 33.6667C23.9725 33.6667 22.6667 32.3608 22.6667 30.75C22.6667 29.1392 23.9725 27.8333 25.5833 27.8333C27.1942 27.8333 28.5 29.1392 28.5 30.75Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#121417"/>
+<path id="Vector_2" d="M39.3333 30.75C39.3333 32.3608 38.0275 33.6667 36.4167 33.6667C34.8058 33.6667 33.5 32.3608 33.5 30.75C33.5 29.1392 34.8058 27.8333 36.4167 27.8333C38.0275 27.8333 39.3333 29.1392 39.3333 30.75Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#121417"/>
+<path id="Vector_3" d="M33.9167 24.9167H28.5L25.5833 30.75M28.5 24.9167L31 30.75M33.9167 24.9167L36.4167 30.75M33.9167 24.9167L33.0833 22H35.1667M27.25 22.8333H29.75" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#121417"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_334" x="-3" y="-2" width="68" height="78" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0.06 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_334"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_334" result="effect2_dropShadow_0_334"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_334" result="shape"/>
+</filter>
+</defs>
+</svg>
