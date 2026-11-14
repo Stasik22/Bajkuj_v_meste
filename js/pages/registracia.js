@@ -1,5 +1,5 @@
 /* =========================================================
-   Registrácia účtu – ukazovateľ sily hesla (formulár sa nikam neodosiela)
+   Registrácia účtu – ukazovateľ sily hesla a vytvorenie účtu na serveri
    ========================================================= */
 (function () {
   "use strict";
@@ -32,4 +32,41 @@
     meter.setAttribute("data-level", String(level));
     label.textContent = LABELS[level];
   });
+
+  /* Vytvorenie účtu – server používateľa rovno prihlási */
+  var form = password.form;
+  Api.onValid(
+    form,
+    async function () {
+      var f = form.elements;
+      try {
+        await Api.post("/auth/register", {
+          first_name: f.meno.value.trim(),
+          last_name: f.priezvisko.value.trim(),
+          email: f.email.value.trim(),
+          phone: f.telefon.value.trim(),
+          password: f.heslo.value,
+          accept_terms: f.vop.checked,
+          accept_gdpr: f.gdpr.checked
+        });
+      } catch (error) {
+        if (error.status === 409) {
+          error.fields = { email: error.message }; /* e-mail už má účet → chyba pod e-mailom */
+        }
+        throw error;
+      }
+      window.location.replace(Api.nextUrl("prehlad.html"));
+    },
+    {
+      fields: {
+        first_name: "meno",
+        last_name: "priezvisko",
+        phone: "telefon",
+        password: "heslo",
+        accept_terms: "vop",
+        accept_gdpr: "gdpr"
+      },
+      allowAnonymous: true
+    }
+  );
 })();
