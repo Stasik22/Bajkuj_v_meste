@@ -346,6 +346,17 @@ class CardOut(Out):
     created_at: Timestamp
 
 
+class DocumentOut(BaseModel):
+    """Položka v zozname dokumentov (dokumenty.html)."""
+
+    id: str
+    kind: Literal["contract", "handover", "terms"]
+    title: str
+    date: date
+    status: str  # text štítka: Podpísaná, Podpísaný, Platné
+    url: str  # otvorenie dokumentu; pri zmluve a protokole sa dá pridať ?download=true
+
+
 class NotificationOut(Out):
     id: int
     category: NotificationCategory
