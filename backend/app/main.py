@@ -13,11 +13,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
+from app.admin import setup_admin
 from app.config import settings
 from app.errors import setup_errors
 from app.middleware import setup_middleware
 from app.migrate import migrate
-from app.routers import auth, forms, map
+from app.routers import auth, forms, map, profile, rentals
 from app.static import NoCacheStaticFiles
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2]
@@ -51,8 +52,11 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-for module in (auth, map, forms):
+for module in (auth, profile, map, rentals, forms):
     app.include_router(module.router, prefix="/api")
+
+setup_admin(app)
+
 
 @app.get("/api/health", tags=["Systém"])
 def health() -> dict[str, str]:

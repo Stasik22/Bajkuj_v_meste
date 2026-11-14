@@ -1379,3 +1379,31 @@
     display: none;
   }
 }
+
+/* ---------- Napojenie na server (js/api.js, js/session.js) ---------- */
+
+/* Stránky účtu sa ukážu až po overení prihlásenia – nezabliknú ukážkové údaje */
+body[data-auth="required"]:not(.is-authed) .app,
+body[data-auth="required"]:not(.is-authed) .bottom-nav {
+  visibility: hidden;
+}
+
+.alert--success {
+  background-color: var(--status-success-bg);
+  border-left-color: var(--status-success-fg);
+}
+
+.alert:focus {
+  outline: none;
+}
+
+.btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.list-empty {
+  padding: 16px 0;
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}

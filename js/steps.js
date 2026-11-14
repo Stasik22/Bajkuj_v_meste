@@ -6,6 +6,8 @@
    data-back-step        – späť na predchádzajúci krok, inak na stránku z data-back
    form data-next="krok" – po úspešnej validácii prepne na krok
                            (zvolený prepínač s vlastným data-next má prednosť)
+   form data-async       – krok neprepína sám; najprv sa čaká na server
+                           a skript stránky zavolá Steps.show("krok")
    ========================================================= */
 
 const main = document.querySelector("[data-steps]");
@@ -44,7 +46,7 @@ document.addEventListener("click", (event) => {
 });
 
 // Formulár s data-next po úspešnej validácii prepne na ďalší krok
-for (const form of main.querySelectorAll("form[data-next]")) {
+for (const form of main.querySelectorAll("form[data-next]:not([data-async])")) {
   form.addEventListener("form-valid", () => {
     const choice = form.querySelector("input:checked[data-next]");
     show((choice || form).dataset.next);
@@ -54,3 +56,6 @@ for (const form of main.querySelectorAll("form[data-next]")) {
 // Prvý krok (na mobile môže byť iný, napr. skenovanie QR kódu)
 const isMobile = window.matchMedia("(max-width: 1023px)").matches;
 show((isMobile && main.dataset.startMobile) || main.dataset.start);
+
+// Pre skripty stránok, ktoré prepínajú kroky až po odpovedi servera
+window.Steps = { show, current: () => currentStep };

@@ -1,0 +1,155 @@
+"""Administrácia na /admin – správa bajkov, stanovíšť, prenájmov a formulárov.
+Prístup majú len používatelia s is_admin = True (vytvorí ich `python -m app.seed --admin ...`)."""
+
+from fastapi import FastAPI
+from sqladmin import Admin, ModelView, action
+from sqladmin.authentication import AuthenticationBackend
+from sqlalchemy import func, select
+from starlette.requests import Request
+from starlette.responses import RedirectResponse
+
+from app.config import settings
+from app.db import SessionLocal, engine
+from app.models import (
+    Bike,
+    ContactMessage,
+    InterestRegistration,
+    Notification,
+    NotifySubscription,
+    Payment,
+    PaymentStatus,
+    Rental,
+    Station,
+    User,
+)
+from app.security import verify_password
+from app.services.payments import mark_paid
+
+
+class AdminAuth(AuthenticationBackend):
+    async def login(self, request: Request) -> bool:
+        form = await request.form()
+        email = str(form.get("username", "")).lower()
+        password = str(form.get("password", ""))
+        with SessionLocal() as db:
+            user = db.scalar(select(User).where(func.lower(User.email) == email))
+            if user and user.is_admin and verify_password(password, user.password_hash):
+                request.session["admin_id"] = user.id
+                return True
+        return False
+
+    async def logout(self, request: Request) -> bool:
+        request.session.clear()
+        return True
+
+    async def authenticate(self, request: Request) -> bool:
+        admin_id = request.session.get("admin_id")
+        if not admin_id:
+            return False
+        with SessionLocal() as db:
+            user = db.get(User, admin_id)
+            return bool(user and user.is_admin)
+
+
+class UserAdmin(ModelView, model=User):
+    name, name_plural, icon = "Používateľ", "Používatelia", "fa-solid fa-user"
+    column_list = [User.id, User.email, User.first_name, User.last_name, User.phone, User.is_admin, User.created_at]
+    column_searchable_list = [User.email, User.last_name]
+    form_excluded_columns = [User.password_hash, User.rentals]
+    can_create = False
+
+
+class StationAdmin(ModelView, model=Station):
+    name, name_plural, icon = "Stanovište", "Stanovištia", "fa-solid fa-location-dot"
+    column_list = [Station.code, Station.name, Station.address, Station.lat, Station.lng]
+
+
+class BikeAdmin(ModelView, model=Bike):
+    name, name_plural, icon = "Bajk", "Bajky", "fa-solid fa-bicycle"
+    column_list = [Bike.number, Bike.type, Bike.status, Bike.is_locked, Bike.station]
+    column_searchable_list = [Bike.number]
+    column_sortable_list = [Bike.number, Bike.type, Bike.status]
+
+
+class RentalAdmin(ModelView, model=Rental):
+    name, name_plural, icon = "Prenájom", "Prenájmy", "fa-solid fa-key"
+    column_list = [Rental.id, Rental.user, Rental.bike, Rental.status, Rental.start_date, Rental.end_date, Rental.end_reason]
+    column_details_exclude_list = [Rental.payments]
+    form_excluded_columns = [Rental.payments, Rental.created_at]
+    column_sortable_list = [Rental.id, Rental.status, Rental.start_date]
+
+
+class PaymentAdmin(ModelView, model=Payment):
+    name, name_plural, icon = "Platba", "Platby", "fa-solid fa-euro-sign"
+    column_list = [Payment.id, Payment.rental, Payment.amount_cents, Payment.method, Payment.status,
+                   Payment.provider_ref, Payment.created_at, Payment.paid_at]
+    column_labels = {Payment.amount_cents: "Suma (centy)", Payment.provider_ref: "VS / referencia"}
+    column_searchable_list = [Payment.provider_ref]
+    can_create = can_edit = can_delete = False
+
+    @action(
+        name="mark_paid",
+        label="Označiť ako zaplatené",
+        confirmation_message="Peniaze naozaj prišli na účet?",
+        add_in_detail=True,
+        add_in_list=True,
+    )
+    async def mark_paid_action(self, request: Request) -> RedirectResponse:
+        ids = [int(pk) for pk in request.query_params.get("pks", "").split(",") if pk]
+        with SessionLocal() as db:
+            for payment in db.scalars(select(Payment).where(Payment.id.in_(ids))):
+                if payment.status == PaymentStatus.PENDING:
+                    mark_paid(db, payment)
+            db.commit()
+        return RedirectResponse(request.url_for("admin:list", identity=self.identity), status_code=302)
+
+
+class InterestAdmin(ModelView, model=InterestRegistration):
+    name, name_plural, icon = "Záujemca", "Registrácie záujmu", "fa-solid fa-clipboard-list"
+    column_list = [
+        InterestRegistration.created_at,
+        InterestRegistration.first_name,
+        InterestRegistration.last_name,
+        InterestRegistration.email,
+        InterestRegistration.renter_kind,
+        InterestRegistration.bike_type,
+    ]
+    column_searchable_list = [InterestRegistration.email, InterestRegistration.last_name]
+    can_export = True
+
+
+class NotifyAdmin(ModelView, model=NotifySubscription):
+    name, name_plural, icon = "Odber", "Odbery „Dajte mi vedieť\"", "fa-solid fa-bell"
+    column_list = [NotifySubscription.email, NotifySubscription.created_at]
+    can_export = True
+
+
+class ContactAdmin(ModelView, model=ContactMessage):
+    name, name_plural, icon = "Správa", "Kontaktné správy", "fa-solid fa-envelope"
+    column_list = [ContactMessage.created_at, ContactMessage.name, ContactMessage.email, ContactMessage.message]
+
+
+class NotificationAdmin(ModelView, model=Notification):
+    name, name_plural, icon = "Notifikácia", "Notifikácie", "fa-solid fa-bell"
+    column_list = [Notification.user_id, Notification.category, Notification.title, Notification.is_read, Notification.created_at]
+
+
+def setup_admin(app: FastAPI) -> None:
+    admin = Admin(
+        app,
+        engine,
+        title="Bajkuj – administrácia",
+        authentication_backend=AdminAuth(secret_key=settings.secret_key),
+    )
+    for view in (
+        BikeAdmin,
+        StationAdmin,
+        RentalAdmin,
+        PaymentAdmin,
+        UserAdmin,
+        InterestAdmin,
+        NotifyAdmin,
+        ContactAdmin,
+        NotificationAdmin,
+    ):
+        admin.add_view(view)
