@@ -12,10 +12,13 @@
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
   <script src="../js/validation.js" defer></script>
   <script src="../js/steps.js" defer></script>
+  <script src="../js/pages/odomknutie.js" defer></script>
 </head>
-<body>
+<body data-auth="required">
 <div class="app app--flow">
   <aside class="sidebar" aria-label="Môj účet">
   <a class="logo" href="../index.html">
@@ -72,7 +75,7 @@
 
       <!-- 2 · Zadanie čísla -->
       <section class="flow-step" data-step="number" aria-labelledby="odo-number-title">
-        <form class="flow-step__form" data-validate novalidate data-next="confirm" aria-labelledby="odo-number-title">
+        <form class="flow-step__form" data-validate novalidate data-next="confirm" data-async aria-labelledby="odo-number-title">
           <div class="flow-step__head">
             <h2 class="flow-title" id="odo-number-title">Zadajte číslo bicykla</h2>
             <p class="flow-lead">Štvormiestne číslo nájdete na štítku na ráme, napr. TRNAVA 0009.</p>
@@ -113,7 +116,7 @@
         </dl>
         <p class="flow-note">Pred jazdou skontrolujte brzdy, svetlá a pneumatiky.</p>
         <div class="flow-actions">
-          <button class="btn" type="button" data-go="success"><img class="icon" src="../assets/icons/unlock.svg" alt="">Odomknúť bajk</button>
+          <button class="btn" type="button" data-action="unlock"><img class="icon" src="../assets/icons/unlock.svg" alt="">Odomknúť bajk</button>
           <button class="btn btn--text" type="button" data-back-step>Zrušiť</button>
         </div>
       </section>
@@ -134,7 +137,7 @@
           </ol>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button"><span class="btn__spinner" aria-hidden="true"></span>Odomyká sa…</button>
+          <button class="btn" type="button" disabled aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span>Odomyká sa…</button>
           <button class="btn btn--text" type="button" data-back-step>Zrušiť</button>
         </div>
       </section>
@@ -178,7 +181,7 @@
           <p class="result__text">Nepodarilo sa spojiť so zámkom. Skontrolujte internet a Bluetooth v telefóne a skúste to znova.</p>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
+          <button class="btn" type="button" data-action="unlock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
           <a class="btn btn--text" href="prehlad.html">Zavrieť</a>
         </div>
       </section>
