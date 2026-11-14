@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bicykle – Bajkuj v meste</title>
+  <meta name="description" content="Katalóg bicyklov Žltý bajk: mestský, juniorský a seniorský bicykel na prenájom v Trnave za 30 € na 365 dní.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/bikes.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/pages/katalog.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+    <nav class="site-nav" aria-label="Hlavná navigácia">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../index.html#ako-to-funguje">Ako to funguje</a></li>
+        <li><a class="site-nav__link is-active" href="katalog.html">Bicykle</a></li>
+        <li><a class="site-nav__link" href="../index.html#cennik">Cenník</a></li>
+        <li><a class="site-nav__link" href="../index.html#caste-otazky">Časté otázky</a></li>
+        <li><a class="site-nav__link" href="../index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html">Registrovať záujem</a>
+    </div>
+    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
+      <img class="icon" src="../assets/icons/menu.svg" alt="">
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobilná navigácia" hidden>
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="../index.html#ako-to-funguje">Ako to funguje</a></li>
+      <li><a class="mobile-menu__link is-active" href="katalog.html">Bicykle</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#cennik">Cenník</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#caste-otazky">Časté otázky</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html">Registrovať záujem</a>
+    </div>
+  </nav>
+</header>
+<main id="obsah">
+  <section class="page-intro" aria-labelledby="katalog-nadpis">
+    <div class="container page-intro__inner">
+      <nav aria-label="Omrvinky">
+        <ol class="breadcrumbs__list">
+          <li><a href="../index.html">Domov</a><img class="icon" src="../assets/icons/chevron-right-gray-light.svg" alt=""></li>
+          <li><span class="is-active">Bicykle</span></li>
+        </ol>
+      </nav>
+      <div class="page-intro__head">
+        <h1 class="page-intro__title" id="katalog-nadpis">Bicykle</h1>
+        <p class="page-intro__lead">
+          <span class="desktop-only">Okrem štandardných mestských bicyklov ponúkame aj limitovaný počet juniorských bicyklov (pre mládež a dospelých nižšieho vzrastu) a seniorských bicyklov (s nižším posedom a prispôsobenými riadidlami).</span>
+          <span class="mobile-only">Štandardné mestské bicykle a limitovaný počet juniorských (pre mládež a dospelých nižšieho vzrastu) a seniorských bicyklov (s nižším posedom).</span>
+        </p>
+      </div>
+      <div class="chips catalog-chips mobile-only" role="group" aria-label="Filtrovať podľa typu" data-filter-group>
+  <button class="chip is-active" type="button" data-filter="vsetky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Všetky (3)</button>
+  <button class="chip" type="button" data-filter="mestsky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Štandardné</button>
+  <button class="chip" type="button" data-filter="juniorsky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Juniorské</button>
+  <button class="chip" type="button" data-filter="seniorsky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Seniorské</button>
+</div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="container catalog__inner">
+      <div class="catalog__bar">
+        <div class="chips" role="group" aria-label="Filtrovať podľa typu" data-filter-group>
+  <button class="chip is-active" type="button" data-filter="vsetky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Všetky (3)</button>
+  <button class="chip" type="button" data-filter="mestsky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Štandardné</button>
+  <button class="chip" type="button" data-filter="juniorsky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Juniorské</button>
+  <button class="chip" type="button" data-filter="seniorsky"><img class="icon" src="../assets/icons/check-white.svg" alt="">Seniorské</button>
+</div>
+        <p class="catalog__count" data-filter-count aria-live="polite">Zobrazené 3 typy bicyklov</p>
+      </div>
+      <ul class="catalog__grid list-reset" data-filter-list>
+        <li class="bike-card" data-bike-type="mestsky">
+  <div class="photo-placeholder bike-card__photo">
+    <img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt="">
+    <span>Foto: doplniť</span>
+  </div>
+  <div class="bike-card__body">
+    <span class="badge badge--accent">Štandardný</span>
+    <div class="bike-card__heading">
+      <h3 class="bike-card__title">Mestský bicykel</h3>
+      <p class="bike-card__desc">Komfortný mestský bicykel so spoľahlivým zámkom – ideálny na krátke vzdialenosti.</p>
+    </div>
+    <ul class="features list-reset">
+      <li><img class="icon" src="../assets/icons/lock.svg" alt="">Kvalitný zámok v cene</li>
+      <li><img class="icon" src="../assets/icons/bag.svg" alt="">Nosič na tašky či debničku</li>
+      <li><img class="icon" src="../assets/icons/calendar.svg" alt="">Prenájom na 365 dní</li>
+    </ul>
+    <div class="bike-card__foot">
+      <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
+      <a class="btn btn--m btn--outline" href="detail-bicykla.html" aria-label="Detail – Mestský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+    </div>
+  </div>
+</li>
+        <li class="bike-card" data-bike-type="juniorsky">
+  <div class="photo-placeholder bike-card__photo">
+    <img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt="">
+    <span>Foto: doplniť</span>
+  </div>
+  <div class="bike-card__body">
+    <span class="badge badge--accent">Juniorský · limitovaný počet</span>
+    <div class="bike-card__heading">
+      <h3 class="bike-card__title">Juniorský bicykel</h3>
+      <p class="bike-card__desc">Pre mládež a dospelých nižšieho vzrastu.</p>
+    </div>
+    <ul class="features list-reset">
+      <li><img class="icon" src="../assets/icons/lock.svg" alt="">Kvalitný zámok v cene</li>
+      <li><img class="icon" src="../assets/icons/bag.svg" alt="">Menší rám – [rozmer doplniť]</li>
+      <li><img class="icon" src="../assets/icons/calendar.svg" alt="">Prenájom na 365 dní</li>
+    </ul>
+    <div class="bike-card__foot">
+      <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
+      <a class="btn btn--m btn--outline" href="detail-bicykla.html" aria-label="Detail – Juniorský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+    </div>
+  </div>
+</li>
+        <li class="bike-card" data-bike-type="seniorsky">
+  <div class="photo-placeholder bike-card__photo">
+    <img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt="">
+    <span>Foto: doplniť</span>
+  </div>
+  <div class="bike-card__body">
+    <span class="badge badge--accent">Seniorský · limitovaný počet</span>
+    <div class="bike-card__heading">
+      <h3 class="bike-card__title">Seniorský bicykel</h3>
+      <p class="bike-card__desc">S nižším posedom a prispôsobenými riadidlami.</p>
+    </div>
+    <ul class="features list-reset">
+      <li><img class="icon" src="../assets/icons/lock.svg" alt="">Kvalitný zámok v cene</li>
+      <li><img class="icon" src="../assets/icons/bag.svg" alt="">Nižší posed, ľahké nasadanie</li>
+      <li><img class="icon" src="../assets/icons/calendar.svg" alt="">Prenájom na 365 dní</li>
+    </ul>
+    <div class="bike-card__foot">
+      <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
+      <a class="btn btn--m btn--outline" href="detail-bicykla.html" aria-label="Detail – Seniorský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+    </div>
+  </div>
+</li>
+      </ul>
+      <div class="alert" role="note">
+        <span class="alert__icon"><img class="icon" src="../assets/icons/info-blue.svg" alt=""></span>
+        <div class="alert__body">
+          <p class="alert__title">Limitovaný počet</p>
+          <p class="alert__text">Juniorské a seniorské bicykle ponúkame v limitovanom počte.<span class="desktop-only"> Typ bicykla uveďte pri registrácii záujmu.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare desktop-only" aria-labelledby="porovnanie-nadpis">
+    <div class="container compare__inner">
+      <div class="section-title">
+        <p class="t-overline">Porovnanie</p>
+        <h2 class="section-title__h" id="porovnanie-nadpis">Ktorý typ je pre vás?</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col" class="table__first">Parameter</th>
+              <th scope="col">Mestský</th>
+              <th scope="col">Juniorský</th>
+              <th scope="col">Seniorský</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Určené pre</th><td>Obyvatelia Trnavy nad 18 rokov, študenti SŠ</td><td>Mládež a dospelí nižšieho vzrastu</td><td>Jazdci, ktorým vyhovuje nižší posed</td></tr>
+            <tr><th scope="row">Cena</th><td>30 € / 365 dní</td><td>30 € / 365 dní</td><td>30 € / 365 dní</td></tr>
+            <tr><th scope="row">Zámok</th><td>V cene</td><td>V cene</td><td>V cene</td></tr>
+            <tr><th scope="row">Dostupnosť</th><td>Štandardne</td><td>Limitovaný počet</td><td>Limitovaný počet</td></tr>
+            <tr><th scope="row">Veľkosť rámu</th><td>[doplniť]</td><td>[doplniť]</td><td>[doplniť]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" aria-labelledby="vyzva-nadpis">
+    <div class="container">
+      <div class="cta-band">
+        <div class="cta-band__text">
+          <h2 class="cta-band__title" id="vyzva-nadpis">Zaujal vás Žltý bajk?</h2>
+          <p class="cta-band__sub">Zaregistrujte sa a počkajte na inštrukcie.<span class="desktop-only"> Zmluvu podpíšete priamo na mieste.</span></p>
+        </div>
+        <a class="btn btn--dark cta-band__btn" href="registracia-zaujmu.html">Registrovať záujem o bajk<img class="icon" src="../assets/icons/arrow-right-white.svg" alt=""></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__cols">
+      <div class="site-footer__brand">
+        <a class="logo" href="../index.html">
+          <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+        </a>
+        <p class="site-footer__about">Komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov mesta Trnava a študentov trnavských stredných škôl.</p>
+      </div>
+      <nav class="site-footer__col" aria-labelledby="pata-projekt">
+        <h2 class="site-footer__heading" id="pata-projekt">Projekt</h2>
+        <ul class="site-footer__list">
+          <li><a href="../index.html#ako-to-funguje">Ako to funguje</a></li>
+          <li><a href="katalog.html">Bicykle</a></li>
+          <li><a href="../index.html#cennik">Cenník</a></li>
+          <li><a href="../index.html#caste-otazky">Časté otázky</a></li>
+          <li><a href="podmienky.html">Všeobecné obchodné podmienky</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Kontakt</h2>
+        <address class="site-footer__list">
+          <a href="mailto:bajkujvmeste@trnava.sk">bajkujvmeste@trnava.sk</a>
+          <span>Mesto Trnava</span>
+          <span>Hlavná ulica 1</span>
+          <span>917 71 Trnava</span>
+        </address>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Sociálne siete</h2>
+        <ul class="site-footer__list">
+          <li>[Facebook – odkaz doplniť]</li>
+          <li>[Instagram – odkaz doplniť]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">Copyright © 2003 - 2026 Mesto Trnava. Všetky práva vyhradené.</p>
+      <p>Podmienky ochrany osobných údajov</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

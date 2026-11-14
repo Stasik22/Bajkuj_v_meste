@@ -1,0 +1,261 @@
+/* =========================================================
+   Podmienky nájmu – Desktop (34:2258) / Mobil (34:2490)
+   (úvod stránky a omrvinky sú v bikes.css)
+   ========================================================= */
+
+.terms-intro__title,
+.terms-intro__lead {
+  max-width: 800px;
+}
+
+.terms-intro__date {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.terms {
+  padding-block: 64px;
+  background-color: var(--bg-page);
+}
+
+.terms__cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+/* Obsah stránky (lepí sa pri posúvaní) */
+.terms-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 4px;
+  width: 300px;
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+}
+
+.terms-toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.terms-toc__link {
+  display: block;
+  padding: 8px 12px;
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+  border-radius: 8px;
+}
+
+.terms-toc__link:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+  background-color: var(--bg-subtle);
+}
+
+.terms-toc__link.is-active {
+  font: var(--type-body-s-strong);
+  color: var(--text-primary);
+  background-color: var(--bg-accent-subtle);
+}
+
+/* Článok */
+.terms__article {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+}
+
+.terms-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.terms-sec__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: var(--type-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.terms-sec__num {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font: var(--type-label-m);
+  letter-spacing: 0;
+  background-color: var(--bg-accent);
+  border-radius: 12px;
+}
+
+.terms-sec__text {
+  font: var(--type-body-l);
+  color: var(--text-secondary);
+}
+
+/* Dokumenty */
+.terms-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.terms-docs__title {
+  font: var(--type-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.terms-docs__text {
+  color: var(--text-secondary);
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doc-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+}
+
+.doc-item__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--bg-accent-subtle);
+  border-radius: 12px;
+}
+
+.doc-item__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.doc-item__name {
+  font: var(--type-body-m-strong);
+}
+
+.doc-item__meta {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.doc-item .icon-btn.is-disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Medzistupne a mobil
+   ========================================================= */
+@media (max-width: 1023px) {
+  .terms__cols {
+    gap: 32px;
+  }
+
+  .terms-toc {
+    width: 240px;
+  }
+}
+
+@media (max-width: 767px) {
+  .terms {
+    padding-block: 32px;
+  }
+
+  .terms__article {
+    gap: 32px;
+  }
+
+  .terms-sec {
+    gap: 8px;
+  }
+
+  .terms-sec__title {
+    display: block;
+    font: var(--type-h3);
+    letter-spacing: var(--ls-h3);
+  }
+
+  .terms-sec__num {
+    display: none;
+  }
+
+  .terms-sec__text {
+    font: var(--type-body-m);
+  }
+
+  .terms-docs {
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .terms-docs__title {
+    font: var(--type-h3);
+    letter-spacing: var(--ls-h3);
+  }
+
+  .doc-list {
+    gap: 0;
+  }
+
+  .doc-item {
+    gap: 12px;
+    padding: 12px 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  .doc-item__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .doc-item__icon .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .doc-item__name {
+    font: var(--type-body-s-strong);
+  }
+}
+
+/* Prvky len pre mobil / len pre desktop */
+@media (max-width: 767px) {
+  .terms-toc,
+  .doc-item.desktop-only {
+    display: none;
+  }
+}
