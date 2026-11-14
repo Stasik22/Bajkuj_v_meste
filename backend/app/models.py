@@ -167,6 +167,8 @@ class Rental(Base):
     end_date: Mapped[date]  # posledný deň (vrátane)
     price_cents: Mapped[int]  # cena v čase rezervácie – neskoršia zmena ceny ho neovplyvní
     end_reason: Mapped[str | None] = mapped_column(String(300))  # dôvod zo žiadosti o ukončenie
+    # Kedy nájomca bajk prvý raz odomkol = prevzal ho. Podľa toho vznikne odovzdávací protokol.
+    handed_over_at: Mapped[datetime | None]
     created_at: Mapped[datetime] = mapped_column(default=clock.now)
 
     user: Mapped[User] = relationship(back_populates="rentals")

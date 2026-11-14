@@ -238,6 +238,7 @@ class RentalOut(Out):
     payment_due: date
     variable_symbol: str
     end_reason: str | None
+    handed_over_at: Timestamp | None  # kedy nájomca bajk prevzal (prvé odomknutie)
     created_at: Timestamp
 
 

@@ -234,6 +234,8 @@ def unlock(data: UnlockIn, user: CurrentUser, db: DB) -> Rental:
     except locks.LockError:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, LOCK_UNAVAILABLE)
     rental.bike.is_locked = False
+    if rental.handed_over_at is None:
+        rental.handed_over_at = clock.now()  # prvé odomknutie = prevzatie bajku (dokumenty.html)
     notify(db, user.id, NotificationCategory.RENTAL, "Bajk je odomknutý",
            f"Bajk č. {rental.bike.number} ste odomkli o {_local_time()}.")
     db.commit()
