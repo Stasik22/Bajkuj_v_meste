@@ -13,12 +13,13 @@ import re
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, ValidationInfo, field_validator
 
 from app import clock
 from app.models import (
     BikeStatus,
     BikeType,
+    CardBrand,
     NotificationCategory,
     PaymentMethod,
     PaymentStatus,
@@ -220,6 +221,7 @@ class PayIn(BaseModel):
     """Spôsob platby z platba.html."""
 
     method: PaymentMethod = PaymentMethod.CARD
+    card_id: int | None = None  # platba uloženou kartou (len pri method = card)
 
 
 class PaymentOut(Out):
@@ -232,6 +234,7 @@ class PaymentOut(Out):
     status: PaymentStatus
     created_at: Timestamp
     paid_at: Timestamp | None
+    card_label: str | None  # „Visa •••• 4242", ak sa platilo uloženou kartou
 
 
 class BankDetails(BaseModel):
@@ -271,6 +274,51 @@ class EndRequestIn(BaseModel):
     """Žiadosť o predčasné ukončenie prenájmu (moj-prenajom.html)."""
 
     reason: str = Field(min_length=1, max_length=300)
+
+
+# --- Platobné karty -----------------------------------------------------
+
+
+class CardIn(BaseModel):
+    """Nová karta z karty.html.
+
+    Front pošle len bezpečné údaje, ktoré si zistí z čísla karty v prehliadači (typ,
+    posledné 4 číslice). extra="forbid": ak by front omylom poslal aj celé číslo alebo
+    CVC, požiadavka sa odmietne (422) a nič sa neuloží.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    holder_name: str = Name
+    brand: CardBrand
+    last4: str = Field(pattern=r"^\d{4}$")
+    exp_month: int = Field(ge=1, le=12)
+    exp_year: int = Field(ge=2000, le=2100)  # celý rok; front prevedie „28" z MM/RR na 2028
+    payment_method_id: str | None = Field(None, max_length=100)  # ID karty zo Stripe (keď bude zapojený)
+    make_default: bool = False
+
+    @field_validator("exp_year")
+    @classmethod
+    def _not_expired(cls, year: int, info: ValidationInfo) -> int:
+        """Karta platí do konca mesiaca na nej; chyba sa ukáže pri poli platnosti."""
+        month = info.data.get("exp_month")  # None, ak už mesiac sám neprešiel validáciou
+        today = clock.today()
+        if month and (year, month) < (today.year, today.month):
+            raise ValueError("Karta je po dátume platnosti.")
+        return year
+
+
+class CardOut(Out):
+    id: int
+    brand: CardBrand
+    label: str
+    last4: str
+    exp_month: int
+    exp_year: int
+    holder_name: str
+    is_default: bool
+    is_expired: bool
+    created_at: Timestamp
 
 
 class NotificationOut(Out):

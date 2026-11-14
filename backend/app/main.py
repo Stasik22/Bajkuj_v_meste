@@ -23,7 +23,7 @@ from app.config import settings
 from app.errors import setup_errors
 from app.middleware import setup_middleware
 from app.migrate import migrate
-from app.routers import auth, forms, map, profile, rentals
+from app.routers import auth, cards, forms, map, profile, rentals
 from app.static import NoCacheStaticFiles
 
 # Koreň projektu (o úroveň vyššie ako backend/) – tam je index.html, css/, js/, pages/
@@ -62,7 +62,7 @@ app.add_middleware(
 )
 
 # Všetky endpointy sú pod /api, napr. auth.router s prefixom /auth → /api/auth/login
-for module in (auth, profile, map, rentals, forms):
+for module in (auth, profile, cards, map, rentals, forms):
     app.include_router(module.router, prefix="/api")
 
 setup_admin(app)
