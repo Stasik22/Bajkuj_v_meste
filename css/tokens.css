@@ -1,0 +1,131 @@
+/* =========================================================
+   Bajkuj v meste – design tokens
+   Zdroj: Figma „🎨 Design systém" (premenné a štýly).
+   Názvy zodpovedajú premenným vo Figme: bg/page → --bg-page.
+   ========================================================= */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ---------- Farby: pozadia ---------- */
+  --bg-page: #f8f8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f2f4;
+  --bg-disabled: #e2e5e9;
+  --bg-accent: #ffc800;
+  --bg-accent-hover: #ffd426;
+  --bg-accent-subtle: #fff4c2;
+  --bg-accent-soft: #fffbeb;
+  --bg-inverse: #121417;
+  --bg-inverse-hover: #2a2e35;
+
+  /* ---------- Farby: text ---------- */
+  --text-primary: #121417;
+  --text-secondary: #4a505a;
+  --text-tertiary: #5f6672;
+  --text-disabled: #8a909a;
+  --text-inverse: #ffffff;
+  --text-on-accent: #121417;
+  --text-accent-strong: #7a5c00;
+  --text-link: #1d5bbf;
+
+  /* ---------- Farby: okraje ---------- */
+  --border-default: #e2e5e9;
+  --border-strong: #c5cad1;
+  --border-hover: #8a909a;
+  --border-focus: #1d5bbf;
+  --border-accent: #ffc800;
+
+  /* ---------- Farby: stavy (úspech, upozornenie, chyba, info) ---------- */
+  --status-success-fg: #13723a;
+  --status-success-bg: #e1f4e8;
+  --status-warning-fg: #8f4e00;
+  --status-warning-bg: #ffefd6;
+  --status-danger-fg: #b42318;
+  --status-danger-bg: #fde8e6;
+  --status-info-fg: #1d5bbf;
+  --status-info-bg: #e4edfb;
+  --status-neutral-fg: #4a505a;
+  --status-neutral-bg: #f1f2f4;
+
+  /* ---------- Tiene ---------- */
+  --shadow-s: 0 1px 2px rgba(18, 20, 23, 0.06);
+  --shadow-m: 0 4px 12px rgba(18, 20, 23, 0.06), 0 1px 3px rgba(18, 20, 23, 0.05);
+  --shadow-l: 0 16px 40px rgba(18, 20, 23, 0.1), 0 4px 8px rgba(18, 20, 23, 0.04);
+  --focus-ring: 0 0 0 3px rgba(29, 91, 191, 0.4);
+
+  /* ---------- Typografia ---------- */
+  --font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Display/XL 64/72 800 -2 */
+  --type-display-xl: 800 64px/72px var(--font-family);
+  --ls-display-xl: -2px;
+  /* Display/L 48/56 800 -1.5 */
+  --type-display-l: 800 48px/56px var(--font-family);
+  --ls-display-l: -1.5px;
+  /* Display/M 40/48 800 -1 */
+  --type-display-m: 800 40px/48px var(--font-family);
+  --ls-display-m: -1px;
+  /* Heading/H1 36/44 700 -1 */
+  --type-h1: 700 36px/44px var(--font-family);
+  --ls-h1: -1px;
+  /* Heading/H2 28/36 700 -0.5 */
+  --type-h2: 700 28px/36px var(--font-family);
+  --ls-h2: -0.5px;
+  /* Heading/H3 22/30 700 -0.25 */
+  --type-h3: 700 22px/30px var(--font-family);
+  --ls-h3: -0.25px;
+  /* Heading/H4 18/26 600 */
+  --type-h4: 600 18px/26px var(--font-family);
+  /* Body */
+  --type-body-l: 400 18px/28px var(--font-family);
+  --type-body-m: 400 16px/24px var(--font-family);
+  --type-body-m-strong: 600 16px/24px var(--font-family);
+  --type-body-s: 400 14px/20px var(--font-family);
+  --type-body-s-strong: 600 14px/20px var(--font-family);
+  /* Label */
+  --type-label-l: 700 16px/24px var(--font-family);
+  --type-label-m: 600 14px/20px var(--font-family);
+  /* Caption 12/16 500 */
+  --type-caption: 500 12px/16px var(--font-family);
+  /* Overline 12/16 700, 8 % */
+  --type-overline: 700 12px/16px var(--font-family);
+  --ls-overline: 0.08em;
+
+  /* ---------- Rozloženie ---------- */
+  --container-max: 1280px;
+  --page-gutter: 80px;
+  --header-h: 80px;
+  --sidebar-w: 264px;
+  --app-topbar-h: 72px;
+  --bottom-nav-h: 72px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 16px;
+    --header-h: 64px;
+  }
+}
