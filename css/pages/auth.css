@@ -1,0 +1,319 @@
+/* =========================================================
+   Prihlásenie (107:3107 / 107:3413) a Registrácia účtu (107:3232 / 107:3500)
+   ========================================================= */
+
+/* Veľkosť ikon v tejto časti (predvolene 24 px) */
+.auth-back .icon,
+.auth-brand__check .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.auth {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+}
+
+/* ---------- Panel značky (desktop) ---------- */
+.auth-brand {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  width: 560px;
+  height: 100vh;
+  min-height: 900px;
+  padding: 56px;
+  color: var(--text-inverse);
+  background-color: var(--bg-inverse);
+}
+
+.auth-brand .logo {
+  align-self: flex-start;
+}
+
+.auth-brand :focus-visible {
+  outline-color: var(--bg-accent);
+}
+
+.auth-brand__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-brand__overline {
+  font: var(--type-overline);
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--bg-accent);
+}
+
+.auth-brand__title {
+  font: var(--type-display-l);
+  letter-spacing: var(--ls-display-l);
+}
+
+.auth-brand__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-brand__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-brand__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--bg-accent);
+  border-radius: 999px;
+}
+
+.auth-brand__check .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.auth-brand__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  background-color: var(--bg-accent);
+  border-radius: 24px;
+}
+
+.auth-brand__help {
+  font: var(--type-caption);
+  color: var(--text-disabled);
+}
+
+/* ---------- Oblasť formulára ---------- */
+.auth__main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+  padding: 40px 80px;
+}
+
+.auth-topbar {
+  display: none;
+}
+
+.auth-back {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.auth__body {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 32px;
+  box-shadow: var(--shadow-m);
+}
+
+.auth-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-card__title {
+  font: var(--type-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+.auth-card__lead {
+  color: var(--text-secondary);
+}
+
+.auth-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-card__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.auth-card__or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.auth-card__or::before,
+.auth-card__or::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background-color: var(--border-default);
+}
+
+.auth-card__switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: var(--type-body-s);
+  color: var(--text-secondary);
+}
+
+/* Sila hesla */
+.strength {
+  display: flex;
+  flex-direction: column;
+  margin-top: -12px;
+}
+
+.strength__bars {
+  display: flex;
+  gap: 4px;
+}
+
+.strength__bars span {
+  flex: 1 1 0;
+  height: 4px;
+  background-color: var(--bg-disabled);
+  border-radius: 999px;
+}
+
+.strength__label {
+  min-height: 16px;
+  font: var(--type-caption);
+}
+
+.strength[data-level="1"] .strength__bars span:nth-child(-n + 1) {
+  background-color: var(--status-danger-fg);
+}
+
+.strength[data-level="2"] .strength__bars span:nth-child(-n + 2) {
+  background-color: var(--status-warning-fg);
+}
+
+.strength[data-level="3"] .strength__bars span:nth-child(-n + 3),
+.strength[data-level="4"] .strength__bars span {
+  background-color: var(--status-success-fg);
+}
+
+.strength[data-level="1"] .strength__label {
+  color: var(--status-danger-fg);
+}
+
+.strength[data-level="2"] .strength__label {
+  color: var(--status-warning-fg);
+}
+
+.strength[data-level="3"] .strength__label,
+.strength[data-level="4"] .strength__label {
+  color: var(--status-success-fg);
+}
+
+/* =========================================================
+   Medzistupne a mobil
+   ========================================================= */
+@media (max-width: 1199px) {
+  .auth-brand {
+    width: 440px;
+    padding: 40px;
+  }
+
+  .auth__main {
+    padding-inline: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .auth-brand {
+    display: none;
+  }
+
+  .auth {
+    background-color: var(--bg-surface);
+  }
+
+  .auth__main {
+    gap: 0;
+    padding: 0;
+  }
+
+  .auth-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    padding: 0 var(--page-gutter);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .auth-back {
+    display: none;
+  }
+
+  .auth__body {
+    padding: 32px var(--page-gutter);
+  }
+
+  .auth-card {
+    max-width: 560px;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth-card__title {
+    font: var(--type-display-m);
+    letter-spacing: var(--ls-display-m);
+  }
+
+  .auth-card__head {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-card__pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Prvky len pre mobil / len pre desktop */
+@media (max-width: 767px) {
+  .auth-card__switch.desktop-only {
+    display: none;
+  }
+}
