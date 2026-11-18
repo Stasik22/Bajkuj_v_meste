@@ -10,11 +10,15 @@
   Api.onValid(
     form,
     async function () {
-      await Api.post("/auth/login", {
-        email: form.elements.email.value.trim(),
-        password: form.elements.heslo.value,
-        remember: form.elements.zapamatat.checked
-      });
+      /* otvorené dvojklikom (file:) – bez servera stačí správne vyplnený formulár */
+      if (!BajkujState.isLocalFile()) {
+        await Api.post("/auth/login", {
+          email: form.elements.email.value.trim(),
+          password: form.elements.heslo.value,
+          remember: form.elements.zapamatat.checked
+        });
+      }
+      BajkujState.saveLogin();
       window.location.replace(Api.nextUrl("prehlad.html"));
     },
     { fields: { password: "heslo" }, errorTitle: "Prihlásenie sa nepodarilo", allowAnonymous: true }
