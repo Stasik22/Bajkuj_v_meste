@@ -13,6 +13,7 @@
   <script src="js/app.js" defer></script>
   <script src="js/api.js" defer></script>
   <script src="js/session.js" defer></script>
+  <script src="js/state.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/pages/home.js" defer></script>
 </head>
@@ -41,7 +42,7 @@
     </nav>
     <div class="site-header__actions">
       <a class="btn btn--m btn--text" href="pages/prihlasenie.html"><img class="icon" src="assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="pages/registracia-zaujmu.html">Registrovať záujem</a>
+      <a class="btn btn--m" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
     </div>
     <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
       <img class="icon" src="assets/icons/menu.svg" alt="">
@@ -57,7 +58,7 @@
     </ul>
     <div class="mobile-menu__actions">
       <a class="btn btn--m btn--outline" href="pages/prihlasenie.html"><img class="icon" src="assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="pages/registracia-zaujmu.html">Registrovať záujem</a>
+      <a class="btn btn--m" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
     </div>
   </nav>
 </header>
@@ -78,7 +79,7 @@
           <span class="mobile-only">Komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov Trnavy s trvalým alebo prechodným pobytom a pre študentov trnavských stredných škôl.</span>
         </p>
         <div class="hero__actions">
-          <a class="btn" href="pages/registracia-zaujmu.html">Registrovať záujem o bajk<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem o bajk<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
           <a class="btn btn--outline" href="#ako-to-funguje">Ako to funguje</a>
         </div>
       </div>
@@ -273,7 +274,7 @@
             <span class="mobile-only">Ak ešte nemáte 18 rokov, nájomcom je váš zákonný zástupca.</span>
           </p>
         </div>
-        <a class="btn student-band__btn" href="pages/registracia-zaujmu.html">Registrovať záujem<span class="desktop-only"><img class="icon" src="assets/icons/arrow-right.svg" alt=""></span></a>
+        <a class="btn student-band__btn" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem<span class="desktop-only"><img class="icon" src="assets/icons/arrow-right.svg" alt=""></span></a>
       </div>
     </div>
   </section>
@@ -308,7 +309,7 @@
           <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Neobmedzené jazdenie 24/7, aj v zime</li>
           <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Platba v hotovosti alebo kartou</li>
         </ul>
-        <a class="btn btn--block" href="pages/registracia-zaujmu.html">Registrovať záujem o bajk<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+        <a class="btn btn--block" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem o bajk<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
       </div>
       <a class="link mobile-only" href="pages/podmienky.html">Všeobecné obchodné podmienky<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
     </div>
