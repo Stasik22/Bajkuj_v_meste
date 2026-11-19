@@ -14,6 +14,7 @@
   <script src="../js/app.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
+  <script src="../js/state.js" defer></script>
   <script src="../js/pages/podmienky.js" defer></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
     </nav>
     <div class="site-header__actions">
       <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html">Registrovať záujem</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
     </div>
     <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
       <img class="icon" src="../assets/icons/menu.svg" alt="">
@@ -49,7 +50,7 @@
     </ul>
     <div class="mobile-menu__actions">
       <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html">Registrovať záujem</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
     </div>
   </nav>
 </header>

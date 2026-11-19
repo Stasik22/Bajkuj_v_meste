@@ -35,7 +35,7 @@
     form,
     async function () {
       var f = form.elements;
-      var result = await Api.post("/interest", {
+      var request = {
         renter_kind: f.najomca.value,
         first_name: f.meno.value.trim(),
         last_name: f.priezvisko.value.trim(),
@@ -48,7 +48,13 @@
         bike_type: f.typ.value,
         accept_terms: f.vop.checked,
         accept_gdpr: f.gdpr.checked
-      });
+      };
+      /* otvorené dvojklikom (file:) – bez servera sa žiadosť len zapamätá v prehliadači */
+      var result = BajkujState.isLocalFile()
+        ? { code: "—", created_at: new Date().toISOString() }
+        : await Api.post("/interest", request);
+      BajkujState.saveRequest(f.typ.value);
+      BajkujState.apply();
       document.querySelector('[data-view="form"]').hidden = true;
       var done = document.querySelector('[data-view="success"]');
       /* skutočné údaje namiesto ukážkových z HTML; e-maily zatiaľ neposielame */
