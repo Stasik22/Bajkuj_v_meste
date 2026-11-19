@@ -13,6 +13,7 @@
   <script src="../js/app.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
+  <script src="../js/state.js" defer></script>
   <script src="../js/pages/katalog.js" defer></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
     </nav>
     <div class="site-header__actions">
       <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html">Registrovať záujem</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
     </div>
     <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
       <img class="icon" src="../assets/icons/menu.svg" alt="">
@@ -48,7 +49,7 @@
     </ul>
     <div class="mobile-menu__actions">
       <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html">Registrovať záujem</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
     </div>
   </nav>
 </header>
@@ -90,10 +91,7 @@
       </div>
       <ul class="catalog__grid list-reset" data-filter-list>
         <li class="bike-card" data-bike-type="mestsky">
-  <div class="photo-placeholder bike-card__photo">
-    <img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt="">
-    <span>Foto: doplniť</span>
-  </div>
+  <img class="bike-card__photo bike-card__photo--city" src="../assets/photos/bike-city.jpg" width="1707" height="1740" loading="lazy" alt="Žltý mestský bicykel s predným nosičom a košíkom zaparkovaný pri historickej budove.">
   <div class="bike-card__body">
     <span class="badge badge--accent">Štandardný</span>
     <div class="bike-card__heading">
@@ -107,15 +105,12 @@
     </ul>
     <div class="bike-card__foot">
       <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
-      <a class="btn btn--m btn--outline" href="detail-bicykla.html" aria-label="Detail – Mestský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+      <a class="btn btn--m btn--outline" href="detail-bicykla.html?typ=mestsky" aria-label="Detail – Mestský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
     </div>
   </div>
 </li>
         <li class="bike-card" data-bike-type="juniorsky">
-  <div class="photo-placeholder bike-card__photo">
-    <img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt="">
-    <span>Foto: doplniť</span>
-  </div>
+  <img class="bike-card__photo" src="../assets/photos/bike-junior-yellow.jpg" width="2000" height="1500" loading="lazy" alt="Dva žlté bicykle s košíkmi zaparkované na chodníku pri bielej stene.">
   <div class="bike-card__body">
     <span class="badge badge--accent">Juniorský · limitovaný počet</span>
     <div class="bike-card__heading">
@@ -129,15 +124,12 @@
     </ul>
     <div class="bike-card__foot">
       <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
-      <a class="btn btn--m btn--outline" href="detail-bicykla.html" aria-label="Detail – Juniorský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+      <a class="btn btn--m btn--outline" href="detail-bicykla.html?typ=juniorsky" aria-label="Detail – Juniorský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
     </div>
   </div>
 </li>
         <li class="bike-card" data-bike-type="seniorsky">
-  <div class="photo-placeholder bike-card__photo">
-    <img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt="">
-    <span>Foto: doplniť</span>
-  </div>
+  <img class="bike-card__photo bike-card__photo--senior" src="../assets/photos/bike-senior-red.jpg" width="1500" height="2000" loading="lazy" alt="Červený bicykel s nízkym rámom opretý o stenu domu.">
   <div class="bike-card__body">
     <span class="badge badge--accent">Seniorský · limitovaný počet</span>
     <div class="bike-card__heading">
@@ -151,7 +143,7 @@
     </ul>
     <div class="bike-card__foot">
       <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
-      <a class="btn btn--m btn--outline" href="detail-bicykla.html" aria-label="Detail – Seniorský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+      <a class="btn btn--m btn--outline" href="detail-bicykla.html?typ=seniorsky" aria-label="Detail – Seniorský bicykel">Detail<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
     </div>
   </div>
 </li>
@@ -201,7 +193,7 @@
           <h2 class="cta-band__title" id="vyzva-nadpis">Zaujal vás Žltý bajk?</h2>
           <p class="cta-band__sub">Zaregistrujte sa a počkajte na inštrukcie.<span class="desktop-only"> Zmluvu podpíšete priamo na mieste.</span></p>
         </div>
-        <a class="btn btn--dark cta-band__btn" href="registracia-zaujmu.html">Registrovať záujem o bajk<img class="icon" src="../assets/icons/arrow-right-white.svg" alt=""></a>
+        <a class="btn btn--dark cta-band__btn" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem o bajk<img class="icon" src="../assets/icons/arrow-right-white.svg" alt=""></a>
       </div>
     </div>
   </section>

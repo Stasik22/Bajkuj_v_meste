@@ -70,7 +70,6 @@
 .more-bikes__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
   gap: 32px;
 }
 
@@ -191,18 +190,15 @@
 .gallery__main {
   position: relative;
   height: 480px;
+  overflow: hidden;
+  background-color: var(--bg-accent-soft);
   border-radius: 32px;
 }
 
-.gallery__main .gallery__img {
-  width: 576px;
-  max-width: 80%;
-}
-
-.gallery__label {
-  position: absolute;
-  top: 24px;
-  left: 24px;
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .gallery__count {
@@ -227,14 +223,17 @@
   align-items: center;
   justify-content: center;
   height: 112px;
+  padding: 0;
+  overflow: hidden;
   background-color: var(--bg-accent-soft);
   border: 2px solid transparent;
   border-radius: 16px;
 }
 
 .gallery__thumb img {
-  width: 144px;
-  max-width: 86%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .gallery__thumb.is-active {
@@ -450,14 +449,6 @@
   gap: 16px;
 }
 
-.more-bikes__grid {
-  align-items: stretch;
-}
-
-.more-bikes__grid .bike-card {
-  align-self: start;
-}
-
 .help-card {
   display: flex;
   flex-direction: column;
@@ -638,10 +629,6 @@
   .gallery__main {
     height: 260px;
     border-radius: 24px;
-  }
-
-  .gallery__main .gallery__img {
-    width: 320px;
   }
 
   .product__info {

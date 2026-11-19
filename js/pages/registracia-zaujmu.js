@@ -7,7 +7,13 @@
 
   var form = document.querySelector("[data-reg-form]");
   var bikeName = document.querySelector("[data-selected-bike]");
+  var bikePhoto = document.querySelector("[data-selected-photo]");
   var options = form.querySelectorAll('input[name="typ"]');
+  var PHOTOS = {
+    mestsky: "../assets/photos/bike-city.jpg",
+    juniorsky: "../assets/photos/bike-junior-yellow.jpg",
+    seniorsky: "../assets/photos/bike-senior-red.jpg"
+  };
 
   options.forEach(function (input) {
     input.addEventListener("change", function () {
@@ -15,14 +21,21 @@
         o.closest(".bike-option").classList.toggle("is-selected", o.checked);
       });
       bikeName.textContent = input.closest(".bike-option").querySelector(".bike-option__name").textContent + " bicykel";
+      bikePhoto.src = PHOTOS[input.value];
     });
+
+    /* Typ z detailu bicykla: registracia-zaujmu.html?typ=juniorsky */
+    if (input.value === Api.param("typ")) {
+      input.checked = true;
+      input.dispatchEvent(new Event("change"));
+    }
   });
 
   Api.onValid(
     form,
     async function () {
       var f = form.elements;
-      var result = await Api.post("/interest", {
+      var request = {
         renter_kind: f.najomca.value,
         first_name: f.meno.value.trim(),
         last_name: f.priezvisko.value.trim(),
@@ -35,7 +48,13 @@
         bike_type: f.typ.value,
         accept_terms: f.vop.checked,
         accept_gdpr: f.gdpr.checked
-      });
+      };
+      /* otvorené dvojklikom (file:) – bez servera sa žiadosť len zapamätá v prehliadači */
+      var result = BajkujState.isLocalFile()
+        ? { code: "—", created_at: new Date().toISOString() }
+        : await Api.post("/interest", request);
+      BajkujState.saveRequest(f.typ.value);
+      BajkujState.apply();
       document.querySelector('[data-view="form"]').hidden = true;
       var done = document.querySelector('[data-view="success"]');
       /* skutočné údaje namiesto ukážkových z HTML; e-maily zatiaľ neposielame */

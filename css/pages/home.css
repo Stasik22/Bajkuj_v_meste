@@ -55,10 +55,6 @@
   object-position: 81.8% 50%;
 }
 
-.photo--bike-city {
-  object-position: 50% 78.5%;
-}
-
 .photo--benefits {
   object-position: 50% 50%;
 }
@@ -372,6 +368,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 32px;
+}
+
+/* Karty bicyklov v rade majú rovnakú výšku */
+.card-row > .bike-card {
+  align-self: stretch;
 }
 
 .news-card {
