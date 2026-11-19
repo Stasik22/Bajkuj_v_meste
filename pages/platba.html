@@ -88,12 +88,13 @@
         <form class="flow-step__form" data-validate novalidate data-next="success" data-async aria-labelledby="pl-2-title">
           <h2 class="flow-title" id="pl-2-title">Spôsob platby</h2>
           <fieldset class="option-group">
-            <label class="option">
+            <!-- Šablóna: js/pages/platba.js z nej spraví jednu možnosť pre každú uloženú kartu -->
+            <label class="option" data-card-option>
               <span class="check__box"><input class="check__input" type="radio" name="sposob" value="karta" checked required></span>
-              <span class="option__text"><span class="option__name">Platobná karta</span><span class="option__note">Visa •••• 4242</span></span>
+              <span class="option__text"><span class="option__name">Platobná karta</span><span class="option__note">Jednorazová platba kartou</span></span>
               <span class="option__icon"><img class="icon" src="../assets/icons/pay-card.svg" alt=""></span>
             </label>
-            <a class="link" href="karty.html">Použiť inú kartu<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+            <a class="link" href="karty.html" data-cards-link><span data-cards-link-text>Uložiť kartu</span><img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
             <label class="option">
               <span class="check__box"><input class="check__input" type="radio" name="sposob" value="prevod" data-next="bank" required></span>
               <span class="option__text"><span class="option__name">Bankový prevod</span><span class="option__note">QR kód alebo platobné údaje</span></span>

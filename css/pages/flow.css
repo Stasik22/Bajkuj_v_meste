@@ -889,6 +889,38 @@
   color: var(--text-secondary);
 }
 
+.card-row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-row__badges:empty {
+  display: none;
+}
+
+/* Možnosti karty (tlačidlo „⋯") – rozbalia sa pod údajmi karty */
+.card-row:has(.card-row__actions:not([hidden])) {
+  flex-wrap: wrap;
+}
+
+.card-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-default);
+}
+
+.card-row__actions[hidden] {
+  display: none;
+}
+
+.card-row__delete {
+  --btn-fg: var(--status-danger-fg);
+}
+
 .empty-state--card {
   gap: 12px;
   padding: 48px 20px;

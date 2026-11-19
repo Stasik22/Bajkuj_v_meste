@@ -1,10 +1,42 @@
 /* =========================================================
-   Platby – nezaplatené prenájmy (s tlačidlom Zaplatiť) a história platieb
+   Platby – nezaplatené prenájmy (s tlačidlom Zaplatiť), história platieb
+   a uložené platobné karty (spravujú sa na karty.html)
    ========================================================= */
 (function () {
   "use strict";
 
   var main = document.querySelector("main");
+
+  /* Karty sa načítajú zvlášť – ak by zlyhali, zoznam platieb sa aj tak ukáže */
+  Api.whenReady(
+    Api.get("/me/cards").then(function (cards) {
+      Api.renderList(main.querySelector(".saved-cards"), cards, fillSavedCard, "Zatiaľ nemáte uloženú kartu.");
+      Api.setText(main, "[data-cards-link-text]", cards.length ? "Spravovať karty" : "Pridať kartu");
+    })
+  );
+
+  function fillSavedCard(li, card) {
+    var name = li.querySelector(".saved-card__name");
+    name.textContent = card.label.replace(/ •••• \d{4}$/, "") + " ";
+    var dots = document.createElement("span");
+    dots.setAttribute("aria-hidden", "true");
+    dots.textContent = "•••• ";
+    name.appendChild(dots);
+    name.appendChild(document.createTextNode(card.last4));
+
+    Api.setText(li, ".saved-card__meta",
+      "Platnosť " + String(card.exp_month).padStart(2, "0") + "/" + String(card.exp_year).slice(-2));
+
+    var badge = li.querySelector(".badge");
+    if (card.is_expired) {
+      Api.badge(badge, ["Platnosť vypršala", "danger"]);
+    } else if (card.is_default) {
+      Api.badge(badge, ["Predvolená", "accent"]);
+    } else {
+      badge.remove();
+    }
+    return li;
+  }
 
   Api.whenReady(
     Promise.all([Api.get("/rentals"), Api.get("/me/payments")]).then(function (data) {

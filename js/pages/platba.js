@@ -1,6 +1,7 @@
 /* =========================================================
    Platba za prenájom. Ktorý prenájom: ?prenajom=ID, inak prvý nezaplatený.
    Karta → hneď „Úspech"; bankový prevod → údaje a variabilný symbol.
+   Uložené karty (karty.html) sa ponúknu ako možnosti, predvolená je zvolená.
    ========================================================= */
 (function () {
   "use strict";
@@ -12,8 +13,58 @@
   var success = main.querySelector('[data-step="success"]');
   var failed = main.querySelector('[data-step="failed"]');
   var rental = null;
+  var cardTemplate = methodForm.querySelector("[data-card-option]");
 
   Api.whenReady(load());
+  Api.whenReady(Api.get("/me/cards").then(renderCards));
+
+  /* ---------- Uložené karty ako možnosti platby ---------- */
+
+  function expiryText(card) {
+    return String(card.exp_month).padStart(2, "0") + "/" + String(card.exp_year).slice(-2);
+  }
+
+  /* Každá platná uložená karta = jedna možnosť (predvolená je zvolená).
+     Bez uložených kariet ostane jedna všeobecná „Platobná karta". */
+  function renderCards(cards) {
+    var usable = cards.filter(function (card) {
+      return !card.is_expired;
+    });
+    var anchor = cardTemplate;
+    usable.forEach(function (card, i) {
+      var option = cardTemplate.cloneNode(true);
+      var input = option.querySelector("input");
+      input.checked = i === 0; /* server vracia predvolenú kartu prvú */
+      input.setAttribute("data-card-id", card.id);
+      input.setAttribute("data-label", card.label);
+      option.querySelector(".option__name").textContent = card.label;
+      option.querySelector(".option__note").textContent =
+        (card.is_default ? "Predvolená · " : "") + "Platnosť " + expiryText(card);
+      anchor.after(option);
+      anchor = option;
+    });
+    if (usable.length) {
+      cardTemplate.remove();
+    }
+
+    /* z karty.html sa po pridaní karty dá vrátiť späť na túto platbu */
+    var link = methodForm.querySelector("[data-cards-link]");
+    var here = window.location.pathname + window.location.search;
+    link.href = "karty.html?next=" + encodeURIComponent(here);
+    link.querySelector("[data-cards-link-text]").textContent = usable.length ? "Spravovať karty" : "Uložiť kartu";
+  }
+
+  function chosen() {
+    return methodForm.querySelector('input[name="sposob"]:checked');
+  }
+
+  function methodLabel() {
+    var input = chosen();
+    if (method() === "transfer") {
+      return "Bankový prevod";
+    }
+    return input.getAttribute("data-label") || "Platobná karta";
+  }
 
   async function load() {
     var id = Api.param("prenajom");
@@ -79,7 +130,12 @@
   }
 
   async function pay() {
-    var result = await Api.post("/rentals/" + rental.id + "/pay", { method: method() });
+    var body = { method: method() };
+    var cardId = chosen().getAttribute("data-card-id");
+    if (body.method === "card" && cardId) {
+      body.card_id = Number(cardId);
+    }
+    var result = await Api.post("/rentals/" + rental.id + "/pay", body);
     rental = result.rental;
     if (result.bank) {
       Api.kv(bank, "Príjemca", result.bank.recipient);
@@ -93,7 +149,7 @@
       return;
     }
     Api.kv(success, "Suma", Api.eur(result.payment.amount_eur));
-    Api.kv(success, "Spôsob platby", "Platobná karta");
+    Api.kv(success, "Spôsob platby", result.payment.card_label || "Platobná karta");
     Api.kv(success, "Dátum", Api.dateTime(result.payment.paid_at));
     Api.kv(success, "Číslo platby", result.payment.code);
     Steps.show("success");
@@ -107,7 +163,7 @@
     } catch (error) {
       if (error.status === 0 || error.status >= 500) {
         Api.kv(failed, "Suma", Api.eur(rental.price_eur));
-        Api.kv(failed, "Spôsob platby", method() === "card" ? "Platobná karta" : "Bankový prevod");
+        Api.kv(failed, "Spôsob platby", methodLabel());
         Steps.show("failed");
         return;
       }
