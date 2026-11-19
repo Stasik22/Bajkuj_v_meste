@@ -135,6 +135,7 @@
 }
 
 .doc-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -170,6 +171,13 @@
 .doc-item__meta {
   font: var(--type-caption);
   color: var(--text-tertiary);
+}
+
+/* Odkaz na stiahnutie prekryje celý riadok – kliknúť sa dá kamkoľvek na dokument */
+.doc-item a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
 .doc-item .icon-btn.is-disabled {
