@@ -44,6 +44,11 @@
     Api.badge(bike.querySelector(".badge"), rental.bike_locked ? ["Zamknutý", "neutral"] : ["Odomknutý", "success"]);
 
     Api.kv(detail, "Začiatok", Api.date(rental.start_date));
+    /* čas prevzatia bajku (prvé odomknutie) – riadok sa zobrazí, len keď ho server pozná */
+    detail.querySelector("[data-handover]").hidden = !rental.handed_over_at;
+    if (rental.handed_over_at) {
+      Api.kv(detail, "Prevzatý", Api.dateTime(rental.handed_over_at));
+    }
     Api.kv(detail, "Koniec", Api.date(rental.end_date));
     Api.kv(detail, "Nájomné", Api.eur(rental.price_eur) + " / 365 dní");
     Api.kv(detail, "Platba", "Zaplatené");
