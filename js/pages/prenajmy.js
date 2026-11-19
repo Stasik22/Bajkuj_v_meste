@@ -44,6 +44,7 @@
     }
     Api.setText(card, ".active-rental__title", rental.bike_number ? "Bajk č. " + rental.bike_number : "Bajk sa pridelí");
     Api.setText(card, ".active-rental__type", Api.TYPE_NAMES[rental.bike_type]);
+    card.querySelector(".photo-slot").src = Api.bikePhoto(rental.bike_type);
     Api.rentalBadge(card.querySelector(".badge"), rental.status);
     Api.kv(card, "Obdobie", period(rental));
     Api.kv(card, "Zostáva", rental.days_left === null ? "—" : rental.days_left + " dní");

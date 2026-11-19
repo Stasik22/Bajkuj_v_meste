@@ -41,6 +41,7 @@
     var bike = detail.querySelector(".bike-summary");
     Api.setText(bike, ".bike-summary__title", "Bajk č. " + rental.bike_number);
     Api.setText(bike, ".bike-summary__sub", Api.TYPE_NAMES[rental.bike_type]);
+    bike.querySelector(".photo-slot").src = Api.bikePhoto(rental.bike_type);
     Api.badge(bike.querySelector(".badge"), rental.bike_locked ? ["Zamknutý", "neutral"] : ["Odomknutý", "success"]);
 
     Api.kv(detail, "Začiatok", Api.date(rental.start_date));
