@@ -80,9 +80,11 @@
   var counter = document.querySelector("[data-gallery-count]");
   var thumbs = document.querySelectorAll("[data-gallery-thumb]");
   var total = bike.photos.length;
+  var shown = 0; /* index práve zobrazenej fotky */
 
   function showPhoto(index) {
     var photo = bike.photos[index];
+    shown = index;
     main.src = PHOTOS + photo.file;
     main.alt = photo.alt;
     main.style.objectPosition = photo.position;
@@ -108,6 +110,11 @@
   });
 
   showPhoto(0);
+
+  /* Na mobile nie sú náhľady – ťuknutím na fotku sa zobrazí ďalšia (po poslednej opäť prvá) */
+  main.addEventListener("click", function () {
+    showPhoto((shown + 1) % total);
+  });
 
   /* ---------- Ďalšie bicykle a registrácia záujmu o tento typ ---------- */
   document.querySelectorAll(".more-bikes__grid [data-bike-type]").forEach(function (card) {
