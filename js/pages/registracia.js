@@ -39,22 +39,26 @@
     form,
     async function () {
       var f = form.elements;
-      try {
-        await Api.post("/auth/register", {
-          first_name: f.meno.value.trim(),
-          last_name: f.priezvisko.value.trim(),
-          email: f.email.value.trim(),
-          phone: f.telefon.value.trim(),
-          password: f.heslo.value,
-          accept_terms: f.vop.checked,
-          accept_gdpr: f.gdpr.checked
-        });
-      } catch (error) {
-        if (error.status === 409) {
-          error.fields = { email: error.message }; /* e-mail už má účet → chyba pod e-mailom */
+      /* otvorené dvojklikom (file:) – bez servera stačí správne vyplnený formulár */
+      if (!BajkujState.isLocalFile()) {
+        try {
+          await Api.post("/auth/register", {
+            first_name: f.meno.value.trim(),
+            last_name: f.priezvisko.value.trim(),
+            email: f.email.value.trim(),
+            phone: f.telefon.value.trim(),
+            password: f.heslo.value,
+            accept_terms: f.vop.checked,
+            accept_gdpr: f.gdpr.checked
+          });
+        } catch (error) {
+          if (error.status === 409) {
+            error.fields = { email: error.message }; /* e-mail už má účet → chyba pod e-mailom */
+          }
+          throw error;
         }
-        throw error;
       }
+      BajkujState.saveLogin();
       window.location.replace(Api.nextUrl("prehlad.html"));
     },
     {
