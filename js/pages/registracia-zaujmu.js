@@ -7,7 +7,13 @@
 
   var form = document.querySelector("[data-reg-form]");
   var bikeName = document.querySelector("[data-selected-bike]");
+  var bikePhoto = document.querySelector("[data-selected-photo]");
   var options = form.querySelectorAll('input[name="typ"]');
+  var PHOTOS = {
+    mestsky: "../assets/photos/bike-city.jpg",
+    juniorsky: "../assets/photos/bike-junior-yellow.jpg",
+    seniorsky: "../assets/photos/bike-senior-red.jpg"
+  };
 
   options.forEach(function (input) {
     input.addEventListener("change", function () {
@@ -15,7 +21,14 @@
         o.closest(".bike-option").classList.toggle("is-selected", o.checked);
       });
       bikeName.textContent = input.closest(".bike-option").querySelector(".bike-option__name").textContent + " bicykel";
+      bikePhoto.src = PHOTOS[input.value];
     });
+
+    /* Typ z detailu bicykla: registracia-zaujmu.html?typ=juniorsky */
+    if (input.value === Api.param("typ")) {
+      input.checked = true;
+      input.dispatchEvent(new Event("change"));
+    }
   });
 
   Api.onValid(
