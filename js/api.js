@@ -1,7 +1,8 @@
 /* =========================================================
    Spojenie so serverom (backend/) – spoločné pre všetky stránky.
 
-   Api.get / post / patch / delete(path, body) → Promise s dátami, pri chybe ApiError
+   Api.get / post / patch(path, body)   → Promise s dátami, pri chybe ApiError
+   Api.del(path)                        → to isté pre DELETE; 204 bez obsahu → null
    Api.onValid(form, handler, options)  → po úspešnej validácii (js/validation.js)
                                           zavolá server; chyby ukáže pod poľami
    Api.session                          → Promise s údajmi prihláseného (js/session.js)
@@ -391,7 +392,7 @@
     patch: function (path, body) {
       return request("PATCH", path, body);
     },
-    delete: function (path) {
+    del: function (path) {
       return request("DELETE", path);
     },
     session: null,

@@ -198,7 +198,7 @@
         return;
       }
       cardAction(remove, function () {
-        return Api.delete("/me/cards/" + id);
+        return Api.del("/me/cards/" + id);
       }, "Kartu sme odstránili.");
     }
   });
