@@ -64,8 +64,8 @@
             <h2 class="flow-title" id="ka-add-title">Pridať kartu</h2>
             <div class="card-preview" aria-hidden="true">
               <p class="card-preview__top"><span>Platobná karta</span><img class="icon" src="../assets/icons/pay-card-yellow.svg" alt=""></p>
-              <p class="card-preview__number">•••• •••• •••• ••••</p>
-              <p class="card-preview__bottom"><span>Jana Nováková</span><span>MM/RR</span></p>
+              <p class="card-preview__number" data-preview="number">•••• •••• •••• ••••</p>
+              <p class="card-preview__bottom"><span data-preview="name">Meno na karte</span><span data-preview="expiry">MM/RR</span></p>
             </div>
             <div class="field">
               <label class="field__label" for="ka-cislo">Číslo karty <span class="field__req" aria-hidden="true">*</span></label>
@@ -89,10 +89,11 @@
             </div>
             <div class="field">
               <label class="field__label" for="ka-meno">Meno na karte <span class="field__req" aria-hidden="true">*</span></label>
-              <input class="input" id="ka-meno" value="Jana Nováková" name="meno" autocomplete="cc-name" maxlength="60" required aria-describedby="ka-meno-error">
+              <input class="input" id="ka-meno" name="meno" autocomplete="cc-name" maxlength="60" required aria-describedby="ka-meno-error">
               <p class="field__error" id="ka-meno-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
-            <label class="check"><span class="check__box"><input class="check__input" name="ulozit" type="checkbox" checked><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Uložiť kartu pre ďalšie platby</span></label>
+            <label class="check"><span class="check__box"><input class="check__input" name="predvolena" type="checkbox"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Nastaviť ako predvolenú kartu</span></label>
+            <p class="flow-note">Ukladá sa len typ karty, posledné 4 číslice a platnosť. Celé číslo karty ani CVC neuchovávame.</p>
             <p class="secure-note"><img class="icon" src="../assets/icons/shield-gray.svg" alt="">Údaje karty spracúva platobná brána [názov doplniť].</p>
             <div class="flow-actions">
               <button class="btn" type="submit">Pridať kartu</button>
@@ -104,16 +105,20 @@
         <!-- Uložené karty -->
         <section class="flow-step cards-page__list" aria-labelledby="ka-list-title">
           <h2 class="flow-title" id="ka-list-title">Uložené karty</h2>
-          <ul class="flow-body list-reset" aria-label="Uložené karty">
+          <!-- Šablóna riadku: js/pages/karty.js ju naplní pre každú uloženú kartu -->
+          <ul class="flow-body list-reset" aria-label="Uložené karty" data-card-list>
             <li class="card-row">
               <span class="card-row__icon"><img class="icon" src="../assets/icons/pay-card-dark-yellow.svg" alt=""></span>
               <div class="card-row__text">
                 <p class="card-row__name">Visa <span aria-hidden="true">•••• </span>4242</p>
                 <p class="card-row__meta">Platnosť 08/28</p>
-                <span class="badge badge--accent">Predvolená</span>
+                <span class="card-row__badges"><span class="badge badge--accent">Predvolená</span></span>
               </div>
-              <button class="icon-btn icon-btn--text" type="button" aria-label="Možnosti karty Visa končiacej na 4242"><img class="icon" src="../assets/icons/more.svg" alt=""></button>
-
+              <button class="icon-btn icon-btn--text" type="button" aria-expanded="false" data-card-more aria-label="Možnosti karty Visa končiacej na 4242"><img class="icon" src="../assets/icons/more.svg" alt=""></button>
+              <div class="card-row__actions" hidden>
+                <button class="btn btn--m btn--text" type="button" data-card-default>Nastaviť ako predvolenú</button>
+                <button class="btn btn--m btn--text card-row__delete" type="button" data-card-delete>Odstrániť kartu</button>
+              </div>
             </li>
           </ul>
           <!-- Prázdny stav: zobrazí sa namiesto zoznamu, keď nie je uložená žiadna karta -->
