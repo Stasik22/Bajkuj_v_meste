@@ -78,4 +78,36 @@
       }
     }
   );
+
+  /* ---------- Zmena hesla (samostatný formulár pod profilom) ---------- */
+  var passForm = document.querySelector("[data-password-form]");
+  var passButton = document.querySelector(".profile-pass");
+
+  passButton.addEventListener("click", function () {
+    passForm.hidden = false;
+    passForm.querySelector("h3").focus();
+  });
+
+  passForm.querySelector("[data-password-cancel]").addEventListener("click", function () {
+    passForm.reset();
+    Api.hideAlert(passForm);
+    passForm.hidden = true;
+    passButton.focus();
+  });
+
+  Api.onValid(
+    passForm,
+    async function () {
+      await Api.post("/me/password", {
+        current_password: passForm.elements.current.value,
+        new_password: passForm.elements.newPassword.value
+      });
+      passForm.reset();
+      Api.alert(passForm, "Heslo sme zmenili. Ostatné zariadenia sme odhlásili.", {
+        kind: "success",
+        before: passForm.querySelector(".field")
+      });
+    },
+    { fields: { current_password: "current", new_password: "newPassword" } }
+  );
 })();

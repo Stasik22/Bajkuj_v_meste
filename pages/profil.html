@@ -135,6 +135,31 @@
           <button class="btn btn--text" type="reset">Zrušiť</button>
         </div>
       </form>
+
+      <!-- Zmena hesla – samostatný formulár, zobrazí ho tlačidlo „Zmeniť heslo" -->
+      <form class="card card--pad acc-card pass-form" data-validate novalidate aria-labelledby="heslo-nadpis" data-password-form hidden>
+        <div class="card__head"><h3 class="card__title" id="heslo-nadpis" tabindex="-1">Zmena hesla</h3></div>
+        <div class="field">
+          <label class="field__label" for="p-heslo">Súčasné heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="input" id="p-heslo" name="current" type="password" autocomplete="current-password" required aria-describedby="p-heslo-error">
+          <p class="field__error" id="p-heslo-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="p-heslo-nove">Nové heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="input" id="p-heslo-nove" name="newPassword" type="password" autocomplete="new-password" minlength="8" data-rule="password" required aria-describedby="p-heslo-nove-hint p-heslo-nove-error">
+          <p class="field__hint" id="p-heslo-nove-hint">Aspoň 8 znakov vrátane čísla.</p>
+          <p class="field__error" id="p-heslo-nove-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="p-heslo-nove2">Zopakovať nové heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="input" id="p-heslo-nove2" name="newPassword2" type="password" autocomplete="new-password" data-match="#p-heslo-nove" required aria-describedby="p-heslo-nove2-error">
+          <p class="field__error" id="p-heslo-nove2-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+        <div class="profile-actions">
+          <button class="btn" type="submit">Zmeniť heslo</button>
+          <button class="btn btn--text" type="button" data-password-cancel>Zrušiť</button>
+        </div>
+      </form>
     </main>
   </div>
 </div>
