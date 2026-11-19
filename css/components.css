@@ -783,8 +783,20 @@
   border-color: var(--border-hover);
 }
 
-.bike-card__photo {
-  height: 240px;
+/* Rovnaký výrez fotky na všetkých kartách (aj pre zástupný obrázok) */
+.bike-card .bike-card__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.bike-card .bike-card__photo--city {
+  object-position: 50% 78.5%;
+}
+
+.bike-card .bike-card__photo--senior {
+  object-position: 50% 85%;
 }
 
 .bike-card__body {
@@ -831,6 +843,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+  margin-top: auto; /* cena a tlačidlo sú na všetkých kartách dole */
   padding-top: 16px;
   border-top: 1px solid var(--bg-subtle);
 }

@@ -374,6 +374,11 @@
   gap: 32px;
 }
 
+/* Karty bicyklov v rade majú rovnakú výšku */
+.card-row > .bike-card {
+  align-self: stretch;
+}
+
 .news-card {
   display: flex;
   flex-direction: column;
