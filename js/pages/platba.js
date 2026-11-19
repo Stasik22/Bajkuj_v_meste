@@ -93,6 +93,10 @@
         : "Tento prenájom je už zaplatený.";
       showNothingToPay(text);
     }
+    /* „Zrušiť rezerváciu" z Mojich prenájmov otvorí rovno potvrdenie zrušenia */
+    if (rental.status === "pending_payment" && Api.param("zrusit")) {
+      Steps.show("cancel");
+    }
   }
 
   function showNothingToPay(text) {
@@ -102,7 +106,10 @@
       link: { href: "platby.html", text: "Prejsť na platby" },
       before: overview.querySelector(".flow-actions")
     });
-    overview.querySelector('[data-go="method"]').hidden = true;
+    /* platiť ani rušiť už nie je čo */
+    overview.querySelectorAll("[data-go]").forEach(function (button) {
+      button.hidden = true;
+    });
     if (rental) {
       Api.badge(overview.querySelector(".pay-head .badge"), rental.status === "expired" ? ["Vypršala", "neutral"] : ["Zaplatené", "success"]);
     } else {
@@ -174,6 +181,30 @@
   /* „Skúsiť znova" po zlyhaní – rovnaký spôsob platby */
   failed.querySelector('[data-action="retry-pay"]').addEventListener("click", function () {
     methodForm.requestSubmit();
+  });
+
+  /* ---------- Zrušenie nezaplatenej rezervácie (po potvrdení) ---------- */
+  var cancelStep = main.querySelector('[data-step="cancel"]');
+  var cancelButton = cancelStep.querySelector('[data-action="cancel-rental"]');
+
+  cancelButton.addEventListener("click", async function () {
+    cancelButton.disabled = true;
+    Api.hideAlert(cancelStep);
+    try {
+      rental = await Api.post("/rentals/" + rental.id + "/cancel");
+      main.querySelector("[data-cancelled-text]").textContent =
+        "Prenájom " + rental.code + " sme zrušili a rezervovaný bajk uvoľnili.";
+      /* aj prehľad platby (tlačidlo Späť) už ukazuje zrušený stav */
+      Api.rentalBadge(overview.querySelector(".pay-head .badge"), rental.status);
+      overview.querySelectorAll("[data-go]").forEach(function (button) {
+        button.hidden = true;
+      });
+      Steps.show("cancelled", false);
+    } catch (error) {
+      Api.handleError(cancelStep, error, { alertBefore: cancelStep.querySelector(".flow-actions") });
+    } finally {
+      cancelButton.disabled = false;
+    }
   });
 
   bank.querySelector('[data-action="copy-bank"]').addEventListener("click", function (event) {

@@ -53,7 +53,9 @@
       Api.kv(card, "Zostáva", "zaplaťte do " + Api.date(rental.payment_due));
       actions[0].href = "platba.html?prenajom=" + rental.id;
       actions[0].textContent = "Zaplatiť " + Api.eur(rental.price_eur);
-      actions[1].hidden = true;
+      /* nezaplatenú rezerváciu sa dá zrušiť – potvrdenie je na stránke platby */
+      actions[1].href = "platba.html?prenajom=" + rental.id + "&zrusit=1";
+      actions[1].textContent = "Zrušiť rezerváciu";
     }
   }
 

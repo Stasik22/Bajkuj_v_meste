@@ -79,7 +79,34 @@
         <div class="total-bar"><span class="total-bar__label">Spolu na úhradu</span><span class="total-bar__value">30 €</span></div>
         <div class="flow-actions">
           <button class="btn" type="button" data-go="method">Vybrať spôsob platby<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+          <button class="btn btn--outline" type="button" data-go="cancel">Zrušiť rezerváciu</button>
           <button class="btn btn--text" type="button" data-back-step>Späť</button>
+        </div>
+      </section>
+
+      <!-- Zrušenie rezervácie – potvrdenie (len nezaplatený prenájom) -->
+      <section class="flow-step" data-step="cancel" aria-labelledby="pl-cancel-title" hidden>
+        <div class="result">
+          <span class="result__icon result__icon--warning"><img class="icon" src="../assets/icons/warning-orange.svg" alt=""></span>
+          <h2 class="result__title" id="pl-cancel-title">Zrušiť rezerváciu?</h2>
+          <p class="result__text">Rezervovaný bajk uvoľníme pre ostatných záujemcov. Zrušenie sa nedá vrátiť späť.</p>
+        </div>
+        <div class="flow-actions">
+          <button class="btn" type="button" data-action="cancel-rental">Áno, zrušiť rezerváciu</button>
+          <button class="btn btn--text" type="button" data-back-step>Nie, ponechať</button>
+        </div>
+      </section>
+
+      <!-- Rezervácia zrušená -->
+      <section class="flow-step" data-step="cancelled" aria-labelledby="pl-cancelled-title" hidden>
+        <div class="result">
+          <span class="result__icon"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>
+          <h2 class="result__title" id="pl-cancelled-title">Rezervácia je zrušená</h2>
+          <p class="result__text" data-cancelled-text>Prenájom sme zrušili a rezervovaný bajk uvoľnili.</p>
+        </div>
+        <div class="flow-actions">
+          <a class="btn" href="prenajmy.html">Moje prenájmy<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn btn--text" href="prehlad.html">Späť na prehľad</a>
         </div>
       </section>
 
