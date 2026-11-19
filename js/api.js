@@ -205,6 +205,13 @@
     badge(el, PAYMENT_STATUS[status]);
   }
 
+  /* Fotka podľa typu bicykla (malé náhľady v účte, mapa, odomknutie) */
+  var BIKE_PHOTOS = { mestsky: "bike-city.jpg", juniorsky: "bike-junior-yellow.jpg", seniorsky: "bike-senior-red.jpg" };
+
+  function bikePhoto(type) {
+    return ROOT + "assets/photos/" + (BIKE_PHOTOS[type] || BIKE_PHOTOS.mestsky);
+  }
+
   function icon(name) {
     return ROOT + "assets/icons/" + name;
   }
@@ -435,6 +442,7 @@
     rentalBadge: rentalBadge,
     paymentBadge: paymentBadge,
     icon: icon,
+    bikePhoto: bikePhoto,
     alert: alertBox,
     hideAlert: hideAlert,
     onValid: onValid,

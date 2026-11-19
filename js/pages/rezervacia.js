@@ -64,6 +64,7 @@
     var name = user ? user.first_name + " " + user.last_name : "";
 
     Api.setText(summaryForm, ".bike-summary__title", Api.TYPE_NAMES[c.type]);
+    summaryForm.querySelector(".photo-slot").src = Api.bikePhoto(c.type);
     Api.setText(summaryForm, ".bike-summary .badge", option.querySelector(".option__note").textContent.split("·")[0].trim());
     Api.kv(summaryForm, "Začiatok", Api.date(c.start));
     Api.kv(summaryForm, "Koniec", Api.date(c.end));

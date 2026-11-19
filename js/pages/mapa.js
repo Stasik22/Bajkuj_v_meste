@@ -220,6 +220,7 @@
     var item = document.querySelector('li[data-bike="' + number + '"]');
     var badge = item.querySelector(".badge");
     detail("title").textContent = "Bajk č. " + number;
+    document.querySelector('[data-panel="bike"] .photo-slot').src = Api.bikePhoto(item.getAttribute("data-type"));
     detail("type").textContent = item.querySelector(".map-item__meta").textContent.split(" · ")[0] + " bicykel";
     detail("badge").className = badge.className;
     detail("badge").textContent = badge.textContent;
