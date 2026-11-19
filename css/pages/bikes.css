@@ -70,7 +70,6 @@
 .more-bikes__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
   gap: 32px;
 }
 
@@ -448,14 +447,6 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-}
-
-.more-bikes__grid {
-  align-items: stretch;
-}
-
-.more-bikes__grid .bike-card {
-  align-self: start;
 }
 
 .help-card {

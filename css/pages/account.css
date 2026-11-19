@@ -311,24 +311,11 @@
 }
 
 .photo-slot {
-  display: flex;
   flex-shrink: 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
   width: 96px;
   height: 80px;
-  font: var(--type-caption);
-  color: var(--text-accent-strong);
-  background-color: var(--bg-accent-soft);
-  border: 2px dashed var(--border-accent);
+  object-fit: cover;
   border-radius: 16px;
-}
-
-.photo-slot .icon {
-  width: 28px;
-  height: 28px;
 }
 
 .active-rental__name {
