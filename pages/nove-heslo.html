@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <!-- token z adresy sa nesmie poslať iným stránkam ani obrázkom -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nové heslo – Bajkuj v meste</title>
+  <meta name="description" content="Nastavenie nového hesla k účtu Bajkuj v meste.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/state.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/pages/nove-heslo.js" defer></script>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-brand" aria-label="Bajkuj v meste – môj účet">
+  <a class="logo" href="../index.html">
+    <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  </a>
+  <div class="auth-brand__content">
+    <p class="auth-brand__overline">Môj účet</p>
+    <p class="auth-brand__title">Váš Žltý bajk na jednom mieste</p>
+    <ul class="auth-brand__list list-reset">
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Stav vašej žiadosti o bajk</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Prenájom, platby a QR platobné údaje</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Zmluva, odovzdávací protokol a VOP na stiahnutie</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Upozornenia na splatnosť a novinky</li>
+    </ul>
+    <div class="auth-brand__art"><img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt=""></div>
+  </div>
+  <p class="auth-brand__help">Potrebujete pomoc? bajkujvmeste@trnava.sk</p>
+</aside>
+  <main class="auth__main" id="obsah">
+    <div class="auth-topbar">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+</a>
+  <a class="icon-btn icon-btn--text" href="../index.html" aria-label="Zavrieť a späť na web"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+</div>
+<div class="auth-back">
+  <a class="btn btn--s btn--text" href="../index.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Späť na web</a>
+</div>
+    <div class="auth__body">
+      <!-- Formulár: token z odkazu v e-maile si pamätá js/pages/nove-heslo.js -->
+      <form class="auth-card form" data-validate novalidate aria-labelledby="nove-heslo-nadpis" data-view="form">
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" id="nove-heslo-nadpis">Nové heslo</h1>
+          <p class="auth-card__lead">Zvoľte si nové heslo k svojmu účtu Bajkuj v meste.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="n-heslo">Nové heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <div class="field__control">
+            <span class="field__icon"><img class="icon" src="../assets/icons/lock-gray-light.svg" alt=""></span>
+            <input class="input" id="n-heslo" name="heslo" type="password" autocomplete="new-password" minlength="8" required data-rule="password" aria-describedby="n-heslo-hint n-heslo-error">
+          </div>
+          <p class="field__hint" id="n-heslo-hint">Aspoň 8 znakov vrátane čísla.</p>
+          <p class="field__error" id="n-heslo-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="n-heslo2">Zopakovať heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <div class="field__control">
+            <span class="field__icon"><img class="icon" src="../assets/icons/lock-gray-light.svg" alt=""></span>
+            <input class="input" id="n-heslo2" name="heslo2" type="password" autocomplete="new-password" placeholder="Zopakujte heslo" required data-match="#n-heslo" aria-describedby="n-heslo2-error">
+          </div>
+          <p class="field__error" id="n-heslo2-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+
+        <button class="btn btn--block" type="submit">Uložiť nové heslo<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+      </form>
+
+      <!-- Heslo je zmenené (server používateľa rovno prihlási) -->
+      <div class="auth-card" data-view="success" hidden>
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" tabindex="-1">Heslo je zmenené</h1>
+          <p class="auth-card__lead">Nové heslo platí hneď. Prihlásili sme vás a ostatné zariadenia sme odhlásili.</p>
+        </div>
+        <a class="btn btn--block" href="prehlad.html">Prejsť do účtu<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+      </div>
+
+      <!-- Neplatný, vypršaný alebo už použitý odkaz -->
+      <div class="auth-card" data-view="invalid" hidden>
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" tabindex="-1">Odkaz už neplatí</h1>
+          <p class="auth-card__lead" data-view-text>Odkaz na obnovenie hesla je neplatný alebo už bol použitý. Požiadajte o nový.</p>
+        </div>
+        <a class="btn btn--block" href="zabudnute-heslo.html">Požiadať o nový odkaz</a>
+        <a class="btn btn--block btn--outline" href="prihlasenie.html">Späť na prihlásenie</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
