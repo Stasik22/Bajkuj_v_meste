@@ -93,6 +93,10 @@
         : "Tento prenájom je už zaplatený.";
       showNothingToPay(text);
     }
+    /* „Zrušiť rezerváciu" z Mojich prenájmov otvorí rovno potvrdenie zrušenia */
+    if (rental.status === "pending_payment" && Api.param("zrusit")) {
+      Steps.show("cancel");
+    }
   }
 
   function showNothingToPay(text) {
