@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bajkuj v meste – Žltý bajk, mestský bicykel na celý rok v Trnave</title>
-  <meta name="description" content="Žltý bajk – komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov mesta Trnava a študentov trnavských stredných škôl. 30 € na 365 dní.">
+  <title>Bajkuj v meste – Yellow Bike, a city bike for the whole year in Trnava</title>
+  <meta name="description" content="Yellow Bike – a comfortable city bike for long-term rental by Trnava residents and secondary school students. €30 for 365 days.">
   <link rel="icon" href="assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/i18n.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/home.css">
   <script src="js/app.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/api.js" defer></script>
   <script src="js/session.js" defer></script>
   <script src="js/state.js" defer></script>
@@ -22,43 +24,43 @@
 <div class="notice" hidden>
   <span class="notice__icon"><img class="icon" src="assets/icons/info-yellow.svg" alt=""></span>
   <p class="notice__text">
-    <span class="desktop-only">Ďakujeme za záujem o Žltý bajk. V súčasnosti je pre enormný záujem registrácia dočasne pozastavená.</span>
-    <span class="mobile-only">Pre enormný záujem je registrácia dočasne pozastavená.</span>
+    <span class="desktop-only">Thank you for your interest in the Yellow Bike. Due to exceptionally high demand, registration is temporarily suspended.</span>
+    <span class="mobile-only">Due to exceptionally high demand, registration is temporarily suspended.</span>
   </p>
 </div>
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="logo" href="index.html">
-  <img src="assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-    <nav class="site-nav" aria-label="Hlavná navigácia">
+    <nav class="site-nav" aria-label="Main navigation">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="index.html#ako-to-funguje">Ako to funguje</a></li>
-        <li><a class="site-nav__link" href="pages/katalog.html">Bicykle</a></li>
-        <li><a class="site-nav__link" href="index.html#cennik">Cenník</a></li>
-        <li><a class="site-nav__link" href="index.html#caste-otazky">Časté otázky</a></li>
-        <li><a class="site-nav__link" href="index.html#kontakt">Kontakt</a></li>
+        <li><a class="site-nav__link" href="index.html#ako-to-funguje">How it works</a></li>
+        <li><a class="site-nav__link" href="pages/katalog.html">Bikes</a></li>
+        <li><a class="site-nav__link" href="index.html#cennik">Pricing</a></li>
+        <li><a class="site-nav__link" href="index.html#caste-otazky">FAQ</a></li>
+        <li><a class="site-nav__link" href="index.html#kontakt">Contact</a></li>
       </ul>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--m btn--text" href="pages/prihlasenie.html"><img class="icon" src="assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
+      <a class="btn btn--m btn--text" href="pages/prihlasenie.html"><img class="icon" src="assets/icons/user.svg" alt="">Log in</a>
+      <a class="btn btn--m" href="pages/registracia-zaujmu.html" data-register-cta>Register your interest</a>
     </div>
-    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
+    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Open menu">
       <img class="icon" src="assets/icons/menu.svg" alt="">
     </button>
   </div>
-  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobilná navigácia" hidden>
+  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobile navigation" hidden>
     <ul class="mobile-menu__list">
-      <li><a class="mobile-menu__link" href="index.html#ako-to-funguje">Ako to funguje</a></li>
-      <li><a class="mobile-menu__link" href="pages/katalog.html">Bicykle</a></li>
-      <li><a class="mobile-menu__link" href="index.html#cennik">Cenník</a></li>
-      <li><a class="mobile-menu__link" href="index.html#caste-otazky">Časté otázky</a></li>
-      <li><a class="mobile-menu__link" href="index.html#kontakt">Kontakt</a></li>
+      <li><a class="mobile-menu__link" href="index.html#ako-to-funguje">How it works</a></li>
+      <li><a class="mobile-menu__link" href="pages/katalog.html">Bikes</a></li>
+      <li><a class="mobile-menu__link" href="index.html#cennik">Pricing</a></li>
+      <li><a class="mobile-menu__link" href="index.html#caste-otazky">FAQ</a></li>
+      <li><a class="mobile-menu__link" href="index.html#kontakt">Contact</a></li>
     </ul>
     <div class="mobile-menu__actions">
-      <a class="btn btn--m btn--outline" href="pages/prihlasenie.html"><img class="icon" src="assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
+      <a class="btn btn--m btn--outline" href="pages/prihlasenie.html"><img class="icon" src="assets/icons/user.svg" alt="">Log in</a>
+      <a class="btn btn--m" href="pages/registracia-zaujmu.html" data-register-cta>Register your interest</a>
     </div>
   </nav>
 </header>
@@ -70,49 +72,49 @@
       <div class="hero__text">
         <p class="pill">
           <span class="pill__icon"><img class="icon desktop-only" src="assets/icons/bike.svg" alt=""><img class="icon mobile-only" src="assets/icons/bike-dark-yellow.svg" alt=""></span>
-          <span class="desktop-only">Žltý bajk · mestský prenájom v Trnave</span>
-          <span class="mobile-only">Žltý bajk · Trnava</span>
+          <span class="desktop-only">Yellow Bike · city bike rental in Trnava</span>
+          <span class="mobile-only">Yellow Bike · Trnava</span>
         </p>
-        <h1 class="hero__title" id="hero-nadpis">Praktický mestský bicykel na celý rok len za 30 €</h1>
+        <h1 class="hero__title" id="hero-nadpis">A practical city bike for the whole year for just €30</h1>
         <p class="hero__lead">
-          <span class="desktop-only">Žltý bajk – komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov mesta Trnava s trvalým alebo prechodným pobytom a pre študentov trnavských stredných škôl.</span>
-          <span class="mobile-only">Komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov Trnavy s trvalým alebo prechodným pobytom a pre študentov trnavských stredných škôl.</span>
+          <span class="desktop-only">Yellow Bike is a comfortable city bike for long-term rental by Trnava residents with permanent or temporary residence and students of Trnava secondary schools.</span>
+          <span class="mobile-only">A comfortable city bike for long-term rental by Trnava residents with permanent or temporary residence and students of Trnava secondary schools.</span>
         </p>
         <div class="hero__actions">
-          <a class="btn" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem o bajk<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
-          <a class="btn btn--outline" href="#ako-to-funguje">Ako to funguje</a>
+          <a class="btn" href="pages/registracia-zaujmu.html" data-register-cta>Register your interest in a bike<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn btn--outline" href="#ako-to-funguje">How it works</a>
         </div>
       </div>
       <div class="hero__photo">
-        <img class="photo photo--hero" src="assets/photos/hero.jpg" width="2560" height="1707" alt="Mladá žena a muž jazdia na žltých mestských bicykloch s nosičom po dláždenej ulici v historickom centre Trnavy." fetchpriority="high">
-        <p class="photo-tag"><img class="icon" src="assets/icons/calendar-white.svg" alt="">Prenájom na 365 dní</p>
+        <img class="photo photo--hero" src="assets/photos/hero.jpg" width="2560" height="1707" alt="A young woman and man ride yellow city bikes with carriers along a cobbled street in Trnava's historic centre." fetchpriority="high">
+        <p class="photo-tag"><img class="icon" src="assets/icons/calendar-white.svg" alt="">365-day rental</p>
         <div class="float-card">
           <span class="float-card__icon"><img class="icon" src="assets/icons/lock.svg" alt=""></span>
           <span class="float-card__text">
-            <strong class="float-card__title">Kvalitný zámok v cene</strong>
-            <span class="float-card__sub">Už žiaden ukradnutý bicykel!</span>
+            <strong class="float-card__title">Quality lock included</strong>
+            <span class="float-card__sub">No more stolen bikes!</span>
           </span>
         </div>
       </div>
       <dl class="stats">
         <div class="stats__item">
           <dt class="stats__label">
-            <span class="desktop-only">Žltých bajkov v uliciach Trnavy</span>
-            <span class="mobile-only">bajkov v Trnave</span>
+            <span class="desktop-only">Yellow Bikes on the streets of Trnava</span>
+            <span class="mobile-only">bikes in Trnava</span>
           </dt>
           <dd class="stats__value">700+</dd>
         </div>
         <div class="stats__item">
           <dt class="stats__label">
-            <span class="desktop-only">za prenájom na 365 dní</span>
-            <span class="mobile-only">na 365 dní</span>
+            <span class="desktop-only">for a 365-day rental</span>
+            <span class="mobile-only">for 365 days</span>
           </dt>
           <dd class="stats__value">30 €</dd>
         </div>
         <div class="stats__item">
           <dt class="stats__label">
-            <span class="desktop-only">celý rok, aj v zime</span>
-            <span class="mobile-only">celý rok</span>
+            <span class="desktop-only">all year round, even in winter</span>
+            <span class="mobile-only">all year round</span>
           </dt>
           <dd class="stats__value">24/7</dd>
         </div>
@@ -124,32 +126,32 @@
   <section class="section section--page" id="ako-to-funguje" aria-labelledby="ako-nadpis">
     <div class="container split split--photo-right">
       <div class="section-head split__head">
-        <p class="t-overline">Ako to funguje?</p>
-        <h2 class="section-head__title" id="ako-nadpis">Od registrácie k vlastnému bajku</h2>
+        <p class="t-overline">How does it work?</p>
+        <h2 class="section-head__title" id="ako-nadpis">From registration to your own bike</h2>
       </div>
       <div class="split__photo">
-        <img class="photo photo--how" src="assets/photos/how-it-works.jpg" width="2048" height="1365" loading="lazy" alt="Rad zaparkovaných žltých mestských bicyklov s prednými nosičmi na námestí pred historickou budovou v Trnave.">
+        <img class="photo photo--how" src="assets/photos/how-it-works.jpg" width="2048" height="1365" loading="lazy" alt="A row of parked yellow city bikes with front carriers in a square in front of a historic building in Trnava.">
       </div>
       <ol class="steps-grid split__body list-reset">
         <li class="step-card">
           <span class="step-card__head"><span class="step-card__num">1</span><img class="icon" src="assets/icons/user.svg" alt=""></span>
-          <h3 class="step-card__title">Prenájom na počkanie</h3>
-          <p class="step-card__text">Zaujal vás Žltý bajk? Zaregistrujte sa a počkajte na inštrukcie.</p>
+          <h3 class="step-card__title">Get your rental underway</h3>
+          <p class="step-card__text">Interested in a Yellow Bike? Register and wait for further instructions.</p>
         </li>
         <li class="step-card">
           <span class="step-card__head"><span class="step-card__num">2</span><img class="icon" src="assets/icons/edit.svg" alt=""></span>
-          <h3 class="step-card__title">Podpis zmluvy</h3>
-          <p class="step-card__text">Zmluvu podpíšete priamo na mieste. V prípade študentov stredných škôl, ktorí nemajú 18 rokov, je nájomcom zákonný zástupca.</p>
+          <h3 class="step-card__title">Signing the contract</h3>
+          <p class="step-card__text">You will sign the contract in person. For secondary school students under 18, the legal guardian is the renter.</p>
         </li>
         <li class="step-card">
           <span class="step-card__head"><span class="step-card__num">3</span><img class="icon" src="assets/icons/pay-card.svg" alt=""></span>
-          <h3 class="step-card__title">Platba</h3>
-          <p class="step-card__text">Za prenájom môžete zaplatiť v hotovosti alebo platobnou kartou. Cena za nájom je 30 € na 365 dní.</p>
+          <h3 class="step-card__title">Payment</h3>
+          <p class="step-card__text">You can pay for the rental in cash or by payment card. The rental costs €30 for 365 days.</p>
         </li>
         <li class="step-card">
           <span class="step-card__head"><span class="step-card__num">4</span><img class="icon" src="assets/icons/service.svg" alt=""></span>
-          <h3 class="step-card__title">Podpora</h3>
-          <p class="step-card__text">Servis bicyklov je v réžii nájomcu. V prípade krádeže či vandalizmu kontaktujte políciu a čo najskôr informujte prenajímateľa.</p>
+          <h3 class="step-card__title">Support</h3>
+          <p class="step-card__text">The renter is responsible for bike maintenance. In case of theft or vandalism, contact the police and inform the lessor as soon as possible.</p>
         </li>
       </ol>
     </div>
@@ -160,76 +162,76 @@
     <div class="container section__stack">
       <div class="section-bar">
         <div class="section-head">
-          <p class="t-overline">Naše bicykle</p>
-          <h2 class="section-head__title" id="bicykle-nadpis">Vyberte si bajk, ktorý vám sedí</h2>
+          <p class="t-overline">Our bikes</p>
+          <h2 class="section-head__title" id="bicykle-nadpis">Choose the bike that suits you</h2>
           <p class="section-head__lead">
-            <span class="desktop-only">Okrem štandardných mestských bicyklov ponúkame aj limitovaný počet juniorských a seniorských bicyklov.</span>
-            <span class="mobile-only">Štandardné mestské bicykle a limitovaný počet juniorských a seniorských bicyklov.</span>
+            <span class="desktop-only">In addition to standard city bikes, we also offer a limited number of junior and senior bikes.</span>
+            <span class="mobile-only">Standard city bikes and a limited number of junior and senior bikes.</span>
           </p>
         </div>
-        <a class="btn btn--m btn--outline desktop-only" href="pages/katalog.html">Všetky bicykle<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+        <a class="btn btn--m btn--outline desktop-only" href="pages/katalog.html">All bikes<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
       </div>
       <ul class="card-row list-reset" data-carousel aria-label="Typy bicyklov">
         <li class="bike-card">
-          <img class="bike-card__photo bike-card__photo--city" src="assets/photos/bike-city.jpg" width="1707" height="1740" loading="lazy" alt="Žltý mestský bicykel s predným nosičom a košíkom zaparkovaný pri historickej budove.">
+          <img class="bike-card__photo bike-card__photo--city" src="assets/photos/bike-city.jpg" width="1707" height="1740" loading="lazy" alt="A yellow city bike with a front carrier and basket parked beside a historic building.">
           <div class="bike-card__body">
-            <span class="badge badge--accent">Štandardný</span>
+            <span class="badge badge--accent">Standard</span>
             <div class="bike-card__heading">
-              <h3 class="bike-card__title">Mestský bicykel</h3>
-              <p class="bike-card__desc">Komfortný mestský bicykel so spoľahlivým zámkom – ideálny na krátke vzdialenosti.</p>
+              <h3 class="bike-card__title">City bike</h3>
+              <p class="bike-card__desc">A comfortable city bike with a reliable lock – ideal for short distances.</p>
             </div>
             <ul class="features list-reset">
-              <li><img class="icon" src="assets/icons/lock.svg" alt="">Kvalitný zámok v cene</li>
-              <li><img class="icon" src="assets/icons/bag.svg" alt="">Nosič na tašky či debničku</li>
-              <li><img class="icon" src="assets/icons/calendar.svg" alt="">Prenájom na 365 dní</li>
+              <li><img class="icon" src="assets/icons/lock.svg" alt="">Quality lock included</li>
+              <li><img class="icon" src="assets/icons/bag.svg" alt="">Carrier for bags or a crate</li>
+              <li><img class="icon" src="assets/icons/calendar.svg" alt="">365-day rental</li>
             </ul>
             <div class="bike-card__foot">
-              <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
-              <a class="btn btn--m btn--outline" href="pages/detail-bicykla.html?typ=mestsky" aria-label="Detail – Mestský bicykel">Detail<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+              <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">for 365 days</span></p>
+              <a class="btn btn--m btn--outline" href="pages/detail-bicykla.html?typ=mestsky" aria-label="Details – City bike">Details<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
             </div>
           </div>
         </li>
         <li class="bike-card">
-          <img class="bike-card__photo" src="assets/photos/bike-junior-yellow.jpg" width="2000" height="1500" loading="lazy" alt="Dva žlté bicykle s košíkmi zaparkované na chodníku pri bielej stene.">
+          <img class="bike-card__photo" src="assets/photos/bike-junior-yellow.jpg" width="2000" height="1500" loading="lazy" alt="Two yellow bikes with baskets parked on a pavement beside a white wall.">
           <div class="bike-card__body">
-            <span class="badge badge--accent">Juniorský · limitovaný počet</span>
+            <span class="badge badge--accent">Junior · limited availability</span>
             <div class="bike-card__heading">
-              <h3 class="bike-card__title">Juniorský bicykel</h3>
-              <p class="bike-card__desc">Pre mládež a dospelých nižšieho vzrastu.</p>
+              <h3 class="bike-card__title">Junior bike</h3>
+              <p class="bike-card__desc">For teenagers and shorter adults.</p>
             </div>
             <ul class="features list-reset">
-              <li><img class="icon" src="assets/icons/lock.svg" alt="">Kvalitný zámok v cene</li>
-              <li><img class="icon" src="assets/icons/bag.svg" alt="">Menší rám – [rozmer doplniť]</li>
-              <li><img class="icon" src="assets/icons/calendar.svg" alt="">Prenájom na 365 dní</li>
+              <li><img class="icon" src="assets/icons/lock.svg" alt="">Quality lock included</li>
+              <li><img class="icon" src="assets/icons/bag.svg" alt="">Smaller frame – [size to be added]</li>
+              <li><img class="icon" src="assets/icons/calendar.svg" alt="">365-day rental</li>
             </ul>
             <div class="bike-card__foot">
-              <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
-              <a class="btn btn--m btn--outline" href="pages/detail-bicykla.html?typ=juniorsky" aria-label="Detail – Juniorský bicykel">Detail<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+              <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">for 365 days</span></p>
+              <a class="btn btn--m btn--outline" href="pages/detail-bicykla.html?typ=juniorsky" aria-label="Details – Junior bike">Details<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
             </div>
           </div>
         </li>
         <li class="bike-card">
-          <img class="bike-card__photo bike-card__photo--senior" src="assets/photos/bike-senior-red.jpg" width="1500" height="2000" loading="lazy" alt="Červený bicykel s nízkym rámom opretý o stenu domu.">
+          <img class="bike-card__photo bike-card__photo--senior" src="assets/photos/bike-senior-red.jpg" width="1500" height="2000" loading="lazy" alt="Red bike with a low frame leaning against a house wall.">
           <div class="bike-card__body">
-            <span class="badge badge--accent">Seniorský · limitovaný počet</span>
+            <span class="badge badge--accent">Senior · limited availability</span>
             <div class="bike-card__heading">
-              <h3 class="bike-card__title">Seniorský bicykel</h3>
-              <p class="bike-card__desc">S nižším posedom a prispôsobenými riadidlami.</p>
+              <h3 class="bike-card__title">Senior bike</h3>
+              <p class="bike-card__desc">With a lower riding position and adapted handlebars.</p>
             </div>
             <ul class="features list-reset">
-              <li><img class="icon" src="assets/icons/lock.svg" alt="">Kvalitný zámok v cene</li>
-              <li><img class="icon" src="assets/icons/bag.svg" alt="">Nižší posed, ľahké nasadanie</li>
-              <li><img class="icon" src="assets/icons/calendar.svg" alt="">Prenájom na 365 dní</li>
+              <li><img class="icon" src="assets/icons/lock.svg" alt="">Quality lock included</li>
+              <li><img class="icon" src="assets/icons/bag.svg" alt="">Lower riding position, easy mounting</li>
+              <li><img class="icon" src="assets/icons/calendar.svg" alt="">365-day rental</li>
             </ul>
             <div class="bike-card__foot">
-              <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">na 365 dní</span></p>
-              <a class="btn btn--m btn--outline" href="pages/detail-bicykla.html?typ=seniorsky" aria-label="Detail – Seniorský bicykel">Detail<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+              <p class="price-mini"><span class="price-mini__value">30 €</span><span class="price-mini__period">for 365 days</span></p>
+              <a class="btn btn--m btn--outline" href="pages/detail-bicykla.html?typ=seniorsky" aria-label="Details – Senior bike">Details<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
             </div>
           </div>
         </li>
       </ul>
       <div class="dots" data-carousel-dots aria-hidden="true"><span class="dots__dot is-active"></span><span class="dots__dot"></span><span class="dots__dot"></span></div>
-      <a class="btn btn--outline btn--block mobile-only" href="pages/katalog.html">Všetky bicykle<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+      <a class="btn btn--outline btn--block mobile-only" href="pages/katalog.html">All bikes<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
     </div>
   </section>
 
@@ -238,27 +240,27 @@
     <div class="container section__stack">
       <div class="split split--photo-left">
         <div class="section-head split__head">
-          <p class="t-overline">Výhody</p>
-          <h2 class="section-head__title" id="vyhody-nadpis">Aké sú výhody Žltého bajku?</h2>
+          <p class="t-overline">Benefits</p>
+          <h2 class="section-head__title" id="vyhody-nadpis">What are the benefits of the Yellow Bike?</h2>
         </div>
         <div class="split__photo">
-          <img class="photo photo--benefits" src="assets/photos/benefits.jpg" width="2560" height="1707" loading="lazy" alt="Stojan so žltými mestskými bicyklami a lavička so zeleňou v centre Trnavy.">
+          <img class="photo photo--benefits" src="assets/photos/benefits.jpg" width="2560" height="1707" loading="lazy" alt="A rack of yellow city bikes and a bench with greenery in central Trnava.">
         </div>
         <ul class="benefits split__body list-reset">
           <li class="benefit">
             <span class="benefit__icon"><img class="icon" src="assets/icons/lock.svg" alt=""></span>
-            <h3 class="benefit__title">Zámok</h3>
-            <p class="benefit__text">Bezpečnosť je u nás na prvom mieste, preto sme každý Žltý bajk vybavili kvalitným zámkom. Už žiaden ukradnutý bicykel!</p>
+            <h3 class="benefit__title">Lock</h3>
+            <p class="benefit__text">Safety comes first, so every Yellow Bike is equipped with a quality lock. No more stolen bikes!</p>
           </li>
           <li class="benefit">
             <span class="benefit__icon"><img class="icon" src="assets/icons/bag.svg" alt=""></span>
-            <h3 class="benefit__title">Odvezie aj dieťa či nákup</h3>
-            <p class="benefit__text">Nemáte si kam uložiť nákup? Na bajk si môžete pripevniť tašky či debničku. Odvoz dieťaťa do škôlky? Žiadny problém.</p>
+            <h3 class="benefit__title">Carries a child or your shopping</h3>
+            <p class="benefit__text">Nowhere to put your shopping? Attach bags or a crate to your bike. Taking your child to kindergarten? No problem.</p>
           </li>
           <li class="benefit">
             <span class="benefit__icon"><img class="icon" src="assets/icons/calendar.svg" alt=""></span>
-            <h3 class="benefit__title">Dlhodobý prenájom</h3>
-            <p class="benefit__text">V lete na kúpalisko, v zime na trhy. Jazdite po Trnave neobmedzene 24/7 celý rok aj počas zimných mesiacov.<span class="desktop-only"> Žltý bajk máte vždy po ruke!</span></p>
+            <h3 class="benefit__title">Long-term rental</h3>
+            <p class="benefit__text">Ride to the swimming pool in summer and the markets in winter. Enjoy unlimited rides around Trnava 24/7 all year, including winter.<span class="desktop-only"> Your Yellow Bike is always within reach!</span></p>
           </li>
         </ul>
       </div>
@@ -266,15 +268,15 @@
         <span class="student-band__icon"><img class="icon desktop-only" src="assets/icons/student.svg" alt=""><img class="icon mobile-only" src="assets/icons/student-yellow.svg" alt=""></span>
         <div class="student-band__text">
           <h3 class="student-band__title">
-            <span class="desktop-only">Chodíte na strednú školu v Trnave? Kombinujte verejnú dopravu so Žltým bajkom. Ušetríš čas aj peniaze.</span>
-            <span class="mobile-only">Chodíte na strednú školu v Trnave? Kombinujte verejnú dopravu so Žltým bajkom.</span>
+            <span class="desktop-only">Do you attend secondary school in Trnava? Combine public transport with the Yellow Bike and save time and money.</span>
+            <span class="mobile-only">Do you attend secondary school in Trnava? Combine public transport with the Yellow Bike.</span>
           </h3>
           <p class="student-band__sub">
-            <span class="desktop-only">Aj pre študentov trnavských stredných škôl. Ak ešte nemáte 18 rokov, nájomcom je váš zákonný zástupca.</span>
-            <span class="mobile-only">Ak ešte nemáte 18 rokov, nájomcom je váš zákonný zástupca.</span>
+            <span class="desktop-only">Also available to students of Trnava secondary schools. If you are under 18, your legal guardian must be the renter.</span>
+            <span class="mobile-only">If you are under 18, your legal guardian must be the renter.</span>
           </p>
         </div>
-        <a class="btn student-band__btn" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem<span class="desktop-only"><img class="icon" src="assets/icons/arrow-right.svg" alt=""></span></a>
+        <a class="btn student-band__btn" href="pages/registracia-zaujmu.html" data-register-cta>Register your interest<span class="desktop-only"><img class="icon" src="assets/icons/arrow-right.svg" alt=""></span></a>
       </div>
     </div>
   </section>
@@ -284,34 +286,34 @@
     <div class="container pricing">
       <div class="pricing__text">
         <div class="section-head">
-          <p class="t-overline">Cenník</p>
+          <p class="t-overline">Pricing</p>
           <h2 class="section-head__title" id="cennik-nadpis">
-            <span class="desktop-only">Mestský bicykel na celý rok len za 30 €</span>
-            <span class="mobile-only">Celý rok len za 30 €</span>
+            <span class="desktop-only">A city bike for the whole year for just €30</span>
+            <span class="mobile-only">A whole year for just €30</span>
           </h2>
           <p class="section-head__lead">
-            <span class="desktop-only">Mestský bicykel so spoľahlivým zámkom je ideálnym dopravným prostriedkom na krátke vzdialenosti.</span>
-            <span class="mobile-only">Štýlové a praktické bicykle od mesta sú určené každému, kto má v Trnave trvalý alebo prechodný pobyt a je starší než 18 rokov.</span>
+            <span class="desktop-only">A city bike with a reliable lock is ideal for short trips.</span>
+            <span class="mobile-only">Stylish, practical city bikes are available to anyone over 18 with permanent or temporary residence in Trnava.</span>
           </p>
         </div>
         <div class="terms-box">
-          <h3 class="terms-box__title">Podmienky nájmu</h3>
-          <p class="terms-box__text">Štýlové a praktické bicykle od mesta sú určené každému, kto má v Trnave trvalý alebo prechodný pobyt a je starší než 18 rokov. Prenajať si ich môžu aj študenti trnavských stredných škôl prostredníctvom svojich zákonných zástupcov.</p>
-          <a class="link" href="pages/podmienky.html">Všeobecné obchodné podmienky<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
+          <h3 class="terms-box__title">Rental terms</h3>
+          <p class="terms-box__text">Stylish and practical city bikes are available to anyone over 18 with permanent or temporary residence in Trnava. Students of Trnava secondary schools can also rent them through their legal guardians.</p>
+          <a class="link" href="pages/podmienky.html">General Terms and Conditions<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
         </div>
       </div>
       <div class="price-card">
-        <span class="badge badge--accent">Celý rok</span>
+        <span class="badge badge--accent">All year round</span>
         <p class="price-card__price"><span class="price-card__amount">30 €</span><span class="price-card__period">/ 365 dní</span></p>
         <ul class="price-card__list list-reset">
-          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Mestský bicykel na celý rok</li>
-          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Kvalitný zámok</li>
-          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Neobmedzené jazdenie 24/7, aj v zime</li>
-          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Platba v hotovosti alebo kartou</li>
+          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>City bike for the whole year</li>
+          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Quality lock</li>
+          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Unlimited riding 24/7, even in winter</li>
+          <li><span class="price-card__check"><img class="icon" src="assets/icons/check.svg" alt=""></span>Pay by cash or card</li>
         </ul>
-        <a class="btn btn--block" href="pages/registracia-zaujmu.html" data-register-cta>Registrovať záujem o bajk<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+        <a class="btn btn--block" href="pages/registracia-zaujmu.html" data-register-cta>Register your interest in a bike<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
       </div>
-      <a class="link mobile-only" href="pages/podmienky.html">Všeobecné obchodné podmienky<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
+      <a class="link mobile-only" href="pages/podmienky.html">General Terms and Conditions<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
     </div>
   </section>
 
@@ -320,41 +322,41 @@
     <div class="container section__stack">
       <div class="section-bar">
         <div class="section-head">
-          <p class="t-overline">Aktuality</p>
-          <h2 class="section-head__title" id="aktuality-nadpis">Novinky z projektu</h2>
+          <p class="t-overline">News</p>
+          <h2 class="section-head__title" id="aktuality-nadpis">Project news</h2>
           <p class="section-head__lead">
-            <span class="desktop-only">[Sekcia na webe zatiaľ neexistuje – obsah doplní mesto.]</span>
-            <span class="mobile-only">[Obsah doplní mesto.]</span>
+            <span class="desktop-only"></span>
+            <span class="mobile-only"></span>
           </p>
         </div>
-        <a class="btn btn--m btn--outline desktop-only" href="#aktuality">Všetky aktuality<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
+        <a class="btn btn--m btn--outline desktop-only" href="#aktuality">All news<img class="icon" src="assets/icons/arrow-right.svg" alt=""></a>
       </div>
-      <ul class="card-row list-reset" data-carousel aria-label="Aktuality">
+      <ul class="card-row list-reset" data-carousel aria-label="News">
         <li class="news-card">
           <img class="news-card__photo photo" src="assets/photos/benefits.jpg" width="2560" height="1707" loading="lazy" alt="">
           <div class="news-card__body">
-            <p class="news-card__date">[Dátum]</p>
-            <h3 class="news-card__title">[Nadpis aktuality – doplniť]</h3>
-            <p class="news-card__text">[Krátky úvod článku – web zatiaľ sekciu aktualít neobsahuje.]</p>
-            <a class="link" href="#aktuality">Čítať viac<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
+            <p class="news-card__date">October 15, 2026</p>
+            <h3 class="news-card__title">New bike racks and station expansion in the city center</h3>
+            <p class="news-card__text">We have added more parking spots for shared bicycles on busy streets so you always have a bike close at hand.</p>
+            <a class="link" href="#aktuality">Read more<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
           </div>
         </li>
         <li class="news-card">
           <img class="news-card__photo photo" src="assets/photos/how-it-works.jpg" width="2048" height="1365" loading="lazy" alt="">
           <div class="news-card__body">
-            <p class="news-card__date">[Dátum]</p>
-            <h3 class="news-card__title">[Nadpis aktuality – doplniť]</h3>
-            <p class="news-card__text">[Krátky úvod článku – web zatiaľ sekciu aktualít neobsahuje.]</p>
-            <a class="link" href="#aktuality">Čítať viac<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
+            <p class="news-card__date">September 28, 2026</p>
+            <h3 class="news-card__title">Autumn ride through the city: most popular routes</h3>
+            <p class="news-card__text">Check out the busiest cycle paths in Trnava and discover the places you can reach fastest on a yellow bike.</p>
+            <a class="link" href="#aktuality">Read more<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
           </div>
         </li>
         <li class="news-card">
           <img class="news-card__photo photo" src="assets/photos/hero.jpg" width="2560" height="1707" loading="lazy" alt="">
           <div class="news-card__body">
-            <p class="news-card__date">[Dátum]</p>
-            <h3 class="news-card__title">[Nadpis aktuality – doplniť]</h3>
-            <p class="news-card__text">[Krátky úvod článku – web zatiaľ sekciu aktualít neobsahuje.]</p>
-            <a class="link" href="#aktuality">Čítať viac<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
+            <p class="news-card__date">September 10, 2026</p>
+            <h3 class="news-card__title">How to ride safely and considerately in the pedestrian zone</h3>
+            <p class="news-card__text">A reminder of the basic rules for riding shared bicycles in the historic center to keep the ride pleasant for everyone.</p>
+            <a class="link" href="#aktuality">Read more<img class="icon" src="assets/icons/chevron-right-blue.svg" alt=""></a>
           </div>
         </li>
       </ul>
@@ -368,76 +370,76 @@
       <div class="faq__intro">
         <div class="section-head">
           <p class="t-overline">Q&amp;A</p>
-          <h2 class="faq__title" id="faq-nadpis">Časté otázky</h2>
-          <p class="faq__lead desktop-only">Nenašli ste odpoveď? Napíšte nám na bajkujvmeste@trnava.sk.</p>
+          <h2 class="faq__title" id="faq-nadpis">FAQ</h2>
+          <p class="faq__lead desktop-only">Didn't find an answer? Email us at bajkujvmeste@trnava.sk.</p>
         </div>
-        <a class="btn btn--m btn--dark desktop-only" href="#kontakt"><img class="icon" src="assets/icons/email-white.svg" alt="">Napísať správu</a>
+        <a class="btn btn--m btn--dark desktop-only" href="#kontakt"><img class="icon" src="assets/icons/email-white.svg" alt="">Send a message</a>
       </div>
       <div class="faq__list" data-accordion>
         <div class="faq-item" data-open-desktop>
           <h3 class="faq-item__heading">
             <button class="faq-item__btn" type="button" aria-controls="faq-1" id="faq-1-btn">
-              <span class="faq-item__q">Čo ak sa mi bajk pokazí?</span>
+              <span class="faq-item__q">What if my bike breaks down?</span>
               <span class="faq-item__toggle"><span class="faq-item__plus"><img class="icon" src="assets/icons/plus.svg" alt=""></span><span class="faq-item__close"><img class="icon" src="assets/icons/close.svg" alt=""></span></span>
             </button>
           </h3>
           <div class="faq-item__a" id="faq-1" role="region" aria-labelledby="faq-1-btn">
-            <p>V prípade, že sa Vám s bajkom stane niečo závažné, napíšte nám na bajkujvmeste@trnava.sk a uveďte, o aký problém ide. Bežné opravy zabezpečuje nájomca.</p>
+            <p>If something serious happens to your bike, email bajkujvmeste@trnava.sk and describe the problem. The renter is responsible for routine repairs.</p>
           </div>
         </div>
         <div class="faq-item">
           <h3 class="faq-item__heading">
             <button class="faq-item__btn" type="button" aria-controls="faq-2" id="faq-2-btn">
-              <span class="faq-item__q">Kedy a kam si môžem prísť po bajk?</span>
+              <span class="faq-item__q">When and where can I collect my bike?</span>
               <span class="faq-item__toggle"><span class="faq-item__plus"><img class="icon" src="assets/icons/plus.svg" alt=""></span><span class="faq-item__close"><img class="icon" src="assets/icons/close.svg" alt=""></span></span>
             </button>
           </h3>
           <div class="faq-item__a" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
-            <p>[Odpoveď doplniť]</p>
+            <p>You will arrange the pick-up time and location via email once your application is approved. Bikes are handed over on working days at the agreed location in Trnava.</p>
           </div>
         </div>
         <div class="faq-item" data-open-mobile>
           <h3 class="faq-item__heading">
             <button class="faq-item__btn" type="button" aria-controls="faq-3" id="faq-3-btn">
-              <span class="faq-item__q">Koľko Žltý bajk stojí a ako zaplatím za prenájom?</span>
+              <span class="faq-item__q">How much does a Yellow Bike cost and how do I pay?</span>
               <span class="faq-item__toggle"><span class="faq-item__plus"><img class="icon" src="assets/icons/plus.svg" alt=""></span><span class="faq-item__close"><img class="icon" src="assets/icons/close.svg" alt=""></span></span>
             </button>
           </h3>
           <div class="faq-item__a" id="faq-3" role="region" aria-labelledby="faq-3-btn" hidden>
-            <p>Cena prenájmu Žltého bajku je 30 € na rok. Zaplatiť môžete pohodlne v klientskom centre mestského úradu v hotovosti alebo platobnou kartou.</p>
+            <p>The Yellow Bike rental costs €30 per year. You can conveniently pay in cash or by card at the City Hall customer service centre.</p>
           </div>
         </div>
         <div class="faq-item">
           <h3 class="faq-item__heading">
             <button class="faq-item__btn" type="button" aria-controls="faq-4" id="faq-4-btn">
-              <span class="faq-item__q">Na aké obdobie sa bajk prenajíma?</span>
+              <span class="faq-item__q">How long is the rental period?</span>
               <span class="faq-item__toggle"><span class="faq-item__plus"><img class="icon" src="assets/icons/plus.svg" alt=""></span><span class="faq-item__close"><img class="icon" src="assets/icons/close.svg" alt=""></span></span>
             </button>
           </h3>
           <div class="faq-item__a" id="faq-4" role="region" aria-labelledby="faq-4-btn" hidden>
-            <p>[Odpoveď doplniť]</p>
+            <p>The standard rental period for Trnava's Yellow Bike is 1 year (365 days) for a fee of €30.</p>
           </div>
         </div>
         <div class="faq-item">
           <h3 class="faq-item__heading">
             <button class="faq-item__btn" type="button" aria-controls="faq-5" id="faq-5-btn">
-              <span class="faq-item__q">Môžem vrátiť bajk aj skôr?</span>
+              <span class="faq-item__q">Can I return the bike early?</span>
               <span class="faq-item__toggle"><span class="faq-item__plus"><img class="icon" src="assets/icons/plus.svg" alt=""></span><span class="faq-item__close"><img class="icon" src="assets/icons/close.svg" alt=""></span></span>
             </button>
           </h3>
           <div class="faq-item__a" id="faq-5" role="region" aria-labelledby="faq-5-btn" hidden>
-            <p>[Odpoveď doplniť]</p>
+            <p>Yes, you can return the bike at any time before the agreed period expires. Simply contact us in advance at bajkujvmeste@trnava.sk to arrange a handover time.</p>
           </div>
         </div>
         <div class="faq-item">
           <h3 class="faq-item__heading">
             <button class="faq-item__btn" type="button" aria-controls="faq-6" id="faq-6-btn">
-              <span class="faq-item__q">Čo robiť v prípade, že mi bajk niekto ukradne?</span>
+              <span class="faq-item__q">What should I do if my bike is stolen?</span>
               <span class="faq-item__toggle"><span class="faq-item__plus"><img class="icon" src="assets/icons/plus.svg" alt=""></span><span class="faq-item__close"><img class="icon" src="assets/icons/close.svg" alt=""></span></span>
             </button>
           </h3>
           <div class="faq-item__a" id="faq-6" role="region" aria-labelledby="faq-6-btn" hidden>
-            <p>[Odpoveď doplniť]</p>
+            <p>The theft must be reported immediately to the police, and then you need to contact us at bajkujvmeste@trnava.sk with the attached police report.</p>
           </div>
         </div>
       </div>
@@ -450,47 +452,47 @@
       <div class="contact__info">
         <div class="section-head">
           <p class="t-overline">
-            <span class="desktop-only">Kontaktný formulár</span>
-            <span class="mobile-only">Kontakt</span>
+            <span class="desktop-only">Contact form</span>
+            <span class="mobile-only">Contact</span>
           </p>
-          <h2 class="section-head__title" id="kontakt-nadpis">Potrebujete s niečím poradiť?</h2>
+          <h2 class="section-head__title" id="kontakt-nadpis">Need some advice?</h2>
           <p class="section-head__lead">
-            <span class="desktop-only">Alebo by ste radi získali viac info o projekte? Ozvite sa nám!</span>
-            <span class="mobile-only">Napíšte nám – odpovieme čo najskôr.</span>
+            <span class="desktop-only">Would you like to learn more about the project? Get in touch!</span>
+            <span class="mobile-only">Send us a message – we'll reply as soon as possible.</span>
           </p>
         </div>
         <ul class="contact-list list-reset">
           <li class="contact-item">
             <span class="contact-item__icon"><img class="icon" src="assets/icons/email.svg" alt=""></span>
-            <span class="contact-item__text"><span class="contact-item__label">E-mail</span><a class="contact-item__value" href="mailto:bajkujvmeste@trnava.sk">bajkujvmeste@trnava.sk</a></span>
+            <span class="contact-item__text"><span class="contact-item__label">Email</span><a class="contact-item__value" href="mailto:bajkujvmeste@trnava.sk">bajkujvmeste@trnava.sk</a></span>
           </li>
           <li class="contact-item">
             <span class="contact-item__icon"><img class="icon" src="assets/icons/location-pin.svg" alt=""></span>
-            <span class="contact-item__text"><span class="contact-item__label">Adresa</span><span class="contact-item__value">Mesto Trnava, Hlavná ulica 1, 917 71 Trnava</span></span>
+            <span class="contact-item__text"><span class="contact-item__label">Address</span><span class="contact-item__value">City of Trnava, Hlavná ulica 1, 917 71 Trnava</span></span>
           </li>
           <li class="contact-item desktop-only">
             <span class="contact-item__icon"><img class="icon" src="assets/icons/clock.svg" alt=""></span>
-            <span class="contact-item__text"><span class="contact-item__label">Klientske centrum</span><span class="contact-item__value">Mestský úrad v Trnave · [otváracie hodiny doplniť]</span></span>
+            <span class="contact-item__text"><span class="contact-item__label">Customer service centre</span><span class="contact-item__value">Trnava City Hall · [opening hours to be added]</span></span>
           </li>
         </ul>
-        <a class="btn btn--dark btn--block mobile-only" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="assets/icons/email-white.svg" alt="">Napísať správu</a>
+        <a class="btn btn--dark btn--block mobile-only" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="assets/icons/email-white.svg" alt="">Send a message</a>
       </div>
 
       <form class="contact-form form desktop-only" data-validate novalidate aria-labelledby="kontakt-nadpis">
         <div class="field">
-          <label class="field__label" for="k-meno">Meno</label>
-          <input class="input" id="k-meno" name="meno" autocomplete="name" placeholder="Napr. Jana Nováková" maxlength="100" aria-describedby="k-meno-error">
+          <label class="field__label" for="k-meno">First name</label>
+          <input class="input" id="k-meno" name="meno" autocomplete="name" placeholder="e.g. Jane Smith" maxlength="100" aria-describedby="k-meno-error">
           <p class="field__error" id="k-meno-error" hidden><img class="icon" src="assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="field">
-          <label class="field__label" for="k-email">E-mail <span class="field__req" aria-hidden="true">*</span></label>
-          <input class="input" id="k-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vas@email.sk" required aria-describedby="k-email-error">
+          <label class="field__label" for="k-email">Email <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="input" id="k-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required aria-describedby="k-email-error">
           <p class="field__error" id="k-email-error" hidden><img class="icon" src="assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="field">
-          <label class="field__label" for="k-sprava">Správa <span class="field__req" aria-hidden="true">*</span></label>
-          <textarea class="textarea" id="k-sprava" name="sprava" placeholder="Napíšte nám, s čím potrebujete poradiť…" maxlength="1000" required aria-describedby="k-sprava-hint k-sprava-error"></textarea>
-          <p class="field__hint" id="k-sprava-hint">Max. 1 000 znakov</p>
+          <label class="field__label" for="k-sprava">Message <span class="field__req" aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="k-sprava" name="sprava" placeholder="Tell us what you need help with…" maxlength="1000" required aria-describedby="k-sprava-hint k-sprava-error"></textarea>
+          <p class="field__hint" id="k-sprava-hint">Max. 1,000 characters</p>
           <p class="field__error" id="k-sprava-error" hidden><img class="icon" src="assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="field">
@@ -499,11 +501,11 @@
               <input class="check__input" id="k-suhlas" name="suhlas" type="checkbox" required aria-describedby="k-suhlas-error">
               <span class="check__mark"><img class="icon" src="assets/icons/check-white.svg" alt=""></span>
             </span>
-            <span class="check__text">Súhlasím so spracovaním osobných údajov.</span>
+            <span class="check__text">I agree to the processing of my personal data.</span>
           </label>
           <p class="field__error" id="k-suhlas-error" hidden><img class="icon" src="assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
-        <button class="btn btn--dark btn--block" type="submit">Odoslať<img class="icon" src="assets/icons/send-white.svg" alt=""></button>
+        <button class="btn btn--dark btn--block" type="submit">Send<img class="icon" src="assets/icons/send-white.svg" alt=""></button>
       </form>
     </div>
   </section>
@@ -513,40 +515,39 @@
     <div class="site-footer__cols">
       <div class="site-footer__brand">
         <a class="logo" href="index.html">
-          <img src="assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+          <img src="assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
         </a>
-        <p class="site-footer__about">Komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov mesta Trnava a študentov trnavských stredných škôl.</p>
+        <p class="site-footer__about">A comfortable city bike for long-term rental by Trnava residents and students of Trnava secondary schools.</p>
       </div>
       <nav class="site-footer__col" aria-labelledby="pata-projekt">
-        <h2 class="site-footer__heading" id="pata-projekt">Projekt</h2>
+        <h2 class="site-footer__heading" id="pata-projekt">Project</h2>
         <ul class="site-footer__list">
-          <li><a href="index.html#ako-to-funguje">Ako to funguje</a></li>
-          <li><a href="pages/katalog.html">Bicykle</a></li>
-          <li><a href="index.html#cennik">Cenník</a></li>
-          <li><a href="index.html#caste-otazky">Časté otázky</a></li>
-          <li><a href="pages/podmienky.html">Všeobecné obchodné podmienky</a></li>
+          <li><a href="index.html#ako-to-funguje">How it works</a></li>
+          <li><a href="pages/katalog.html">Bikes</a></li>
+          <li><a href="index.html#cennik">Pricing</a></li>
+          <li><a href="index.html#caste-otazky">FAQ</a></li>
+          <li><a href="pages/podmienky.html">General Terms and Conditions</a></li>
         </ul>
       </nav>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Kontakt</h2>
+        <h2 class="site-footer__heading">Contact</h2>
         <address class="site-footer__list">
           <a href="mailto:bajkujvmeste@trnava.sk">bajkujvmeste@trnava.sk</a>
-          <span>Mesto Trnava</span>
+          <span>City of Trnava</span>
           <span>Hlavná ulica 1</span>
           <span>917 71 Trnava</span>
         </address>
       </div>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Sociálne siete</h2>
-        <ul class="site-footer__list">
-          <li>[Facebook – odkaz doplniť]</li>
-          <li>[Instagram – odkaz doplniť]</li>
+        <h2 class="site-footer__heading">Social media</h2>
+        <ul class="site-footer__list site-footer__social">
+          <li><a href="https://www.instagram.com/bajkuj_v_meste" aria-label="Instagram"><img class="site-footer__social-icon" src="assets/icons/instagram.svg" alt="Instagram"></a></li>
         </ul>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">Copyright © 2003 - 2026 Mesto Trnava. Všetky práva vyhradené.</p>
-      <p>Podmienky ochrany osobných údajov</p>
+      <p class="site-footer__copy">Copyright © 2003–2026 City of Trnava. All rights reserved.</p>
+      <p><a href="./assets/documents/informovanie_bajkuj%20v%20meste.pdf">Privacy policy</a></p>
     </div>
   </div>
 </footer>

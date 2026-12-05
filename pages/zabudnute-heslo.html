@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot password – Bajkuj v meste</title>
+  <meta name="description" content="Reset your Bajkuj v meste account password.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/state.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/pages/zabudnute-heslo.js" defer></script>
+</head>
+<body data-auth="guest">
+<div class="auth">
+  <aside class="auth-brand" aria-label="Bajkuj v meste – my account">
+  <a class="logo" href="../index.html">
+    <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
+  </a>
+  <div class="auth-brand__content">
+    <p class="auth-brand__overline">My account</p>
+    <p class="auth-brand__title">Your Yellow Bike in one place</p>
+    <ul class="auth-brand__list list-reset">
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Your bike application status</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Rental, payments and QR payment details</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Contract, handover report and terms available for download</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Payment reminders and news</li>
+    </ul>
+    <div class="auth-brand__art"><img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt=""></div>
+  </div>
+  <p class="auth-brand__help">Need help? bajkujvmeste@trnava.sk</p>
+</aside>
+  <main class="auth__main" id="obsah">
+    <div class="auth-topbar">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
+</a>
+  <a class="icon-btn icon-btn--text" href="../index.html" aria-label="Close and return to website"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+</div>
+<div class="auth-back">
+  <a class="btn btn--s btn--text" href="../index.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Back to website</a>
+</div>
+    <div class="auth__body">
+      <form class="auth-card form" data-validate novalidate aria-labelledby="zabudnute-nadpis">
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" id="zabudnute-nadpis">Forgot password</h1>
+          <p class="auth-card__lead">Enter your account email. We will send you a link to set a new password.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="z-email">Email <span class="field__req" aria-hidden="true">*</span></label>
+          <div class="field__control">
+            <span class="field__icon"><img class="icon" src="../assets/icons/email-gray-light.svg" alt=""></span>
+            <input class="input" id="z-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="your@email.com" required aria-describedby="z-email-error">
+          </div>
+          <p class="field__error" id="z-email-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+
+        <button class="btn btn--block" type="submit">Send link<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+
+        <p class="auth-card__switch">Remembered your password? <a class="link" href="prihlasenie.html">Log in<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a></p>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

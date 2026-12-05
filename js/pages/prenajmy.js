@@ -44,6 +44,7 @@
     }
     Api.setText(card, ".active-rental__title", rental.bike_number ? "Bajk č. " + rental.bike_number : "Bajk sa pridelí");
     Api.setText(card, ".active-rental__type", Api.TYPE_NAMES[rental.bike_type]);
+    card.querySelector(".photo-slot").src = Api.bikePhoto(rental.bike_type);
     Api.rentalBadge(card.querySelector(".badge"), rental.status);
     Api.kv(card, "Obdobie", period(rental));
     Api.kv(card, "Zostáva", rental.days_left === null ? "—" : rental.days_left + " dní");
@@ -53,7 +54,9 @@
       Api.kv(card, "Zostáva", "zaplaťte do " + Api.date(rental.payment_due));
       actions[0].href = "platba.html?prenajom=" + rental.id;
       actions[0].textContent = "Zaplatiť " + Api.eur(rental.price_eur);
-      actions[1].hidden = true;
+      /* nezaplatenú rezerváciu sa dá zrušiť – potvrdenie je na stránke platby */
+      actions[1].href = "platba.html?prenajom=" + rental.id + "&zrusit=1";
+      actions[1].textContent = "Zrušiť rezerváciu";
     }
   }
 

@@ -366,13 +366,32 @@
 .card-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 32px;
 }
 
-/* Karty bicyklov v rade majú rovnakú výšku */
-.card-row > .bike-card {
-  align-self: stretch;
+/* Rovnaká výška kariet bicyklov na hlavnej stránke */
+.card-row[data-carousel] .bike-card {
+  align-self: stretch; /* rovnaká výška aj v mobilnom posuvnom rade (height: 100% tam nefunguje) */
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.2s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-row[data-carousel] .bike-card__body {
+  flex: 1 1 auto;
+}
+
+.card-row[data-carousel] .bike-card__foot {
+  margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-row[data-carousel] .bike-card:hover {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.025);
+  }
 }
 
 .news-card {
@@ -382,6 +401,18 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: 24px;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .news-card:hover {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.025);
+    box-shadow: var(--shadow-m);
+  }
 }
 
 .news-card__photo {
@@ -1147,5 +1178,58 @@
   .terms-box,
   .contact-item.desktop-only {
     display: none;
+  }
+}
+
+/* ---------- Pätička: sociálne siete a odkaz na ochranu osobných údajov ---------- */
+.site-footer__social {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  transition: transform 0.2s ease;
+}
+
+.site-footer__social a:hover,
+.site-footer__social a:focus-visible {
+  transform: scale(1.15);
+}
+
+.site-footer__social-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.site-footer__bottom a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer__bottom a:hover {
+  color: var(--bg-accent);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-row[data-carousel] .bike-card,
+  .news-card,
+  .site-footer__social a,
+  .site-footer__bottom a {
+    transition: none;
+  }
+  .card-row[data-carousel] .bike-card:hover,
+  .news-card:hover,
+  .site-footer__social a:hover,
+  .site-footer__social a:focus-visible {
+    transform: none;
   }
 }

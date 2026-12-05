@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Podmienky nájmu a všeobecné informácie – Bajkuj v meste</title>
-  <meta name="description" content="Podmienky nájmu Žltého bajku v Trnave: kto si môže bajk prenajať, cena a platba, doba nájmu, servis, krádež a predčasné vrátenie.">
+  <title>Rental terms and general information – Bajkuj v meste</title>
+  <meta name="description" content="Yellow Bike rental terms in Trnava: eligibility, price and payment, rental period, maintenance, theft and early return.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages/bikes.css">
   <link rel="stylesheet" href="../css/pages/terms.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -21,36 +23,36 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-    <nav class="site-nav" aria-label="Hlavná navigácia">
+    <nav class="site-nav" aria-label="Main navigation">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="../index.html#ako-to-funguje">Ako to funguje</a></li>
-        <li><a class="site-nav__link" href="katalog.html">Bicykle</a></li>
-        <li><a class="site-nav__link" href="../index.html#cennik">Cenník</a></li>
-        <li><a class="site-nav__link" href="../index.html#caste-otazky">Časté otázky</a></li>
-        <li><a class="site-nav__link" href="../index.html#kontakt">Kontakt</a></li>
+        <li><a class="site-nav__link" href="../index.html#ako-to-funguje">How it works</a></li>
+        <li><a class="site-nav__link" href="katalog.html">Bikes</a></li>
+        <li><a class="site-nav__link" href="../index.html#cennik">Pricing</a></li>
+        <li><a class="site-nav__link" href="../index.html#caste-otazky">FAQ</a></li>
+        <li><a class="site-nav__link" href="../index.html#kontakt">Contact</a></li>
       </ul>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
+      <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Log in</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Register your interest</a>
     </div>
-    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
+    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Open menu">
       <img class="icon" src="../assets/icons/menu.svg" alt="">
     </button>
   </div>
-  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobilná navigácia" hidden>
+  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobile navigation" hidden>
     <ul class="mobile-menu__list">
-      <li><a class="mobile-menu__link" href="../index.html#ako-to-funguje">Ako to funguje</a></li>
-      <li><a class="mobile-menu__link" href="katalog.html">Bicykle</a></li>
-      <li><a class="mobile-menu__link" href="../index.html#cennik">Cenník</a></li>
-      <li><a class="mobile-menu__link" href="../index.html#caste-otazky">Časté otázky</a></li>
-      <li><a class="mobile-menu__link" href="../index.html#kontakt">Kontakt</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#ako-to-funguje">How it works</a></li>
+      <li><a class="mobile-menu__link" href="katalog.html">Bikes</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#cennik">Pricing</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#caste-otazky">FAQ</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#kontakt">Contact</a></li>
     </ul>
     <div class="mobile-menu__actions">
-      <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
+      <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Log in</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Register your interest</a>
     </div>
   </nav>
 </header>
@@ -59,26 +61,26 @@
     <div class="container page-intro__inner">
       <nav class="desktop-only" aria-label="Omrvinky">
         <ol class="breadcrumbs__list">
-          <li><a href="../index.html">Domov</a><img class="icon" src="../assets/icons/chevron-right-gray-light.svg" alt=""></li>
-          <li><span class="is-active">Podmienky nájmu</span></li>
+          <li><a href="../index.html">Home</a><img class="icon" src="../assets/icons/chevron-right-gray-light.svg" alt=""></li>
+          <li><span class="is-active">Rental terms</span></li>
         </ol>
       </nav>
       <div class="page-intro__head">
-        <h1 class="page-intro__title terms-intro__title" id="podmienky-nadpis"><span class="desktop-only">Podmienky nájmu a všeobecné informácie</span><span class="mobile-only">Podmienky nájmu</span></h1>
-        <p class="page-intro__lead terms-intro__lead"><span class="desktop-only">Všetko, čo potrebujete vedieť pred prenájmom Žltého bajku. </span>Záväzné sú podmienky uvedené v zmluve a vo Všeobecných obchodných podmienkach.</p>
+        <h1 class="page-intro__title terms-intro__title" id="podmienky-nadpis"><span class="desktop-only">Rental terms and general information</span><span class="mobile-only">Rental terms</span></h1>
+        <p class="page-intro__lead terms-intro__lead"><span class="desktop-only">Everything you need to know before renting a Yellow Bike. </span>The terms stated in the contract and the General Terms and Conditions are binding.</p>
       </div>
-      <p class="terms-intro__date desktop-only">Účinné od: [dátum doplniť]</p>
+      <p class="terms-intro__date desktop-only">Effective from: [date to be added]</p>
       <div class="field mobile-only">
-        <label class="field__label" for="prejst-na">Prejsť na časť</label>
+        <label class="field__label" for="prejst-na">Go to section</label>
         <select class="select" id="prejst-na" data-terms-jump>
-          <option value="kto-si-moze">Kto si môže prenajať bajk</option>
-          <option value="cena-a-platba">Cena a platba</option>
-          <option value="doba-najmu">Doba nájmu</option>
-          <option value="podpis-zmluvy">Podpis zmluvy a prevzatie</option>
-          <option value="servis">Servis a poškodenie</option>
-          <option value="kradez">Krádež a vandalizmus</option>
-          <option value="predcasne-vratenie">Predčasné vrátenie</option>
-          <option value="dokumenty">Dokumenty na stiahnutie</option>
+          <option value="kto-si-moze">Who can rent a bike</option>
+          <option value="cena-a-platba">Price and payment</option>
+          <option value="doba-najmu">Rental period</option>
+          <option value="podpis-zmluvy">Signing the contract and collection</option>
+          <option value="servis">Maintenance and damage</option>
+          <option value="kradez">Theft and vandalism</option>
+          <option value="predcasne-vratenie">Early return</option>
+          <option value="dokumenty">Documents to download</option>
         </select>
       </div>
     </div>
@@ -87,82 +89,86 @@
   <div class="terms">
     <div class="container terms__cols">
       <nav class="terms-toc" aria-labelledby="toc-nadpis">
-        <p class="t-overline" id="toc-nadpis">Obsah</p>
+        <p class="t-overline" id="toc-nadpis">Contents</p>
         <ul class="terms-toc__list list-reset">
-          <li><a class="terms-toc__link" href="#kto-si-moze">Kto si môže prenajať bajk</a></li>
-          <li><a class="terms-toc__link" href="#cena-a-platba">Cena a platba</a></li>
-          <li><a class="terms-toc__link" href="#doba-najmu">Doba nájmu</a></li>
-          <li><a class="terms-toc__link" href="#podpis-zmluvy">Podpis zmluvy a prevzatie</a></li>
-          <li><a class="terms-toc__link" href="#servis">Servis a poškodenie</a></li>
-          <li><a class="terms-toc__link" href="#kradez">Krádež a vandalizmus</a></li>
-          <li><a class="terms-toc__link" href="#predcasne-vratenie">Predčasné vrátenie</a></li>
-          <li><a class="terms-toc__link" href="#dokumenty">Dokumenty na stiahnutie</a></li>
+          <li><a class="terms-toc__link" href="#kto-si-moze">Who can rent a bike</a></li>
+          <li><a class="terms-toc__link" href="#cena-a-platba">Price and payment</a></li>
+          <li><a class="terms-toc__link" href="#doba-najmu">Rental period</a></li>
+          <li><a class="terms-toc__link" href="#podpis-zmluvy">Signing the contract and collection</a></li>
+          <li><a class="terms-toc__link" href="#servis">Maintenance and damage</a></li>
+          <li><a class="terms-toc__link" href="#kradez">Theft and vandalism</a></li>
+          <li><a class="terms-toc__link" href="#predcasne-vratenie">Early return</a></li>
+          <li><a class="terms-toc__link" href="#dokumenty">Documents to download</a></li>
         </ul>
       </nav>
 
       <div class="terms__article">
         <section class="terms-sec" id="kto-si-moze" aria-labelledby="kto-si-moze-h" data-terms-section>
-  <h2 class="terms-sec__title" id="kto-si-moze-h"><span class="terms-sec__num" aria-hidden="true">1</span><span class="mobile-only">1. </span>Kto si môže prenajať bajk</h2>
-  <p class="terms-sec__text">Štýlové a praktické bicykle od mesta sú určené každému, kto má v Trnave trvalý alebo prechodný pobyt a je starší než 18 rokov. Prenajať si ich môžu aj študenti trnavských stredných škôl prostredníctvom svojich zákonných zástupcov.</p>
+  <h2 class="terms-sec__title" id="kto-si-moze-h"><span class="terms-sec__num" aria-hidden="true">1</span><span class="mobile-only">1. </span>Who can rent a bike</h2>
+  <p class="terms-sec__text">Stylish and practical city bikes are available to anyone over 18 with permanent or temporary residence in Trnava. Students of Trnava secondary schools can also rent them through their legal guardians.</p>
 </section>
         <section class="terms-sec" id="cena-a-platba" aria-labelledby="cena-a-platba-h" data-terms-section>
-  <h2 class="terms-sec__title" id="cena-a-platba-h"><span class="terms-sec__num" aria-hidden="true">2</span><span class="mobile-only">2. </span>Cena a platba</h2>
-  <p class="terms-sec__text">Cena za nájom je 30 € na 365 dní. Za prenájom môžete zaplatiť v hotovosti alebo platobnou kartou v klientskom centre mestského úradu.</p>
+  <h2 class="terms-sec__title" id="cena-a-platba-h"><span class="terms-sec__num" aria-hidden="true">2</span><span class="mobile-only">2. </span>Price and payment</h2>
+  <p class="terms-sec__text">The rental costs €30 for 365 days. You can pay in cash or by card at the City Hall customer service centre.</p>
 </section>
         <section class="terms-sec" id="doba-najmu" aria-labelledby="doba-najmu-h" data-terms-section>
-  <h2 class="terms-sec__title" id="doba-najmu-h"><span class="terms-sec__num" aria-hidden="true">3</span><span class="mobile-only">3. </span>Doba nájmu</h2>
-  <p class="terms-sec__text">Žltý bajk prenajímame na jeden rok.</p>
+  <h2 class="terms-sec__title" id="doba-najmu-h"><span class="terms-sec__num" aria-hidden="true">3</span><span class="mobile-only">3. </span>Rental period</h2>
+  <p class="terms-sec__text">The Yellow Bike is rented for one year.</p>
 </section>
         <section class="terms-sec" id="podpis-zmluvy" aria-labelledby="podpis-zmluvy-h" data-terms-section>
-  <h2 class="terms-sec__title" id="podpis-zmluvy-h"><span class="terms-sec__num" aria-hidden="true">4</span><span class="mobile-only">4. </span>Podpis zmluvy a prevzatie</h2>
-  <p class="terms-sec__text">Zmluvu podpíšete priamo na mieste. V prípade študentov stredných škôl, ktorí nemajú 18 rokov, je nájomcom zákonný zástupca. Tešíme sa na Vás v pracovných dňoch počas [otváracích hodín – doplniť] klientskeho centra na Mestskom úrade v Trnave.</p>
+  <h2 class="terms-sec__title" id="podpis-zmluvy-h"><span class="terms-sec__num" aria-hidden="true">4</span><span class="mobile-only">4. </span>Signing the contract and collection</h2>
+  <p class="terms-sec__text">You will sign the contract in person. For secondary school students under 18, the legal guardian is the renter. We look forward to seeing you on weekdays during [opening hours to be added] at the customer service centre of Trnava City Hall.</p>
 </section>
         <section class="terms-sec" id="servis" aria-labelledby="servis-h" data-terms-section>
-  <h2 class="terms-sec__title" id="servis-h"><span class="terms-sec__num" aria-hidden="true">5</span><span class="mobile-only">5. </span>Servis a poškodenie</h2>
-  <p class="terms-sec__text">Servis bicyklov je v réžii nájomcu – bežné opravy zabezpečuje nájomca. V prípade, že sa Vám s bajkom stane niečo závažné, napíšte nám na bajkujvmeste@trnava.sk a uveďte, o aký problém ide.</p>
+  <h2 class="terms-sec__title" id="servis-h"><span class="terms-sec__num" aria-hidden="true">5</span><span class="mobile-only">5. </span>Maintenance and damage</h2>
+  <p class="terms-sec__text">The renter is responsible for bike maintenance and routine repairs. If something serious happens to your bike, email bajkujvmeste@trnava.sk and describe the problem.</p>
 </section>
         <section class="terms-sec" id="kradez" aria-labelledby="kradez-h" data-terms-section>
-  <h2 class="terms-sec__title" id="kradez-h"><span class="terms-sec__num" aria-hidden="true">6</span><span class="mobile-only">6. </span>Krádež a vandalizmus</h2>
-  <p class="terms-sec__text">V prípade krádeže či vandalizmu s výrazným poškodením bicykla kontaktujte políciu a čo najskôr informujte prenajímateľa. Kontakty sú uvedené v zmluve. [Podmienky náhrady škody doplniť podľa zmluvy.]</p>
+  <h2 class="terms-sec__title" id="kradez-h"><span class="terms-sec__num" aria-hidden="true">6</span><span class="mobile-only">6. </span>Theft and vandalism</h2>
+  <p class="terms-sec__text">In case of theft or serious vandalism damage, contact the police and inform the lessor as soon as possible. Contact details are in the contract. [Damage compensation terms to be added according to the contract.]</p>
 </section>
         <section class="terms-sec" id="predcasne-vratenie" aria-labelledby="predcasne-vratenie-h" data-terms-section>
-  <h2 class="terms-sec__title" id="predcasne-vratenie-h"><span class="terms-sec__num" aria-hidden="true">7</span><span class="mobile-only">7. </span>Predčasné vrátenie</h2>
-  <p class="terms-sec__text">Bajk môžete vrátiť aj skôr – stačí požiadať o jeho vrátenie na e-mailovej adrese bajkujvmeste@trnava.sk a uviesť dôvod predčasného vrátenia. Proces vrátenia si dohodneme.</p>
+  <h2 class="terms-sec__title" id="predcasne-vratenie-h"><span class="terms-sec__num" aria-hidden="true">7</span><span class="mobile-only">7. </span>Early return</h2>
+  <p class="terms-sec__text">You can return the bike early by emailing bajkujvmeste@trnava.sk and stating the reason. We will agree on the return process.</p>
 </section>
 
         <section class="terms-docs" id="dokumenty" aria-labelledby="dokumenty-h" data-terms-section>
-          <h2 class="terms-docs__title" id="dokumenty-h">Dokumenty na stiahnutie</h2>
-          <p class="terms-docs__text desktop-only">Plné znenie podmienok nájdete v dokumentoch nižšie. Pred podpisom zmluvy si ich prosím prečítajte.</p>
+          <h2 class="terms-docs__title" id="dokumenty-h">Documents to download</h2>
+          <p class="terms-docs__text desktop-only">The full terms are available in the documents below. Please read them before signing the contract.</p>
           <ul class="doc-list list-reset">
             <li class="doc-item">
               <span class="doc-item__icon"><img class="icon" src="../assets/icons/document.svg" alt=""></span>
               <span class="doc-item__text">
-                <span class="doc-item__name">Všeobecné obchodné podmienky</span>
-                <span class="doc-item__meta desktop-only">PDF · [veľkosť] · [dátum účinnosti]</span>
+                <span class="doc-item__name">General Terms and Conditions</span>
+                <span class="doc-item__meta">DOCX · 28 kB · valid from 2024</span>
               </span>
-              <button class="icon-btn icon-btn--text desktop-only is-disabled" type="button" aria-label="Zobraziť – Všeobecné obchodné podmienky (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/view.svg" alt=""></button>
-              <button class="icon-btn icon-btn--text is-disabled" type="button" aria-label="Stiahnuť – Všeobecné obchodné podmienky (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/download.svg" alt=""></button>
-              <button class="icon-btn icon-btn--text desktop-only is-disabled" type="button" aria-label="Vytlačiť – Všeobecné obchodné podmienky (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/print.svg" alt=""></button>
+              <a class="icon-btn icon-btn--text" href="../assets/documents/vseobecne-obchodne-podmienky-2024.docx" download aria-label="Download – General Terms and Conditions (DOCX)"><img class="icon" src="../assets/icons/download.svg" alt=""></a>
             </li>
             <li class="doc-item">
               <span class="doc-item__icon"><img class="icon" src="../assets/icons/document.svg" alt=""></span>
               <span class="doc-item__text">
-                <span class="doc-item__name"><span class="desktop-only">Podmienky ochrany osobných údajov</span><span class="mobile-only">Ochrana osobných údajov</span></span>
-                <span class="doc-item__meta desktop-only">PDF · [veľkosť]</span>
+                <span class="doc-item__name"><span class="desktop-only">Privacy policy</span><span class="mobile-only">Privacy policy</span></span>
+                <span class="doc-item__meta desktop-only">PDF · [file size]</span>
               </span>
-              <button class="icon-btn icon-btn--text desktop-only is-disabled" type="button" aria-label="Zobraziť – Podmienky ochrany osobných údajov (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/view.svg" alt=""></button>
-              <button class="icon-btn icon-btn--text is-disabled" type="button" aria-label="Stiahnuť – Podmienky ochrany osobných údajov (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/download.svg" alt=""></button>
-              <button class="icon-btn icon-btn--text desktop-only is-disabled" type="button" aria-label="Vytlačiť – Podmienky ochrany osobných údajov (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/print.svg" alt=""></button>
+              <button class="icon-btn icon-btn--text desktop-only is-disabled" type="button" aria-label="View – Privacy policy (document not yet available)"><img class="icon" src="../assets/icons/view.svg" alt=""></button>
+              <button class="icon-btn icon-btn--text is-disabled" type="button" aria-label="Download – Privacy policy (document not yet available)"><img class="icon" src="../assets/icons/download.svg" alt=""></button>
+              <button class="icon-btn icon-btn--text desktop-only is-disabled" type="button" aria-label="Print – Privacy policy (document not yet available)"><img class="icon" src="../assets/icons/print.svg" alt=""></button>
             </li>
-            <li class="doc-item desktop-only">
+            <li class="doc-item">
               <span class="doc-item__icon"><img class="icon" src="../assets/icons/document.svg" alt=""></span>
               <span class="doc-item__text">
-                <span class="doc-item__name">Vzor nájomnej zmluvy [ak bude zverejnený]</span>
-                <span class="doc-item__meta">PDF · [veľkosť]</span>
+                <span class="doc-item__name">Rental agreement template</span>
+                <span class="doc-item__meta">RTF · 72 kB</span>
               </span>
-              <button class="icon-btn icon-btn--text is-disabled" type="button" aria-label="Zobraziť – Vzor nájomnej zmluvy (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/view.svg" alt=""></button>
-              <button class="icon-btn icon-btn--text is-disabled" type="button" aria-label="Stiahnuť – Vzor nájomnej zmluvy (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/download.svg" alt=""></button>
-              <button class="icon-btn icon-btn--text is-disabled" type="button" aria-label="Vytlačiť – Vzor nájomnej zmluvy (dokument zatiaľ nie je k dispozícii)"><img class="icon" src="../assets/icons/print.svg" alt=""></button>
+              <a class="icon-btn icon-btn--text" href="../assets/documents/vzor-najomnej-zmluvy-2024.rtf" download aria-label="Download – Rental agreement template (RTF)"><img class="icon" src="../assets/icons/download.svg" alt=""></a>
+            </li>
+            <li class="doc-item">
+              <span class="doc-item__icon"><img class="icon" src="../assets/icons/document.svg" alt=""></span>
+              <span class="doc-item__text">
+                <span class="doc-item__name">Handover report template</span>
+                <span class="doc-item__meta">DOCX · 23 kB</span>
+              </span>
+              <a class="icon-btn icon-btn--text" href="../assets/documents/vzor-preberacieho-protokolu.docx" download aria-label="Download – Handover report template (DOCX)"><img class="icon" src="../assets/icons/download.svg" alt=""></a>
             </li>
           </ul>
         </section>
@@ -170,8 +176,8 @@
         <div class="alert desktop-only" role="note">
           <span class="alert__icon"><img class="icon" src="../assets/icons/info-blue.svg" alt=""></span>
           <div class="alert__body">
-            <p class="alert__title">Máte otázku k podmienkam?</p>
-            <p class="alert__text">Napíšte nám na bajkujvmeste@trnava.sk alebo nás navštívte v klientskom centre Mestského úradu v Trnave, Hlavná ulica 1.</p>
+            <p class="alert__title">Have a question about the terms?</p>
+            <p class="alert__text">Email us at bajkujvmeste@trnava.sk or visit the customer service centre at Trnava City Hall, Hlavná ulica 1.</p>
           </div>
         </div>
       </div>
@@ -183,40 +189,40 @@
     <div class="site-footer__cols">
       <div class="site-footer__brand">
         <a class="logo" href="../index.html">
-          <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+          <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
         </a>
-        <p class="site-footer__about">Komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov mesta Trnava a študentov trnavských stredných škôl.</p>
+        <p class="site-footer__about">A comfortable city bike for long-term rental by Trnava residents and students of Trnava secondary schools.</p>
       </div>
       <nav class="site-footer__col" aria-labelledby="pata-projekt">
-        <h2 class="site-footer__heading" id="pata-projekt">Projekt</h2>
+        <h2 class="site-footer__heading" id="pata-projekt">Project</h2>
         <ul class="site-footer__list">
-          <li><a href="../index.html#ako-to-funguje">Ako to funguje</a></li>
-          <li><a href="katalog.html">Bicykle</a></li>
-          <li><a href="../index.html#cennik">Cenník</a></li>
-          <li><a href="../index.html#caste-otazky">Časté otázky</a></li>
-          <li><a href="podmienky.html">Všeobecné obchodné podmienky</a></li>
+          <li><a href="../index.html#ako-to-funguje">How it works</a></li>
+          <li><a href="katalog.html">Bikes</a></li>
+          <li><a href="../index.html#cennik">Pricing</a></li>
+          <li><a href="../index.html#caste-otazky">FAQ</a></li>
+          <li><a href="podmienky.html">General Terms and Conditions</a></li>
         </ul>
       </nav>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Kontakt</h2>
+        <h2 class="site-footer__heading">Contact</h2>
         <address class="site-footer__list">
           <a href="mailto:bajkujvmeste@trnava.sk">bajkujvmeste@trnava.sk</a>
-          <span>Mesto Trnava</span>
+          <span>City of Trnava</span>
           <span>Hlavná ulica 1</span>
           <span>917 71 Trnava</span>
         </address>
       </div>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Sociálne siete</h2>
+        <h2 class="site-footer__heading">Social media</h2>
         <ul class="site-footer__list">
-          <li>[Facebook – odkaz doplniť]</li>
-          <li>[Instagram – odkaz doplniť]</li>
+          <li>[Facebook – link to be added]</li>
+          <li>[Instagram – link to be added]</li>
         </ul>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">Copyright © 2003 - 2026 Mesto Trnava. Všetky práva vyhradené.</p>
-      <p>Podmienky ochrany osobných údajov</p>
+      <p class="site-footer__copy">Copyright © 2003–2026 City of Trnava. All rights reserved.</p>
+      <p>Privacy policy</p>
     </div>
   </div>
 </footer>

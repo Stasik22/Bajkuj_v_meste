@@ -181,9 +181,10 @@
 
   /* Hodnota v zozname kľúč–hodnota podľa textu kľúča: kv(sekcia, "Začiatok", "12. 11. 2026") */
   function kv(root, key, value) {
+    var displayKey = window.BajkujI18n ? window.BajkujI18n.t(key) : key;
     root.querySelectorAll(".kv__row").forEach(function (row) {
       var keyEl = row.querySelector(".kv__key");
-      if (keyEl && keyEl.textContent.trim() === key) {
+      if (keyEl && keyEl.textContent.trim() === displayKey) {
         setText(row, ".kv__value", value);
       }
     });
@@ -203,6 +204,13 @@
 
   function paymentBadge(el, status) {
     badge(el, PAYMENT_STATUS[status]);
+  }
+
+  /* Fotka podľa typu bicykla (malé náhľady v účte, mapa, odomknutie) */
+  var BIKE_PHOTOS = { mestsky: "bike-city.jpg", juniorsky: "bike-junior-yellow.jpg", seniorsky: "bike-senior-red.jpg" };
+
+  function bikePhoto(type) {
+    return ROOT + "assets/photos/" + (BIKE_PHOTOS[type] || BIKE_PHOTOS.mestsky);
   }
 
   function icon(name) {
@@ -435,6 +443,7 @@
     rentalBadge: rentalBadge,
     paymentBadge: paymentBadge,
     icon: icon,
+    bikePhoto: bikePhoto,
     alert: alertBox,
     hideAlert: hideAlert,
     onValid: onValid,

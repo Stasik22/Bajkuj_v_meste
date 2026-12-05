@@ -111,7 +111,8 @@
 
   function showAccountLinks() {
     document.querySelectorAll('a[href$="prihlasenie.html"]').forEach(function (link) {
-      if (link.textContent.trim() !== "Prihlásiť sa") {
+      var loginLabel = window.BajkujI18n ? window.BajkujI18n.t("Prihlásiť sa") : "Prihlásiť sa";
+      if (link.textContent.trim() !== loginLabel) {
         return;
       }
       link.setAttribute("href", Api.page("prehlad.html"));
@@ -119,7 +120,7 @@
         return node.nodeType === Node.TEXT_NODE && node.textContent.trim();
       });
       if (label) {
-        label.textContent = "Môj účet";
+        label.textContent = window.BajkujI18n ? window.BajkujI18n.t("Môj účet") : "Môj účet";
       }
     });
   }

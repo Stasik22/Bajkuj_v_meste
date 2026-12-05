@@ -51,6 +51,7 @@
     Api.setText(confirm, ".bike-head__title", "Bajk č. " + bike.number);
     Api.badge(confirm.querySelector(".bike-head .badge"), rental.bike_locked ? ["Zamknutý", "neutral"] : ["Odomknutý", "success"]);
     Api.kv(confirm, "Typ", Api.TYPE_NAMES[bike.type]);
+    confirm.querySelector(".bike-hero img").src = Api.bikePhoto(bike.type);
     Api.kv(confirm, "Stanovište", bike.station_name || "Mimo stanovišťa");
     Api.kv(confirm, "Vzdialenosť", "—");
     Steps.show("confirm");

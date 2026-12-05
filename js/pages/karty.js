@@ -194,7 +194,8 @@
 
     var remove = event.target.closest("[data-card-delete]");
     if (remove) {
-      if (!window.confirm("Naozaj odstrániť kartu " + remove.getAttribute("data-label") + "?")) {
+      var confirmLabel = window.BajkujI18n ? window.BajkujI18n.t("Naozaj odstrániť kartu") : "Naozaj odstrániť kartu";
+      if (!window.confirm(confirmLabel + " " + remove.getAttribute("data-label") + "?")) {
         return;
       }
       cardAction(remove, function () {

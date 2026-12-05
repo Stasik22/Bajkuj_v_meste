@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prihlásenie – Bajkuj v meste</title>
-  <meta name="description" content="Prihláste sa do svojho účtu Bajkuj v meste.">
+  <title>Log in – Bajkuj v meste</title>
+  <meta name="description" content="Log in to your Bajkuj v meste account.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages/auth.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -19,59 +21,59 @@
 </head>
 <body data-auth="guest">
 <div class="auth">
-  <aside class="auth-brand" aria-label="Bajkuj v meste – môj účet">
+  <aside class="auth-brand" aria-label="Bajkuj v meste – my account">
   <a class="logo" href="../index.html">
-    <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+    <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
   </a>
   <div class="auth-brand__content">
-    <p class="auth-brand__overline">Môj účet</p>
-    <p class="auth-brand__title">Váš Žltý bajk na jednom mieste</p>
+    <p class="auth-brand__overline">My account</p>
+    <p class="auth-brand__title">Your Yellow Bike in one place</p>
     <ul class="auth-brand__list list-reset">
-      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Stav vašej žiadosti o bajk</li>
-      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Prenájom, platby a QR platobné údaje</li>
-      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Zmluva, odovzdávací protokol a VOP na stiahnutie</li>
-      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Upozornenia na splatnosť a novinky</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Your bike application status</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Rental, payments and QR payment details</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Contract, handover report and terms available for download</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Payment reminders and news</li>
     </ul>
     <div class="auth-brand__art"><img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt=""></div>
   </div>
-  <p class="auth-brand__help">Potrebujete pomoc? bajkujvmeste@trnava.sk</p>
+  <p class="auth-brand__help">Need help? bajkujvmeste@trnava.sk</p>
 </aside>
   <main class="auth__main" id="obsah">
     <div class="auth-topbar">
   <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-  <a class="icon-btn icon-btn--text" href="../index.html" aria-label="Zavrieť a späť na web"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+  <a class="icon-btn icon-btn--text" href="../index.html" aria-label="Close and return to website"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
 </div>
 <div class="auth-back">
-  <a class="btn btn--s btn--text" href="../index.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Späť na web</a>
+  <a class="btn btn--s btn--text" href="../index.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Back to website</a>
 </div>
     <div class="auth__body">
       <form class="auth-card form" data-validate novalidate aria-labelledby="prihlasenie-nadpis">
         <div class="auth-card__head">
-          <h1 class="auth-card__title" id="prihlasenie-nadpis">Prihlásenie</h1>
-          <p class="auth-card__lead">Prihláste sa do svojho účtu Bajkuj v meste.</p>
+          <h1 class="auth-card__title" id="prihlasenie-nadpis">Log in</h1>
+          <p class="auth-card__lead">Log in to your Bajkuj v meste account.</p>
         </div>
 
         <!-- Chyba prihlásenia – zobrazí ju server pri nesprávnom e-maile alebo hesle -->
         <div class="alert alert--danger" role="alert" tabindex="-1" data-api-alert hidden>
           <span class="alert__icon"><img class="icon" src="../assets/icons/error-red.svg" alt=""></span>
           <div class="alert__body">
-            <p class="alert__title">Prihlásenie sa nepodarilo</p>
-            <p class="alert__text">Nesprávny e-mail alebo heslo. Skúste to znova alebo si obnovte heslo.</p>
+            <p class="alert__title">Login failed</p>
+            <p class="alert__text">Incorrect email or password. Try again or reset your password.</p>
           </div>
         </div>
 
         <div class="field">
-          <label class="field__label" for="l-email">E-mail <span class="field__req" aria-hidden="true">*</span></label>
+          <label class="field__label" for="l-email">Email <span class="field__req" aria-hidden="true">*</span></label>
           <div class="field__control">
             <span class="field__icon"><img class="icon" src="../assets/icons/email-gray-light.svg" alt=""></span>
-            <input class="input" id="l-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="vas@email.sk" required aria-describedby="l-email-error">
+            <input class="input" id="l-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="your@email.com" required aria-describedby="l-email-error">
           </div>
           <p class="field__error" id="l-email-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="field">
-          <label class="field__label" for="l-heslo">Heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <label class="field__label" for="l-heslo">Password <span class="field__req" aria-hidden="true">*</span></label>
           <div class="field__control">
             <span class="field__icon"><img class="icon" src="../assets/icons/lock-gray-light.svg" alt=""></span>
             <input class="input" id="l-heslo" name="heslo" type="password" autocomplete="current-password" required aria-describedby="l-heslo-error">
@@ -82,17 +84,17 @@
         <div class="auth-card__row">
           <label class="check">
             <span class="check__box"><input class="check__input" name="zapamatat" type="checkbox"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span>
-            <span class="check__text"><span class="desktop-only">Zapamätať si ma</span><span class="mobile-only">Zapamätať</span></span>
+            <span class="check__text"><span class="desktop-only">Remember me</span><span class="mobile-only">Remember</span></span>
           </label>
-          <a class="link" href="zabudnute-heslo.html">Zabudli ste heslo?</a>
+          <a class="link" href="zabudnute-heslo.html">Forgot your password?</a>
         </div>
 
-        <button class="btn btn--block" type="submit">Prihlásiť sa<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+        <button class="btn btn--block" type="submit">Log in<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
 
-        <p class="auth-card__or"><span>alebo</span></p>
+        <p class="auth-card__or"><span>or</span></p>
 
-        <p class="auth-card__switch desktop-only">Nemáte účet? <a class="link" href="registracia.html">Vytvoriť účet<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a></p>
-        <a class="btn btn--block btn--outline mobile-only" href="registracia.html">Vytvoriť účet</a>
+        <p class="auth-card__switch desktop-only">Don't have an account? <a class="link" href="registracia.html">Create account<img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a></p>
+        <a class="btn btn--block btn--outline mobile-only" href="registracia.html">Create account</a>
       </form>
     </div>
   </main>

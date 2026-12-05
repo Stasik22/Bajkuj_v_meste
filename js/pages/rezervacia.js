@@ -64,6 +64,7 @@
     var name = user ? user.first_name + " " + user.last_name : "";
 
     Api.setText(summaryForm, ".bike-summary__title", Api.TYPE_NAMES[c.type]);
+    summaryForm.querySelector(".photo-slot").src = Api.bikePhoto(c.type);
     Api.setText(summaryForm, ".bike-summary .badge", option.querySelector(".option__note").textContent.split("·")[0].trim());
     Api.kv(summaryForm, "Začiatok", Api.date(c.start));
     Api.kv(summaryForm, "Koniec", Api.date(c.end));
@@ -73,11 +74,11 @@
     terms.forEach(function (term) {
       var value = term.nextElementSibling;
       var label = term.textContent.trim();
-      if (label === "Nájomca" && user) {
+      if (label === (window.BajkujI18n ? window.BajkujI18n.t("Nájomca") : "Nájomca") && user) {
         value.textContent = name + (user.street ? ", " + user.street + ", " + (user.postal_code || "") + " " + user.city : "");
-      } else if (label === "Predmet nájmu") {
+      } else if (label === (window.BajkujI18n ? window.BajkujI18n.t("Predmet nájmu") : "Predmet nájmu")) {
         value.textContent = Api.TYPE_NAMES[c.type] + " so zámkom, č. [pridelí sa pri prevzatí]";
-      } else if (label === "Doba nájmu") {
+      } else if (label === (window.BajkujI18n ? window.BajkujI18n.t("Doba nájmu") : "Doba nájmu")) {
         value.textContent = DAYS + " dní, od " + Api.date(c.start) + " do " + Api.date(c.end);
       }
     });

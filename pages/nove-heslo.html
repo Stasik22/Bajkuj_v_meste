@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- token z adresy sa nesmie poslať iným stránkam ani obrázkom -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New password – Bajkuj v meste</title>
+  <meta name="description" content="Set a new password for your Bajkuj v meste account.">
+  <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/state.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/pages/nove-heslo.js" defer></script>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-brand" aria-label="Bajkuj v meste – my account">
+  <a class="logo" href="../index.html">
+    <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
+  </a>
+  <div class="auth-brand__content">
+    <p class="auth-brand__overline">My account</p>
+    <p class="auth-brand__title">Your Yellow Bike in one place</p>
+    <ul class="auth-brand__list list-reset">
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Your bike application status</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Rental, payments and QR payment details</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Contract, handover report and terms available for download</li>
+      <li><span class="auth-brand__check"><img class="icon" src="../assets/icons/check.svg" alt=""></span>Payment reminders and news</li>
+    </ul>
+    <div class="auth-brand__art"><img src="../assets/illustrations/illustration-bike.svg" width="320" height="200" alt=""></div>
+  </div>
+  <p class="auth-brand__help">Need help? bajkujvmeste@trnava.sk</p>
+</aside>
+  <main class="auth__main" id="obsah">
+    <div class="auth-topbar">
+  <a class="logo" href="../index.html">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
+</a>
+  <a class="icon-btn icon-btn--text" href="../index.html" aria-label="Close and return to website"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+</div>
+<div class="auth-back">
+  <a class="btn btn--s btn--text" href="../index.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Back to website</a>
+</div>
+    <div class="auth__body">
+      <!-- Formulár: token z odkazu v e-maile si pamätá js/pages/nove-heslo.js -->
+      <form class="auth-card form" data-validate novalidate aria-labelledby="nove-heslo-nadpis" data-view="form">
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" id="nove-heslo-nadpis">New password</h1>
+          <p class="auth-card__lead">Choose a new password for your Bajkuj v meste account.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="n-heslo">New password <span class="field__req" aria-hidden="true">*</span></label>
+          <div class="field__control">
+            <span class="field__icon"><img class="icon" src="../assets/icons/lock-gray-light.svg" alt=""></span>
+            <input class="input" id="n-heslo" name="heslo" type="password" autocomplete="new-password" minlength="8" required data-rule="password" aria-describedby="n-heslo-hint n-heslo-error">
+          </div>
+          <p class="field__hint" id="n-heslo-hint">At least 8 characters, including a number.</p>
+          <p class="field__error" id="n-heslo-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="n-heslo2">Repeat password <span class="field__req" aria-hidden="true">*</span></label>
+          <div class="field__control">
+            <span class="field__icon"><img class="icon" src="../assets/icons/lock-gray-light.svg" alt=""></span>
+            <input class="input" id="n-heslo2" name="heslo2" type="password" autocomplete="new-password" placeholder="Zopakujte heslo" required data-match="#n-heslo" aria-describedby="n-heslo2-error">
+          </div>
+          <p class="field__error" id="n-heslo2-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
+        </div>
+
+        <button class="btn btn--block" type="submit">Save new password<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+      </form>
+
+      <!-- Heslo je zmenené (server používateľa rovno prihlási) -->
+      <div class="auth-card" data-view="success" hidden>
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" tabindex="-1">Password changed</h1>
+          <p class="auth-card__lead">Your new password is active immediately. You are now logged in and have been logged out of other devices.</p>
+        </div>
+        <a class="btn btn--block" href="prehlad.html">Go to account<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+      </div>
+
+      <!-- Neplatný, vypršaný alebo už použitý odkaz -->
+      <div class="auth-card" data-view="invalid" hidden>
+        <div class="auth-card__head">
+          <h1 class="auth-card__title" tabindex="-1">The link has expired</h1>
+          <p class="auth-card__lead" data-view-text>The password reset link is invalid or has already been used. Request a new one.</p>
+        </div>
+        <a class="btn btn--block" href="zabudnute-heslo.html">Request a new link</a>
+        <a class="btn btn--block btn--outline" href="prihlasenie.html">Back to login</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

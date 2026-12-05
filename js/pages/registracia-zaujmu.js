@@ -61,11 +61,13 @@
       done.querySelector(".state-card__text").textContent =
         "Vašu registráciu sme prijali a uložili. Keď bude bajk pripravený, pošleme vám inštrukcie na " +
         f.email.value.trim() + ".";
-      var values = {
-        "Číslo žiadosti": result.code,
-        "Typ bicykla": Api.TYPE_NAMES[f.typ.value],
-        "Dátum odoslania": Api.date(result.created_at)
+      var label = function (source) {
+        return window.BajkujI18n ? window.BajkujI18n.t(source) : source;
       };
+      var values = {};
+      values[label("Číslo žiadosti")] = result.code;
+      values[label("Typ bicykla")] = Api.TYPE_NAMES[f.typ.value];
+      values[label("Dátum odoslania")] = Api.date(result.created_at);
       done.querySelectorAll(".state-card__row").forEach(function (row) {
         var value = values[row.querySelector("dt").textContent.trim()];
         if (value) {

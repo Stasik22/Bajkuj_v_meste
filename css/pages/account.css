@@ -281,6 +281,12 @@
   clear: both;
 }
 
+/* Formulár zmeny hesla pod profilom */
+.pass-form {
+  max-width: 560px;
+  margin-top: 24px;
+}
+
 .profile-pass {
   align-self: flex-start;
 }
