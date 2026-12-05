@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Platba – Bajkuj v meste</title>
-  <meta name="description" content="Platba za prenájom Žltého bajku kartou alebo bankovým prevodom s QR kódom.">
+  <title>Payment – Bajkuj v meste</title>
+  <meta name="description" content="Pay for your Yellow Bike rental by card or bank transfer using a QR code.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/pages/account.css">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -22,18 +24,18 @@
 </head>
 <body data-auth="required">
 <div class="app app--flow">
-  <aside class="sidebar" aria-label="Môj účet">
+  <aside class="sidebar" aria-label="My account">
   <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-  <nav aria-label="Navigácia účtu">
+  <nav aria-label="Account navigation">
     <ul class="sidebar__menu">
-      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
-      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
-      <li><a class="menu-item is-active" href="platby.html"><img class="icon" src="../assets/icons/pay-euro.svg" alt="">Platby<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
-      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Overview</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">My rentals</a></li>
+      <li><a class="menu-item is-active" href="platby.html"><img class="icon" src="../assets/icons/pay-euro.svg" alt="">Payments<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Documents</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifications<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profile</a></li>
     </ul>
   </nav>
   <div class="sidebar__user">
@@ -42,45 +44,45 @@
       <span class="sidebar__user-name">Jana Nováková</span>
       <span class="sidebar__user-mail">jana.novakova@email.sk</span>
     </div>
-    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Log out"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
   </div>
 </aside>
   <div class="app__main">
     <header class="app-topbar">
-  <h1 class="app-topbar__title">Platba</h1>
-  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
-  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+  <h1 class="app-topbar__title">Payment</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifications"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="My profile">JN</a>
 </header>
     <div class="flow-header">
-  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Späť"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
-  <p class="flow-header__title" data-screen-title>Platba</p>
-  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Zavrieť a prejsť na prehľad"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Back"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
+  <p class="flow-header__title" data-screen-title>Payment</p>
+  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Close and go to overview"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
 </div>
     <main id="obsah" class="app__content flow" data-steps data-back="platby.html" data-start="overview">
 
       <!-- 1 · Prehľad platby -->
       <section class="flow-step" data-step="overview" aria-labelledby="pl-1-title">
-        <h2 class="flow-title" id="pl-1-title">Platba za prenájom</h2>
+        <h2 class="flow-title" id="pl-1-title">Rental payment</h2>
         <div class="pay-head">
-          <span class="badge badge--warning">Nezaplatené</span>
+          <span class="badge badge--warning">Unpaid</span>
           <div class="pay-head__item">
             <span class="pay-head__icon"><img class="icon" src="../assets/icons/bike-dark-yellow.svg" alt=""></span>
             <div>
-              <p class="pay-head__title">Mestský bicykel</p>
-              <p class="pay-head__sub">Prenájom [P-2026-0001]</p>
+              <p class="pay-head__title">City bike</p>
+              <p class="pay-head__sub">Rental [P-2026-0001]</p>
             </div>
           </div>
         </div>
         <dl class="kv kv--box">
-          <div class="kv__row"><dt class="kv__key">Obdobie</dt><dd class="kv__value">12. 11. 2026 – 11. 11. 2027</dd></div>
-          <div class="kv__row"><dt class="kv__key">Nájomné</dt><dd class="kv__value">30 € / 365 dní</dd></div>
-          <div class="kv__row"><dt class="kv__key">Splatnosť</dt><dd class="kv__value is-placeholder">[dátum splatnosti]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Period</dt><dd class="kv__value">12. 11. 2026 – 11. 11. 2027</dd></div>
+          <div class="kv__row"><dt class="kv__key">Rent</dt><dd class="kv__value">€30 / 365 days</dd></div>
+          <div class="kv__row"><dt class="kv__key">Due date</dt><dd class="kv__value is-placeholder">[Due date]</dd></div>
         </dl>
-        <div class="total-bar"><span class="total-bar__label">Spolu na úhradu</span><span class="total-bar__value">30 €</span></div>
+        <div class="total-bar"><span class="total-bar__label">Total due</span><span class="total-bar__value">30 €</span></div>
         <div class="flow-actions">
-          <button class="btn" type="button" data-go="method">Vybrať spôsob platby<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
-          <button class="btn btn--outline" type="button" data-go="cancel">Zrušiť rezerváciu</button>
-          <button class="btn btn--text" type="button" data-back-step>Späť</button>
+          <button class="btn" type="button" data-go="method">Choose payment method<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+          <button class="btn btn--outline" type="button" data-go="cancel">Cancel reservation</button>
+          <button class="btn btn--text" type="button" data-back-step>Back</button>
         </div>
       </section>
 
@@ -88,12 +90,12 @@
       <section class="flow-step" data-step="cancel" aria-labelledby="pl-cancel-title" hidden>
         <div class="result">
           <span class="result__icon result__icon--warning"><img class="icon" src="../assets/icons/warning-orange.svg" alt=""></span>
-          <h2 class="result__title" id="pl-cancel-title">Zrušiť rezerváciu?</h2>
-          <p class="result__text">Rezervovaný bajk uvoľníme pre ostatných záujemcov. Zrušenie sa nedá vrátiť späť.</p>
+          <h2 class="result__title" id="pl-cancel-title">Cancel reservation?</h2>
+          <p class="result__text">The reserved bike will be released for other applicants. This cancellation cannot be undone.</p>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button" data-action="cancel-rental">Áno, zrušiť rezerváciu</button>
-          <button class="btn btn--text" type="button" data-back-step>Nie, ponechať</button>
+          <button class="btn" type="button" data-action="cancel-rental">Yes, cancel the reservation</button>
+          <button class="btn btn--text" type="button" data-back-step>No, keep it</button>
         </div>
       </section>
 
@@ -101,38 +103,38 @@
       <section class="flow-step" data-step="cancelled" aria-labelledby="pl-cancelled-title" hidden>
         <div class="result">
           <span class="result__icon"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>
-          <h2 class="result__title" id="pl-cancelled-title">Rezervácia je zrušená</h2>
-          <p class="result__text" data-cancelled-text>Prenájom sme zrušili a rezervovaný bajk uvoľnili.</p>
+          <h2 class="result__title" id="pl-cancelled-title">Reservation cancelled</h2>
+          <p class="result__text" data-cancelled-text>We cancelled the rental and released the reserved bike.</p>
         </div>
         <div class="flow-actions">
-          <a class="btn" href="prenajmy.html">Moje prenájmy<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
-          <a class="btn btn--text" href="prehlad.html">Späť na prehľad</a>
+          <a class="btn" href="prenajmy.html">My rentals<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn btn--text" href="prehlad.html">Back to overview</a>
         </div>
       </section>
 
       <!-- 2 · Spôsob platby -->
       <section class="flow-step" data-step="method" aria-labelledby="pl-2-title" hidden>
         <form class="flow-step__form" data-validate novalidate data-next="success" data-async aria-labelledby="pl-2-title">
-          <h2 class="flow-title" id="pl-2-title">Spôsob platby</h2>
+          <h2 class="flow-title" id="pl-2-title">Payment method</h2>
           <fieldset class="option-group">
             <!-- Šablóna: js/pages/platba.js z nej spraví jednu možnosť pre každú uloženú kartu -->
             <label class="option" data-card-option>
               <span class="check__box"><input class="check__input" type="radio" name="sposob" value="karta" checked required></span>
-              <span class="option__text"><span class="option__name">Platobná karta</span><span class="option__note">Jednorazová platba kartou</span></span>
+              <span class="option__text"><span class="option__name">Payment card</span><span class="option__note">One-time card payment</span></span>
               <span class="option__icon"><img class="icon" src="../assets/icons/pay-card.svg" alt=""></span>
             </label>
-            <a class="link" href="karty.html" data-cards-link><span data-cards-link-text>Uložiť kartu</span><img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
+            <a class="link" href="karty.html" data-cards-link><span data-cards-link-text>Save card</span><img class="icon" src="../assets/icons/chevron-right-blue.svg" alt=""></a>
             <label class="option">
               <span class="check__box"><input class="check__input" type="radio" name="sposob" value="prevod" data-next="bank" required></span>
-              <span class="option__text"><span class="option__name">Bankový prevod</span><span class="option__note">QR kód alebo platobné údaje</span></span>
+              <span class="option__text"><span class="option__name">Bank transfer</span><span class="option__note">QR code or payment details</span></span>
               <span class="option__icon"><img class="icon" src="../assets/icons/qr-code.svg" alt=""></span>
             </label>
           </fieldset>
-          <div class="total-bar"><span class="total-bar__label">Spolu na úhradu</span><span class="total-bar__value">30 €</span></div>
-          <p class="secure-note"><img class="icon" src="../assets/icons/shield-gray.svg" alt="">Platbu kartou spracúva platobná brána [názov doplniť].</p>
+          <div class="total-bar"><span class="total-bar__label">Total due</span><span class="total-bar__value">30 €</span></div>
+          <p class="secure-note"><img class="icon" src="../assets/icons/shield-gray.svg" alt="">Card payments are processed by the [provider name to be added] payment gateway.</p>
           <div class="flow-actions">
-            <button class="btn" type="submit"><img class="icon" src="../assets/icons/lock.svg" alt="">Zaplatiť 30 €</button>
-            <button class="btn btn--text" type="button" data-back-step>Späť</button>
+            <button class="btn" type="submit"><img class="icon" src="../assets/icons/lock.svg" alt="">Pay €30</button>
+            <button class="btn btn--text" type="button" data-back-step>Back</button>
           </div>
         </form>
       </section>
@@ -140,26 +142,26 @@
       <!-- Bankový prevod s QR kódom -->
       <section class="flow-step" data-step="bank" aria-labelledby="pl-bank-title" hidden>
         <div class="flow-step__head">
-          <h2 class="flow-title" id="pl-bank-title">Bankový prevod</h2>
-          <p class="flow-lead">Naskenujte QR kód v aplikácii svojej banky alebo zadajte údaje ručne.</p>
+          <h2 class="flow-title" id="pl-bank-title">Bank transfer</h2>
+          <p class="flow-lead">Scan the QR code in your banking app or enter the details manually.</p>
         </div>
-        <div class="qr-box" role="img" aria-label="QR kód na platbu – zástupný obrázok"><img class="icon" src="../assets/icons/qr-code-gray.svg" alt="">[QR kód vygeneruje systém]</div>
+        <div class="qr-box" role="img" aria-label="Payment QR code – placeholder image"><img class="icon" src="../assets/icons/qr-code-gray.svg" alt="">[QR code will be generated by the system]</div>
         <dl class="kv kv--box">
-          <div class="kv__row"><dt class="kv__key">Príjemca</dt><dd class="kv__value is-placeholder">[názov účtu príjemcu]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Recipient</dt><dd class="kv__value is-placeholder">[Recipient account name]</dd></div>
           <div class="kv__row"><dt class="kv__key">IBAN</dt><dd class="kv__value is-placeholder">[IBAN]</dd></div>
-          <div class="kv__row"><dt class="kv__key">Variabilný symbol</dt><dd class="kv__value is-placeholder">[variabilný symbol]</dd></div>
-          <div class="kv__row"><dt class="kv__key">Suma</dt><dd class="kv__value">30,00 €</dd></div>
+          <div class="kv__row"><dt class="kv__key">Payment reference</dt><dd class="kv__value is-placeholder">[Payment reference]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Amount</dt><dd class="kv__value">30,00 €</dd></div>
         </dl>
         <div class="alert">
           <span class="alert__icon"><img class="icon" src="../assets/icons/info-blue.svg" alt=""></span>
           <div class="alert__body">
-            <p class="alert__title">Čo bude ďalej</p>
-            <p class="alert__text">Po pripísaní platby na účet sa stav zmení na „Zaplatené“. [Lehotu pripísania doplniť.]</p>
+            <p class="alert__title">What happens next</p>
+            <p class="alert__text">Once the payment is credited to the account, its status will change to “Paid”. [Add the crediting time frame.]</p>
           </div>
         </div>
         <div class="flow-actions">
-          <a class="btn" href="platby.html">Hotovo</a>
-          <button class="btn btn--outline" type="button" data-action="copy-bank">Kopírovať platobné údaje</button>
+          <a class="btn" href="platby.html">Done</a>
+          <button class="btn btn--outline" type="button" data-action="copy-bank">Copy payment details</button>
         </div>
       </section>
 
@@ -167,18 +169,18 @@
       <section class="flow-step" data-step="success" aria-labelledby="pl-ok-title" hidden>
         <div class="result">
           <span class="result__icon"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>
-          <h2 class="result__title" id="pl-ok-title">Platba prebehla úspešne</h2>
-          <p class="result__text">Prenájom je zaplatený.</p>
+          <h2 class="result__title" id="pl-ok-title">Payment was successful</h2>
+          <p class="result__text">The rental has been paid.</p>
         </div>
         <dl class="kv kv--box">
-          <div class="kv__row"><dt class="kv__key">Suma</dt><dd class="kv__value">30 €</dd></div>
-          <div class="kv__row"><dt class="kv__key">Spôsob platby</dt><dd class="kv__value">Visa •••• 4242</dd></div>
-          <div class="kv__row"><dt class="kv__key">Dátum</dt><dd class="kv__value">12. 11. 2026</dd></div>
-          <div class="kv__row"><dt class="kv__key">Číslo platby</dt><dd class="kv__value is-placeholder">[číslo platby]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Amount</dt><dd class="kv__value">30 €</dd></div>
+          <div class="kv__row"><dt class="kv__key">Payment method</dt><dd class="kv__value">Visa •••• 4242</dd></div>
+          <div class="kv__row"><dt class="kv__key">Date</dt><dd class="kv__value">12. 11. 2026</dd></div>
+          <div class="kv__row"><dt class="kv__key">Payment number</dt><dd class="kv__value is-placeholder">[Payment number]</dd></div>
         </dl>
         <div class="flow-actions">
-          <a class="btn" href="moj-prenajom.html">Zobraziť môj prenájom<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
-          <a class="btn btn--text" href="prehlad.html">Späť na prehľad</a>
+          <a class="btn" href="moj-prenajom.html">View my rental<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="btn btn--text" href="prehlad.html">Back to overview</a>
         </div>
       </section>
 
@@ -186,16 +188,16 @@
       <section class="flow-step" data-step="failed" aria-labelledby="pl-fail-title" hidden>
         <div class="result">
           <span class="result__icon result__icon--danger"><img class="icon" src="../assets/icons/error-red.svg" alt=""></span>
-          <h2 class="result__title" id="pl-fail-title">Platba neprebehla</h2>
-          <p class="result__text">Banka platbu zamietla a z karty nebola strhnutá žiadna suma. Skúste to znova alebo zvoľte iný spôsob platby.</p>
+          <h2 class="result__title" id="pl-fail-title">Payment failed</h2>
+          <p class="result__text">The bank declined the payment and no amount was charged. Try again or choose another payment method.</p>
         </div>
         <dl class="kv kv--box">
-          <div class="kv__row"><dt class="kv__key">Suma</dt><dd class="kv__value">30 €</dd></div>
-          <div class="kv__row"><dt class="kv__key">Spôsob platby</dt><dd class="kv__value">Visa •••• 4242</dd></div>
+          <div class="kv__row"><dt class="kv__key">Amount</dt><dd class="kv__value">30 €</dd></div>
+          <div class="kv__row"><dt class="kv__key">Payment method</dt><dd class="kv__value">Visa •••• 4242</dd></div>
         </dl>
         <div class="flow-actions">
-          <button class="btn" type="button" data-action="retry-pay"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
-          <button class="btn btn--outline" type="button" data-go="method">Zmeniť spôsob platby</button>
+          <button class="btn" type="button" data-action="retry-pay"><img class="icon" src="../assets/icons/refresh.svg" alt="">Try again</button>
+          <button class="btn btn--outline" type="button" data-go="method">Change payment method</button>
         </div>
       </section>
     </main>

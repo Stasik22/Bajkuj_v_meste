@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Môj profil – Môj účet – Bajkuj v meste</title>
-  <meta name="description" content="Osobné údaje, adresa pobytu a prihlasovanie do účtu Bajkuj v meste.">
+  <title>My profile – My account – Bajkuj v meste</title>
+  <meta name="description" content="Personal details, residential address and Bajkuj v meste account login.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/pages/account.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -20,18 +22,18 @@
 </head>
 <body data-auth="required">
 <div class="app">
-  <aside class="sidebar" aria-label="Môj účet">
+  <aside class="sidebar" aria-label="My account">
   <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-  <nav aria-label="Navigácia účtu">
+  <nav aria-label="Account navigation">
     <ul class="sidebar__menu">
-      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
-      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
-      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
-      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
-      <li><a class="menu-item is-active" href="profil.html"><img class="icon" src="../assets/icons/user.svg" alt="">Profil</a></li>
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Overview</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">My rentals</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Payments<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Documents</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifications<span class="count">2</span></a></li>
+      <li><a class="menu-item is-active" href="profil.html"><img class="icon" src="../assets/icons/user.svg" alt="">Profile</a></li>
     </ul>
   </nav>
   <div class="sidebar__user">
@@ -40,50 +42,50 @@
       <span class="sidebar__user-name">Jana Nováková</span>
       <span class="sidebar__user-mail">jana.novakova@email.sk</span>
     </div>
-    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Log out"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
   </div>
 </aside>
   <div class="app__main">
     <header class="app-topbar">
-  <h1 class="app-topbar__title">Profil</h1>
-  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
-  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+  <h1 class="app-topbar__title">Profile</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifications"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="My profile">JN</a>
 </header>
     <main id="obsah" class="app__content">
       <div class="page-head">
-        <h2 class="page-head__title">Môj profil</h2>
-        <p class="page-head__lead">Údaje, ktoré používame pri prenájme a v zmluve.</p>
+        <h2 class="page-head__title">My profile</h2>
+        <p class="page-head__lead">Details used for your rental and contract.</p>
       </div>
 
-      <form class="profile-form" data-validate novalidate aria-label="Môj profil">
+      <form class="profile-form" data-validate novalidate aria-label="My profile">
 
         <div class="profile-grid">
           <div class="card acc-card"><fieldset class="profile-fs">
-            <legend class="card__title">Osobné údaje</legend>
+            <legend class="card__title">Personal details</legend>
             <div class="field-pair">
               <div class="field">
-                <label class="field__label" for="p-meno">Meno <span class="field__req" aria-hidden="true">*</span></label>
+                <label class="field__label" for="p-meno">First name <span class="field__req" aria-hidden="true">*</span></label>
                 <input class="input" id="p-meno" value="Jana" name="firstName" autocomplete="given-name" maxlength="60" required aria-describedby="p-meno-error">
                 <p class="field__error" id="p-meno-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
               </div>
               <div class="field">
-                <label class="field__label" for="p-priezvisko">Priezvisko <span class="field__req" aria-hidden="true">*</span></label>
+                <label class="field__label" for="p-priezvisko">Last name <span class="field__req" aria-hidden="true">*</span></label>
                 <input class="input" id="p-priezvisko" value="Nováková" name="lastName" autocomplete="family-name" maxlength="60" required aria-describedby="p-priezvisko-error">
                 <p class="field__error" id="p-priezvisko-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
               </div>
             </div>
             <div class="field">
-              <label class="field__label" for="p-email">E-mail <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="p-email">Email <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="p-email" value="jana.novakova@email.sk" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="p-email-error">
               <p class="field__error" id="p-email-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
             <div class="field">
-              <label class="field__label" for="p-telefon">Telefón <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="p-telefon">Phone <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="p-telefon" value="+421 900 000 000" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-rule="phone" aria-describedby="p-telefon-error">
               <p class="field__error" id="p-telefon-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
             <div class="field">
-              <label class="field__label" for="p-datum">Dátum narodenia <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="p-datum">Date of birth <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="p-datum" value="12. 05. 1990" name="birthDate" autocomplete="bday" inputmode="numeric" placeholder="DD. MM. RRRR" required data-rule="date" aria-describedby="p-datum-error">
               <p class="field__error" id="p-datum-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
@@ -91,92 +93,92 @@
 
           <div class="profile-col">
             <div class="card acc-card"><fieldset class="profile-fs">
-              <legend class="card__title">Adresa pobytu v Trnave</legend>
+              <legend class="card__title">Residential address in Trnava</legend>
               <div class="field">
-                <label class="field__label" for="p-pobyt">Typ pobytu <span class="field__req" aria-hidden="true">*</span></label>
+                <label class="field__label" for="p-pobyt">Residence type <span class="field__req" aria-hidden="true">*</span></label>
                 <select class="select" id="p-pobyt" name="residence" required aria-describedby="p-pobyt-error">
-                  <option value="">Vyberte možnosť</option>
-                  <option value="trvaly" selected>Trvalý pobyt</option>
-                  <option value="prechodny">Prechodný pobyt</option>
+                  <option value="">Select an option</option>
+                  <option value="trvaly" selected>Permanent residence</option>
+                  <option value="prechodny">Temporary residence</option>
                 </select>
                 <p class="field__error" id="p-pobyt-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
               </div>
               <div class="field">
-                <label class="field__label" for="p-ulica">Ulica a číslo <span class="field__req" aria-hidden="true">*</span></label>
+                <label class="field__label" for="p-ulica">Street and number <span class="field__req" aria-hidden="true">*</span></label>
                 <input class="input" id="p-ulica" value="Hlavná 1" name="street" autocomplete="address-line1" maxlength="100" required aria-describedby="p-ulica-error">
                 <p class="field__error" id="p-ulica-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
               </div>
               <div class="field-pair">
                 <div class="field">
-                  <label class="field__label" for="p-psc">PSČ <span class="field__req" aria-hidden="true">*</span></label>
+                  <label class="field__label" for="p-psc">Postcode <span class="field__req" aria-hidden="true">*</span></label>
                   <input class="input" id="p-psc" value="917 01" name="postalCode" autocomplete="postal-code" inputmode="numeric" required data-rule="postal" aria-describedby="p-psc-error">
                   <p class="field__error" id="p-psc-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
                 </div>
                 <div class="field is-disabled">
-                  <label class="field__label" for="p-mesto">Mesto</label>
+                  <label class="field__label" for="p-mesto">City</label>
                   <input class="input" id="p-mesto" name="city" value="Trnava" autocomplete="address-level2" disabled>
                 </div>
               </div>
             </fieldset></div>
 
             <section class="card acc-card" aria-labelledby="profil-prihlasovanie">
-              <div class="card__head"><h3 class="card__title" id="profil-prihlasovanie">Prihlasovanie</h3></div>
+              <div class="card__head"><h3 class="card__title" id="profil-prihlasovanie">Sign-in details</h3></div>
               <dl class="kv">
-                <div class="kv__row"><dt class="kv__key">Prihlasovací e-mail</dt><dd class="kv__value">jana.novakova@email.sk</dd></div>
-                <div class="kv__row"><dt class="kv__key">Heslo</dt><dd class="kv__value"><span aria-hidden="true">••••••••••</span></dd></div>
+                <div class="kv__row"><dt class="kv__key">Login email</dt><dd class="kv__value">jana.novakova@email.sk</dd></div>
+                <div class="kv__row"><dt class="kv__key">Password</dt><dd class="kv__value"><span aria-hidden="true">••••••••••</span></dd></div>
               </dl>
-              <button class="btn btn--m btn--outline profile-pass" type="button"><img class="icon" src="../assets/icons/lock.svg" alt="">Zmeniť heslo</button>
+              <button class="btn btn--m btn--outline profile-pass" type="button"><img class="icon" src="../assets/icons/lock.svg" alt="">Change password</button>
             </section>
           </div>
         </div>
 
         <div class="profile-actions">
-          <button class="btn" type="submit">Uložiť zmeny</button>
-          <button class="btn btn--text" type="reset">Zrušiť</button>
+          <button class="btn" type="submit">Save changes</button>
+          <button class="btn btn--text" type="reset">Cancel</button>
         </div>
       </form>
 
       <!-- Zmena hesla – samostatný formulár, zobrazí ho tlačidlo „Zmeniť heslo" -->
       <form class="card card--pad acc-card pass-form" data-validate novalidate aria-labelledby="heslo-nadpis" data-password-form hidden>
-        <div class="card__head"><h3 class="card__title" id="heslo-nadpis" tabindex="-1">Zmena hesla</h3></div>
+        <div class="card__head"><h3 class="card__title" id="heslo-nadpis" tabindex="-1">Password change</h3></div>
         <div class="field">
-          <label class="field__label" for="p-heslo">Súčasné heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <label class="field__label" for="p-heslo">Current password <span class="field__req" aria-hidden="true">*</span></label>
           <input class="input" id="p-heslo" name="current" type="password" autocomplete="current-password" required aria-describedby="p-heslo-error">
           <p class="field__error" id="p-heslo-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="field">
-          <label class="field__label" for="p-heslo-nove">Nové heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <label class="field__label" for="p-heslo-nove">New password <span class="field__req" aria-hidden="true">*</span></label>
           <input class="input" id="p-heslo-nove" name="newPassword" type="password" autocomplete="new-password" minlength="8" data-rule="password" required aria-describedby="p-heslo-nove-hint p-heslo-nove-error">
-          <p class="field__hint" id="p-heslo-nove-hint">Aspoň 8 znakov vrátane čísla.</p>
+          <p class="field__hint" id="p-heslo-nove-hint">At least 8 characters, including a number.</p>
           <p class="field__error" id="p-heslo-nove-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="field">
-          <label class="field__label" for="p-heslo-nove2">Zopakovať nové heslo <span class="field__req" aria-hidden="true">*</span></label>
+          <label class="field__label" for="p-heslo-nove2">Repeat new password <span class="field__req" aria-hidden="true">*</span></label>
           <input class="input" id="p-heslo-nove2" name="newPassword2" type="password" autocomplete="new-password" data-match="#p-heslo-nove" required aria-describedby="p-heslo-nove2-error">
           <p class="field__error" id="p-heslo-nove2-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
         </div>
         <div class="profile-actions">
-          <button class="btn" type="submit">Zmeniť heslo</button>
-          <button class="btn btn--text" type="button" data-password-cancel>Zrušiť</button>
+          <button class="btn" type="submit">Change password</button>
+          <button class="btn btn--text" type="button" data-password-cancel>Cancel</button>
         </div>
       </form>
     </main>
   </div>
 </div>
-<nav class="bottom-nav" aria-label="Navigácia účtu (mobil)">
+<nav class="bottom-nav" aria-label="Account navigation (mobile)">
   <ul class="bottom-nav__list">
-    <li><a class="bottom-nav__item" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Prehľad</a></li>
-    <li><a class="bottom-nav__item" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Prenájmy</a></li>
-    <li><a class="bottom-nav__item" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Platby</a></li>
-    <li><a class="bottom-nav__item" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Dokumenty</a></li>
-    <li><button class="bottom-nav__item is-active" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>Viac</button></li>
+    <li><a class="bottom-nav__item" href="prehlad.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/dashboard.svg" alt=""></span>Overview</a></li>
+    <li><a class="bottom-nav__item" href="prenajmy.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/bike.svg" alt=""></span>Rentals</a></li>
+    <li><a class="bottom-nav__item" href="platby.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/pay-euro.svg" alt=""></span>Payments</a></li>
+    <li><a class="bottom-nav__item" href="dokumenty.html"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/document.svg" alt=""></span>Documents</a></li>
+    <li><button class="bottom-nav__item is-active" type="button" data-target="viac-menu"><span class="bottom-nav__indicator"><img class="icon" src="../assets/icons/menu.svg" alt=""></span>More</button></li>
   </ul>
 </nav>
 <div class="more-sheet" id="viac-menu" hidden>
   <ul class="more-sheet__list">
-    <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
-    <li><a class="menu-item is-active" href="profil.html"><img class="icon" src="../assets/icons/user.svg" alt="">Profil</a></li>
-    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Odhlásiť sa</a></li>
+    <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifications<span class="count">2</span></a></li>
+    <li><a class="menu-item is-active" href="profil.html"><img class="icon" src="../assets/icons/user.svg" alt="">Profile</a></li>
+    <li><a class="menu-item" href="prihlasenie.html"><img class="icon" src="../assets/icons/logout-gray.svg" alt="">Log out</a></li>
   </ul>
 </div>
 </body>

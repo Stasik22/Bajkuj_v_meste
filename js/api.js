@@ -181,9 +181,10 @@
 
   /* Hodnota v zozname kľúč–hodnota podľa textu kľúča: kv(sekcia, "Začiatok", "12. 11. 2026") */
   function kv(root, key, value) {
+    var displayKey = window.BajkujI18n ? window.BajkujI18n.t(key) : key;
     root.querySelectorAll(".kv__row").forEach(function (row) {
       var keyEl = row.querySelector(".kv__key");
-      if (keyEl && keyEl.textContent.trim() === key) {
+      if (keyEl && keyEl.textContent.trim() === displayKey) {
         setText(row, ".kv__value", value);
       }
     });

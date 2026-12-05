@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zamknúť bajk – Bajkuj v meste</title>
-  <meta name="description" content="Zamknutie Žltého bajku po skončení jazdy a kontrola parkovania.">
+  <title>Lock bike – Bajkuj v meste</title>
+  <meta name="description" content="Lock your Yellow Bike after the ride and check the parking position.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -21,18 +23,18 @@
 </head>
 <body data-auth="required">
 <div class="app app--flow">
-  <aside class="sidebar" aria-label="Môj účet">
+  <aside class="sidebar" aria-label="My account">
   <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-  <nav aria-label="Navigácia účtu">
+  <nav aria-label="Account navigation">
     <ul class="sidebar__menu">
-      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
-      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">Moje prenájmy</a></li>
-      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
-      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Overview</a></li>
+      <li><a class="menu-item" href="prenajmy.html"><img class="icon" src="../assets/icons/bike-gray.svg" alt="">My rentals</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Payments<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Documents</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifications<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profile</a></li>
     </ul>
   </nav>
   <div class="sidebar__user">
@@ -41,19 +43,19 @@
       <span class="sidebar__user-name">Jana Nováková</span>
       <span class="sidebar__user-mail">jana.novakova@email.sk</span>
     </div>
-    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Log out"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
   </div>
 </aside>
   <div class="app__main">
     <header class="app-topbar">
-  <h1 class="app-topbar__title">Zamknúť bajk</h1>
-  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
-  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+  <h1 class="app-topbar__title">Lock bike</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifications"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="My profile">JN</a>
 </header>
     <div class="flow-header">
-  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Späť"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
-  <p class="flow-header__title" data-screen-title>Zamknúť bajk</p>
-  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Zavrieť a prejsť na prehľad"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Back"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
+  <p class="flow-header__title" data-screen-title>Lock bike</p>
+  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Close and go to overview"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
 </div>
     <main id="obsah" class="app__content flow" data-steps data-back="moj-prenajom.html" data-start="confirm">
 
@@ -61,27 +63,27 @@
       <section class="flow-step" data-step="confirm" aria-labelledby="zam-title">
         <form class="flow-step__form" data-validate novalidate data-next="success" data-async aria-labelledby="zam-title">
           <div class="flow-step__head">
-            <h2 class="flow-title" id="zam-title">Zamknutie bajku č. 0009</h2>
-            <p class="flow-lead">Pred zamknutím skontrolujte, že je bajk správne zaparkovaný.</p>
+            <h2 class="flow-title" id="zam-title">Locking bike No. 0009</h2>
+            <p class="flow-lead">Before locking, make sure the bike is parked correctly.</p>
           </div>
           <fieldset class="checks-box">
-            <label class="check"><span class="check__box"><input class="check__input" id="zam-stojan" name="stojan" type="checkbox" required aria-describedby="zam-stojan-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Bajk stojí v stojane alebo na povolenom mieste.</span></label>
+            <label class="check"><span class="check__box"><input class="check__input" id="zam-stojan" name="stojan" type="checkbox" required aria-describedby="zam-stojan-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">The bike is in a rack or an authorised parking area.</span></label>
             <p class="field__error" id="zam-stojan-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
-            <label class="check"><span class="check__box"><input class="check__input" id="zam-chodnik" name="chodnik" type="checkbox" required aria-describedby="zam-chodnik-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Neprekáža chodcom ani autám.</span></label>
+            <label class="check"><span class="check__box"><input class="check__input" id="zam-chodnik" name="chodnik" type="checkbox" required aria-describedby="zam-chodnik-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">It does not obstruct pedestrians or cars.</span></label>
             <p class="field__error" id="zam-chodnik-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
-            <label class="check"><span class="check__box"><input class="check__input" id="zam-strmen" name="strmen" type="checkbox" required aria-describedby="zam-strmen-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">Strmeň zámku je zatlačený až na doraz.</span></label>
+            <label class="check"><span class="check__box"><input class="check__input" id="zam-strmen" name="strmen" type="checkbox" required aria-describedby="zam-strmen-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span><span class="check__text">The lock shackle is fully pushed in.</span></label>
             <p class="field__error" id="zam-strmen-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
           </fieldset>
           <div class="gps">
             <span class="gps__icon"><img class="icon" src="../assets/icons/location-pin.svg" alt=""></span>
             <div>
-              <p class="gps__label">Aktuálna poloha</p>
-              <p class="gps__value">[adresa podľa GPS]</p>
+              <p class="gps__label">Current location</p>
+              <p class="gps__value">[Address based on GPS]</p>
             </div>
           </div>
           <div class="flow-actions">
-            <button class="btn btn--dark" type="submit"><img class="icon" src="../assets/icons/lock-white.svg" alt="">Zamknúť bajk</button>
-            <button class="btn btn--text" type="button" data-back-step>Späť</button>
+            <button class="btn btn--dark" type="submit"><img class="icon" src="../assets/icons/lock-white.svg" alt="">Lock bike</button>
+            <button class="btn btn--text" type="button" data-back-step>Back</button>
           </div>
         </form>
       </section>
@@ -90,17 +92,17 @@
       <section class="flow-step" data-step="success" aria-labelledby="zam-success-title" hidden>
         <div class="result">
           <span class="result__icon"><img class="icon" src="../assets/icons/lock-green.svg" alt=""></span>
-          <h2 class="result__title" id="zam-success-title">Bajk je zamknutý</h2>
-          <p class="result__text">Ďakujeme, že parkujete ohľaduplne.</p>
+          <h2 class="result__title" id="zam-success-title">The bike is locked</h2>
+          <p class="result__text">Thank you for parking considerately.</p>
         </div>
         <dl class="kv kv--box">
-          <div class="kv__row"><dt class="kv__key">Zamknuté</dt><dd class="kv__value">12. 11. 2026, 08:57</dd></div>
-          <div class="kv__row"><dt class="kv__key">Miesto</dt><dd class="kv__value is-placeholder">[adresa]</dd></div>
-          <div class="kv__row"><dt class="kv__key">Trvanie jazdy</dt><dd class="kv__value is-placeholder">[trvanie]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Locked</dt><dd class="kv__value">12. 11. 2026, 08:57</dd></div>
+          <div class="kv__row"><dt class="kv__key">Place</dt><dd class="kv__value is-placeholder">[Address]</dd></div>
+          <div class="kv__row"><dt class="kv__key">Ride duration</dt><dd class="kv__value is-placeholder">[Duration]</dd></div>
         </dl>
         <div class="flow-actions">
-          <a class="btn" href="moj-prenajom.html">Hotovo</a>
-          <a class="btn btn--text" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Nahlásiť problém</a>
+          <a class="btn" href="moj-prenajom.html">Done</a>
+          <a class="btn btn--text" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Report a problem</a>
         </div>
       </section>
 
@@ -108,19 +110,19 @@
       <section class="flow-step" data-step="failed" aria-labelledby="zam-failed-title" hidden>
         <div class="result">
           <span class="result__icon result__icon--danger"><img class="icon" src="../assets/icons/lock-red.svg" alt=""></span>
-          <h2 class="result__title" id="zam-failed-title">Zamknutie zlyhalo</h2>
-          <p class="result__text">Zámok sa nepodarilo zavrieť. Skontrolujte, či je strmeň zatlačený na doraz a či v kolese nič neprekáža.</p>
+          <h2 class="result__title" id="zam-failed-title">Locking failed</h2>
+          <p class="result__text">The lock could not be closed. Check that the shackle is fully inserted and that nothing is obstructing the wheel.</p>
         </div>
         <div class="alert alert--warning">
           <span class="alert__icon"><img class="icon" src="../assets/icons/warning-orange.svg" alt=""></span>
           <div class="alert__body">
-            <p class="alert__title">Bajk zatiaľ nie je zamknutý</p>
-            <p class="alert__text">Kým sa zamknutie nepodarí, zostáva bajk vo vašej zodpovednosti.</p>
+            <p class="alert__title">The bike is not locked yet</p>
+            <p class="alert__text">You remain responsible for the bike until it is successfully locked.</p>
           </div>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button" data-action="lock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
-          <a class="btn btn--outline" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Nahlásiť problém</a>
+          <button class="btn" type="button" data-action="lock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Try again</button>
+          <a class="btn btn--outline" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Report a problem</a>
         </div>
       </section>
 
@@ -128,12 +130,12 @@
       <section class="flow-step" data-step="connection" aria-labelledby="zam-connection-title" hidden>
         <div class="result">
           <span class="result__icon result__icon--warning"><img class="icon" src="../assets/icons/no-signal-orange.svg" alt=""></span>
-          <h2 class="result__title" id="zam-connection-title">Slabé pripojenie</h2>
-          <p class="result__text">Nepodarilo sa spojiť so zámkom. Skontrolujte internet a Bluetooth v telefóne a skúste to znova.</p>
+          <h2 class="result__title" id="zam-connection-title">Poor connection</h2>
+          <p class="result__text">Could not connect to the lock. Check your phone's internet and Bluetooth connections and try again.</p>
         </div>
         <div class="flow-actions">
-          <button class="btn" type="button" data-action="lock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Skúsiť znova</button>
-          <a class="btn btn--text" href="moj-prenajom.html">Zavrieť</a>
+          <button class="btn" type="button" data-action="lock"><img class="icon" src="../assets/icons/refresh.svg" alt="">Try again</button>
+          <a class="btn btn--text" href="moj-prenajom.html">Close</a>
         </div>
       </section>
     </main>

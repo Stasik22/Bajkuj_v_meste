@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Registrácia záujmu o Žltý bajk – Bajkuj v meste</title>
-  <meta name="description" content="Zaregistrujte záujem o prenájom Žltého bajku v Trnave. Zmluvu podpíšete priamo na mieste.">
+  <title>Register your interest in a Yellow Bike – Bajkuj v meste</title>
+  <meta name="description" content="Register your interest in renting a Yellow Bike in Trnava. You will sign the contract in person.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages/registration.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -21,36 +23,36 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-    <nav class="site-nav" aria-label="Hlavná navigácia">
+    <nav class="site-nav" aria-label="Main navigation">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="../index.html#ako-to-funguje">Ako to funguje</a></li>
-        <li><a class="site-nav__link" href="katalog.html">Bicykle</a></li>
-        <li><a class="site-nav__link" href="../index.html#cennik">Cenník</a></li>
-        <li><a class="site-nav__link" href="../index.html#caste-otazky">Časté otázky</a></li>
-        <li><a class="site-nav__link" href="../index.html#kontakt">Kontakt</a></li>
+        <li><a class="site-nav__link" href="../index.html#ako-to-funguje">How it works</a></li>
+        <li><a class="site-nav__link" href="katalog.html">Bikes</a></li>
+        <li><a class="site-nav__link" href="../index.html#cennik">Pricing</a></li>
+        <li><a class="site-nav__link" href="../index.html#caste-otazky">FAQ</a></li>
+        <li><a class="site-nav__link" href="../index.html#kontakt">Contact</a></li>
       </ul>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
+      <a class="btn btn--m btn--text" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Log in</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Register your interest</a>
     </div>
-    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Otvoriť menu">
+    <button class="icon-btn site-header__menu-btn" type="button" data-target="mobilne-menu" aria-label="Open menu">
       <img class="icon" src="../assets/icons/menu.svg" alt="">
     </button>
   </div>
-  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobilná navigácia" hidden>
+  <nav class="mobile-menu" id="mobilne-menu" aria-label="Mobile navigation" hidden>
     <ul class="mobile-menu__list">
-      <li><a class="mobile-menu__link" href="../index.html#ako-to-funguje">Ako to funguje</a></li>
-      <li><a class="mobile-menu__link" href="katalog.html">Bicykle</a></li>
-      <li><a class="mobile-menu__link" href="../index.html#cennik">Cenník</a></li>
-      <li><a class="mobile-menu__link" href="../index.html#caste-otazky">Časté otázky</a></li>
-      <li><a class="mobile-menu__link" href="../index.html#kontakt">Kontakt</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#ako-to-funguje">How it works</a></li>
+      <li><a class="mobile-menu__link" href="katalog.html">Bikes</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#cennik">Pricing</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#caste-otazky">FAQ</a></li>
+      <li><a class="mobile-menu__link" href="../index.html#kontakt">Contact</a></li>
     </ul>
     <div class="mobile-menu__actions">
-      <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Prihlásiť sa</a>
-      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Registrovať záujem</a>
+      <a class="btn btn--m btn--outline" href="prihlasenie.html"><img class="icon" src="../assets/icons/user.svg" alt="">Log in</a>
+      <a class="btn btn--m" href="registracia-zaujmu.html" data-register-cta>Register your interest</a>
     </div>
   </nav>
 </header>
@@ -61,71 +63,71 @@
     <div class="reg-intro">
       <nav class="desktop-only" aria-label="Omrvinky">
         <ol class="breadcrumbs__list">
-          <li><a href="../index.html">Domov</a><img class="icon" src="../assets/icons/chevron-right-gray-light.svg" alt=""></li>
-          <li><span class="is-active">Registrácia záujmu</span></li>
+          <li><a href="../index.html">Home</a><img class="icon" src="../assets/icons/chevron-right-gray-light.svg" alt=""></li>
+          <li><span class="is-active">Expression of interest</span></li>
         </ol>
       </nav>
       <div class="reg-intro__head">
-        <h1 class="reg-intro__title">Registrácia záujmu o Žltý bajk</h1>
-        <p class="reg-intro__lead desktop-only">Zaujal vás Žltý bajk? Zaregistrujte sa a počkajte na inštrukcie. Zmluvu podpíšete priamo na mieste.</p>
+        <h1 class="reg-intro__title">Register your interest in a Yellow Bike</h1>
+        <p class="reg-intro__lead desktop-only">Interested in a Yellow Bike? Register and wait for instructions. You will sign the contract in person.</p>
       </div>
-      <ol class="reg-steps list-reset" aria-label="Priebeh registrácie">
-        <li class="step step--done"><span class="step__num"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span><span class="step__text"><span class="step__kicker">Krok 1</span><span class="step__title">Typ bicykla</span></span></li>
+      <ol class="reg-steps list-reset" aria-label="Registration progress">
+        <li class="step step--done"><span class="step__num"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span><span class="step__text"><span class="step__kicker">Step 1</span><span class="step__title">Bike type</span></span></li>
         <li class="reg-steps__line reg-steps__line--done" aria-hidden="true"></li>
-        <li class="step step--current"><span class="step__num">2</span><span class="step__text"><span class="step__kicker">Krok 2</span><span class="step__title">Osobné údaje</span></span></li>
+        <li class="step step--current"><span class="step__num">2</span><span class="step__text"><span class="step__kicker">Step 2</span><span class="step__title">Personal details</span></span></li>
         <li class="reg-steps__line" aria-hidden="true"></li>
-        <li class="step"><span class="step__num">3</span><span class="step__text"><span class="step__kicker">Krok 3</span><span class="step__title">Kontrola a odoslanie</span></span></li>
+        <li class="step"><span class="step__num">3</span><span class="step__text"><span class="step__kicker">Step 3</span><span class="step__title">Review and submit</span></span></li>
       </ol>
       <div class="reg-progress">
-        <p class="reg-progress__text"><span class="reg-progress__step">Krok 2 z 3</span><span class="reg-progress__name">Osobné údaje</span></p>
-        <div class="reg-progress__bar" role="progressbar" aria-label="Priebeh registrácie" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-valuetext="Krok 2 z 3"><span class="reg-progress__fill"></span></div>
+        <p class="reg-progress__text"><span class="reg-progress__step">Step 2 of 3</span><span class="reg-progress__name">Personal details</span></p>
+        <div class="reg-progress__bar" role="progressbar" aria-label="Registration progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-valuetext="Krok 2 z 3"><span class="reg-progress__fill"></span></div>
       </div>
     </div>
 
     <div class="reg__layout">
-      <form class="reg-form" data-validate novalidate data-reg-form aria-label="Registrácia záujmu – osobné údaje">
+      <form class="reg-form" data-validate novalidate data-reg-form aria-label="Expression of interest – personal details">
 
         <fieldset class="reg-section">
           <legend class="reg-section__head">
-            <span class="reg-section__title">Kto bude nájomcom?</span>
-            <span class="reg-section__desc desktop-only">Študentov stredných škôl mladších ako 18 rokov zastupuje zákonný zástupca.</span>
+            <span class="reg-section__title">Who will be the renter?</span>
+            <span class="reg-section__desc desktop-only">Secondary school students under 18 must be represented by a legal guardian.</span>
           </legend>
           <div class="reg-options">
-            <label class="check"><span class="check__box"><input class="check__input" type="radio" name="najomca" value="obyvatel" checked required></span><span class="check__text">Som obyvateľ/ka Trnavy starší/ia ako 18 rokov</span></label>
-            <label class="check"><span class="check__box"><input class="check__input" type="radio" name="najomca" value="zastupca" required></span><span class="check__text"><span class="desktop-only">Som zákonný zástupca študenta trnavskej strednej školy</span><span class="mobile-only">Som zákonný zástupca študenta SŠ</span></span></label>
+            <label class="check"><span class="check__box"><input class="check__input" type="radio" name="najomca" value="obyvatel" checked required></span><span class="check__text">I am a Trnava resident over 18</span></label>
+            <label class="check"><span class="check__box"><input class="check__input" type="radio" name="najomca" value="zastupca" required></span><span class="check__text"><span class="desktop-only">I am the legal guardian of a Trnava secondary school student</span><span class="mobile-only">I am the legal guardian of a secondary school student</span></span></label>
           </div>
         </fieldset>
 
         <hr class="reg-divider">
         <fieldset class="reg-section">
-          <legend class="reg-section__head"><span class="reg-section__title">Osobné údaje</span></legend>
+          <legend class="reg-section__head"><span class="reg-section__title">Personal details</span></legend>
           <div class="form-row">
             <div class="field">
-              <label class="field__label" for="r-meno">Meno <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="r-meno">First name <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="r-meno" name="meno" autocomplete="given-name" maxlength="60" required aria-describedby="r-meno-error">
               <p class="field__error" id="r-meno-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
             <div class="field">
-              <label class="field__label" for="r-priezvisko">Priezvisko <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="r-priezvisko">Last name <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="r-priezvisko" name="priezvisko" autocomplete="family-name" maxlength="60" required aria-describedby="r-priezvisko-error">
               <p class="field__error" id="r-priezvisko-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
           </div>
           <div class="form-row">
             <div class="field">
-              <label class="field__label" for="r-email">E-mail <span class="field__req" aria-hidden="true">*</span></label>
-              <input class="input" id="r-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vas@email.sk" required aria-describedby="r-email-error">
+              <label class="field__label" for="r-email">Email <span class="field__req" aria-hidden="true">*</span></label>
+              <input class="input" id="r-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required aria-describedby="r-email-error">
               <p class="field__error" id="r-email-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
             <div class="field">
-              <label class="field__label" for="r-telefon">Telefón <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="r-telefon">Phone <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="r-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="+421 900 000 000" required data-rule="phone" aria-describedby="r-telefon-error">
               <p class="field__error" id="r-telefon-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
           </div>
           <div class="form-row">
             <div class="field">
-              <label class="field__label" for="r-datum">Dátum narodenia <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="r-datum">Date of birth <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="r-datum" name="datum" autocomplete="bday" inputmode="numeric" placeholder="DD. MM. RRRR" required data-rule="date" aria-describedby="r-datum-error">
               <p class="field__error" id="r-datum-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
@@ -135,33 +137,33 @@
         <hr class="reg-divider">
         <fieldset class="reg-section">
           <legend class="reg-section__head">
-            <span class="reg-section__title">Adresa pobytu v Trnave</span>
-            <span class="reg-section__desc desktop-only">Prenájom je určený obyvateľom s trvalým alebo prechodným pobytom v Trnave.</span>
+            <span class="reg-section__title">Residential address in Trnava</span>
+            <span class="reg-section__desc desktop-only">The rental is intended for residents with permanent or temporary residence in Trnava.</span>
           </legend>
           <div class="form-row">
             <div class="field">
-              <label class="field__label" for="r-pobyt">Typ pobytu <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="r-pobyt">Residence type <span class="field__req" aria-hidden="true">*</span></label>
               <select class="select" id="r-pobyt" name="pobyt" required aria-describedby="r-pobyt-error">
-                <option value="">Vyberte možnosť</option>
-                <option value="trvaly">Trvalý pobyt</option>
-                <option value="prechodny">Prechodný pobyt</option>
+                <option value="">Select an option</option>
+                <option value="trvaly">Permanent residence</option>
+                <option value="prechodny">Temporary residence</option>
               </select>
               <p class="field__error" id="r-pobyt-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
             <div class="field">
-              <label class="field__label" for="r-ulica">Ulica a číslo <span class="field__req" aria-hidden="true">*</span></label>
-              <input class="input" id="r-ulica" name="ulica" autocomplete="address-line1" placeholder="Napr. Hlavná 1" maxlength="100" required aria-describedby="r-ulica-error">
+              <label class="field__label" for="r-ulica">Street and number <span class="field__req" aria-hidden="true">*</span></label>
+              <input class="input" id="r-ulica" name="ulica" autocomplete="address-line1" placeholder="e.g. Hlavná 1" maxlength="100" required aria-describedby="r-ulica-error">
               <p class="field__error" id="r-ulica-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
           </div>
           <div class="form-row">
             <div class="field">
-              <label class="field__label" for="r-psc">PSČ <span class="field__req" aria-hidden="true">*</span></label>
+              <label class="field__label" for="r-psc">Postcode <span class="field__req" aria-hidden="true">*</span></label>
               <input class="input" id="r-psc" name="psc" autocomplete="postal-code" inputmode="numeric" placeholder="917 01" required data-rule="postal" aria-describedby="r-psc-error">
               <p class="field__error" id="r-psc-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
             </div>
             <div class="field is-disabled desktop-only">
-              <label class="field__label" for="r-mesto">Mesto</label>
+              <label class="field__label" for="r-mesto">City</label>
               <input class="input" id="r-mesto" name="mesto" value="Trnava" autocomplete="address-level2" disabled>
             </div>
           </div>
@@ -169,21 +171,21 @@
 
         <hr class="reg-divider desktop-only">
         <fieldset class="reg-section desktop-only">
-          <legend class="reg-section__head"><span class="reg-section__title">Preferovaný typ bicykla</span></legend>
+          <legend class="reg-section__head"><span class="reg-section__title">Preferred bike type</span></legend>
           <div class="bike-options">
             <label class="bike-option is-selected">
               <span class="check__box"><input class="check__input" type="radio" name="typ" value="mestsky" checked></span>
-              <span class="bike-option__text"><span class="bike-option__name">Mestský</span><span class="bike-option__note">Štandardný</span></span>
+              <span class="bike-option__text"><span class="bike-option__name">City</span><span class="bike-option__note">Standard</span></span>
               <img class="icon" src="../assets/icons/bike.svg" alt="">
             </label>
             <label class="bike-option">
               <span class="check__box"><input class="check__input" type="radio" name="typ" value="juniorsky"></span>
-              <span class="bike-option__text"><span class="bike-option__name">Juniorský</span><span class="bike-option__note">Limitovaný počet</span></span>
+              <span class="bike-option__text"><span class="bike-option__name">Junior</span><span class="bike-option__note">Limited availability</span></span>
               <img class="icon" src="../assets/icons/bike.svg" alt="">
             </label>
             <label class="bike-option">
               <span class="check__box"><input class="check__input" type="radio" name="typ" value="seniorsky"></span>
-              <span class="bike-option__text"><span class="bike-option__name">Seniorský</span><span class="bike-option__note">Limitovaný počet</span></span>
+              <span class="bike-option__text"><span class="bike-option__name">Senior</span><span class="bike-option__note">Limited availability</span></span>
               <img class="icon" src="../assets/icons/bike.svg" alt="">
             </label>
           </div>
@@ -191,46 +193,46 @@
 
         <hr class="reg-divider">
         <fieldset class="reg-section">
-          <legend class="reg-section__head"><span class="reg-section__title">Súhlasy</span></legend>
+          <legend class="reg-section__head"><span class="reg-section__title">Consents</span></legend>
           <div class="field">
             <label class="check">
               <span class="check__box"><input class="check__input" id="r-vop" name="vop" type="checkbox" required aria-describedby="r-vop-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span>
-              <span class="check__text"><span class="desktop-only">Oboznámil/a som sa so <a href="podmienky.html">Všeobecnými obchodnými podmienkami</a>. *</span><span class="mobile-only">Oboznámil/a som sa so <a href="podmienky.html">VOP</a>. *</span></span>
+              <span class="check__text"><span class="desktop-only">I have read the <a href="podmienky.html">the General Terms and Conditions</a>. *</span><span class="mobile-only">I have read the <a href="podmienky.html">Terms and Conditions</a>. *</span></span>
             </label>
             <p class="field__error" id="r-vop-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
           </div>
           <div class="field">
             <label class="check">
               <span class="check__box"><input class="check__input" id="r-gdpr" name="gdpr" type="checkbox" required aria-describedby="r-gdpr-error"><span class="check__mark"><img class="icon" src="../assets/icons/check-white.svg" alt=""></span></span>
-              <span class="check__text">Súhlasím so spracovaním osobných údajov. *</span>
+              <span class="check__text">I agree to the processing of my personal data. *</span>
             </label>
             <p class="field__error" id="r-gdpr-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
           </div>
         </fieldset>
 
         <div class="reg-actions">
-          <a class="btn btn--outline reg-actions__back" href="katalog.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Späť</a>
-          <button class="btn" type="submit">Pokračovať na kontrolu<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
+          <a class="btn btn--outline reg-actions__back" href="katalog.html"><img class="icon" src="../assets/icons/arrow-left.svg" alt="">Back</a>
+          <button class="btn" type="submit">Continue to review<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></button>
         </div>
       </form>
 
-      <aside class="reg-aside" aria-label="Súhrn registrácie">
+      <aside class="reg-aside" aria-label="Registration summary">
         <div class="reg-aside__bike">
-          <p class="t-overline">Vybraný bicykel</p>
+          <p class="t-overline">Selected bike</p>
           <div class="reg-aside__bike-row">
-            <span class="reg-aside__thumb"><img src="../assets/photos/bike-city.jpg" width="1707" height="1740" alt="Vybraný bicykel" data-selected-photo></span>
-            <span class="reg-aside__bike-text"><span class="reg-aside__bike-name" data-selected-bike>Mestský bicykel</span><span class="reg-aside__bike-price">30 € / 365 dní</span></span>
+            <span class="reg-aside__thumb"><img src="../assets/photos/bike-city.jpg" width="1707" height="1740" alt="Selected bike" data-selected-photo></span>
+            <span class="reg-aside__bike-text"><span class="reg-aside__bike-name" data-selected-bike>City bike</span><span class="reg-aside__bike-price">€30 / 365 days</span></span>
           </div>
         </div>
         <div class="reg-aside__next">
-          <h2 class="reg-aside__title">Čo bude nasledovať</h2>
+          <h2 class="reg-aside__title">What happens next</h2>
           <ol class="reg-aside__steps list-reset">
-            <li><span class="reg-aside__num">1</span>Vašu žiadosť uložíme a potvrdenie pošleme e-mailom.</li>
-            <li><span class="reg-aside__num">2</span>Počkajte na inštrukcie – ozveme sa, keď bude bajk pripravený.</li>
-            <li><span class="reg-aside__num">3</span>Zmluvu podpíšete a 30 € zaplatíte priamo na mieste.</li>
+            <li><span class="reg-aside__num">1</span>We will save your application and email you a confirmation.</li>
+            <li><span class="reg-aside__num">2</span>Wait for instructions – we will contact you when the bike is ready.</li>
+            <li><span class="reg-aside__num">3</span>You will sign the contract and pay €30 in person.</li>
           </ol>
         </div>
-        <p class="reg-aside__privacy"><img class="icon" src="../assets/icons/shield-gray.svg" alt="">Vaše údaje spracúvame len na účely prenájmu. Podmienky ochrany osobných údajov.</p>
+        <p class="reg-aside__privacy"><img class="icon" src="../assets/icons/shield-gray.svg" alt="">We process your data only for rental purposes. Privacy policy.</p>
       </aside>
     </div>
   </div>
@@ -239,17 +241,17 @@
   <div class="container reg__state" data-view="success" hidden>
     <div class="state-card state-card--shadow" tabindex="-1" data-focus-target>
       <span class="state-card__icon state-card__icon--success"><img class="icon" src="../assets/icons/check-green.svg" alt=""></span>
-      <h1 class="state-card__title" id="odoslane-nadpis">Ďakujeme za záujem o Žltý bajk!</h1>
-      <p class="state-card__text">Vašu registráciu sme prijali a uložili. Potvrdenie sme poslali na jana.novakova@email.sk. Keď bude bajk pripravený, pošleme vám inštrukcie.</p>
+      <h1 class="state-card__title" id="odoslane-nadpis">Thank you for your interest in the Yellow Bike!</h1>
+      <p class="state-card__text">We have received and saved your registration. A confirmation was sent to jana.novakova@email.sk. We will send instructions when the bike is ready.</p>
       <dl class="state-card__summary">
-        <div class="state-card__row"><dt>Číslo žiadosti</dt><dd>[Z-2026-0001]</dd></div>
-        <div class="state-card__row"><dt>Typ bicykla</dt><dd>Mestský bicykel</dd></div>
-        <div class="state-card__row"><dt>Dátum odoslania</dt><dd>18. 10. 2026</dd></div>
-        <div class="state-card__row"><dt>Stav</dt><dd><span class="badge badge--neutral">Čaká na spracovanie</span></dd></div>
+        <div class="state-card__row"><dt>Application number</dt><dd>[Z-2026-0001]</dd></div>
+        <div class="state-card__row"><dt>Bike type</dt><dd>City bike</dd></div>
+        <div class="state-card__row"><dt>Submission date</dt><dd>18. 10. 2026</dd></div>
+        <div class="state-card__row"><dt>Status</dt><dd><span class="badge badge--neutral">Awaiting processing</span></dd></div>
       </dl>
       <div class="state-card__actions">
-        <a class="btn" href="registracia.html">Vytvoriť účet a sledovať žiadosť<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
-        <a class="btn btn--outline" href="../index.html">Späť na úvod</a>
+        <a class="btn" href="registracia.html">Create an account and track your application<img class="icon" src="../assets/icons/arrow-right.svg" alt=""></a>
+        <a class="btn btn--outline" href="../index.html">Back to home</a>
       </div>
     </div>
   </div>
@@ -258,22 +260,22 @@
   <div class="container reg__state" hidden>
     <div class="state-card">
       <span class="state-card__icon state-card__icon--warning"><img class="icon" src="../assets/icons/clock-orange.svg" alt=""></span>
-      <h1 class="state-card__title" id="pozastavene-nadpis">Registrácia je dočasne pozastavená</h1>
-      <p class="state-card__text">Ďakujeme za záujem o Žltý bajk. V súčasnosti je pre enormný záujem registrácia dočasne pozastavená.</p>
+      <h1 class="state-card__title" id="pozastavene-nadpis">Registration is temporarily suspended</h1>
+      <p class="state-card__text">Thank you for your interest in the Yellow Bike. Due to exceptionally high demand, registration is temporarily suspended.</p>
       <form class="notify" data-validate novalidate aria-labelledby="notify-nadpis">
-        <p class="notify__title" id="notify-nadpis">Dáme vám vedieť, keď registráciu obnovíme [návrh funkcie]</p>
+        <p class="notify__title" id="notify-nadpis">We will let you know when registration reopens [proposed feature]</p>
         <div class="notify__row">
           <div class="field notify__field">
-            <label class="field__label" for="n-email">E-mail <span class="field__req" aria-hidden="true">*</span></label>
-            <input class="input" id="n-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vas@email.sk" required aria-describedby="n-email-error">
+            <label class="field__label" for="n-email">Email <span class="field__req" aria-hidden="true">*</span></label>
+            <input class="input" id="n-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required aria-describedby="n-email-error">
             <p class="field__error" id="n-email-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
           </div>
-          <button class="btn btn--m btn--dark" type="submit">Upozorniť ma</button>
+          <button class="btn btn--m btn--dark" type="submit">Notify me</button>
         </div>
       </form>
       <div class="state-card__actions">
-        <a class="btn btn--outline" href="../index.html#caste-otazky">Časté otázky</a>
-        <a class="btn btn--text" href="../index.html#kontakt"><img class="icon" src="../assets/icons/email.svg" alt="">Kontaktovať nás</a>
+        <a class="btn btn--outline" href="../index.html#caste-otazky">FAQ</a>
+        <a class="btn btn--text" href="../index.html#kontakt"><img class="icon" src="../assets/icons/email.svg" alt="">Contact us</a>
       </div>
     </div>
   </div>
@@ -283,40 +285,40 @@
     <div class="site-footer__cols">
       <div class="site-footer__brand">
         <a class="logo" href="../index.html">
-          <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+          <img src="../assets/logo/logo-dark.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
         </a>
-        <p class="site-footer__about">Komfortný mestský bicykel na dlhodobý prenájom pre obyvateľov mesta Trnava a študentov trnavských stredných škôl.</p>
+        <p class="site-footer__about">A comfortable city bike for long-term rental by Trnava residents and students of Trnava secondary schools.</p>
       </div>
       <nav class="site-footer__col" aria-labelledby="pata-projekt">
-        <h2 class="site-footer__heading" id="pata-projekt">Projekt</h2>
+        <h2 class="site-footer__heading" id="pata-projekt">Project</h2>
         <ul class="site-footer__list">
-          <li><a href="../index.html#ako-to-funguje">Ako to funguje</a></li>
-          <li><a href="katalog.html">Bicykle</a></li>
-          <li><a href="../index.html#cennik">Cenník</a></li>
-          <li><a href="../index.html#caste-otazky">Časté otázky</a></li>
-          <li><a href="podmienky.html">Všeobecné obchodné podmienky</a></li>
+          <li><a href="../index.html#ako-to-funguje">How it works</a></li>
+          <li><a href="katalog.html">Bikes</a></li>
+          <li><a href="../index.html#cennik">Pricing</a></li>
+          <li><a href="../index.html#caste-otazky">FAQ</a></li>
+          <li><a href="podmienky.html">General Terms and Conditions</a></li>
         </ul>
       </nav>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Kontakt</h2>
+        <h2 class="site-footer__heading">Contact</h2>
         <address class="site-footer__list">
           <a href="mailto:bajkujvmeste@trnava.sk">bajkujvmeste@trnava.sk</a>
-          <span>Mesto Trnava</span>
+          <span>City of Trnava</span>
           <span>Hlavná ulica 1</span>
           <span>917 71 Trnava</span>
         </address>
       </div>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Sociálne siete</h2>
+        <h2 class="site-footer__heading">Social media</h2>
         <ul class="site-footer__list">
-          <li>[Facebook – odkaz doplniť]</li>
-          <li>[Instagram – odkaz doplniť]</li>
+          <li>[Facebook – link to be added]</li>
+          <li>[Instagram – link to be added]</li>
         </ul>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">Copyright © 2003 - 2026 Mesto Trnava. Všetky práva vyhradené.</p>
-      <p>Podmienky ochrany osobných údajov</p>
+      <p class="site-footer__copy">Copyright © 2003–2026 City of Trnava. All rights reserved.</p>
+      <p>Privacy policy</p>
     </div>
   </div>
 </footer>

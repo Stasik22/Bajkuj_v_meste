@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Môj prenájom – Bajkuj v meste</title>
-  <meta name="description" content="Aktívny prenájom Žltého bajku: zostávajúce dni, stav zámku, predĺženie a ukončenie prenájmu.">
+  <title>My rental – Bajkuj v meste</title>
+  <meta name="description" content="Active Yellow Bike rental: days remaining, lock status, rental extension and termination.">
   <link rel="icon" href="../assets/logo/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/i18n.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/pages/account.css">
   <link rel="stylesheet" href="../css/pages/flow.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/state.js" defer></script>
@@ -22,18 +24,18 @@
 </head>
 <body data-auth="required">
 <div class="app app--flow">
-  <aside class="sidebar" aria-label="Môj účet">
+  <aside class="sidebar" aria-label="My account">
   <a class="logo" href="../index.html">
-  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Žltý bajk · Trnava, úvodná stránka">
+  <img src="../assets/logo/logo-light.svg" width="212" height="68" alt="Bajkuj v meste – Yellow Bike · Trnava, home page">
 </a>
-  <nav aria-label="Navigácia účtu">
+  <nav aria-label="Account navigation">
     <ul class="sidebar__menu">
-      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Prehľad</a></li>
-      <li><a class="menu-item is-active" href="prenajmy.html"><img class="icon" src="../assets/icons/bike.svg" alt="">Moje prenájmy</a></li>
-      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Platby<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Dokumenty</a></li>
-      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifikácie<span class="count">2</span></a></li>
-      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profil</a></li>
+      <li><a class="menu-item" href="prehlad.html"><img class="icon" src="../assets/icons/dashboard-gray.svg" alt="">Overview</a></li>
+      <li><a class="menu-item is-active" href="prenajmy.html"><img class="icon" src="../assets/icons/bike.svg" alt="">My rentals</a></li>
+      <li><a class="menu-item" href="platby.html"><img class="icon" src="../assets/icons/pay-euro-gray.svg" alt="">Payments<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="dokumenty.html"><img class="icon" src="../assets/icons/document-gray.svg" alt="">Documents</a></li>
+      <li><a class="menu-item" href="notifikacie.html"><img class="icon" src="../assets/icons/notification-gray.svg" alt="">Notifications<span class="count">2</span></a></li>
+      <li><a class="menu-item" href="profil.html"><img class="icon" src="../assets/icons/user-gray.svg" alt="">Profile</a></li>
     </ul>
   </nav>
   <div class="sidebar__user">
@@ -42,19 +44,19 @@
       <span class="sidebar__user-name">Jana Nováková</span>
       <span class="sidebar__user-mail">jana.novakova@email.sk</span>
     </div>
-    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Odhlásiť sa"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
+    <a class="sidebar__logout" href="prihlasenie.html" aria-label="Log out"><img class="icon" src="../assets/icons/logout.svg" alt=""></a>
   </div>
 </aside>
   <div class="app__main">
     <header class="app-topbar">
-  <h1 class="app-topbar__title">Môj prenájom</h1>
-  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifikácie"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
-  <a class="avatar avatar--m" href="profil.html" aria-label="Môj profil">JN</a>
+  <h1 class="app-topbar__title">My rental</h1>
+  <a class="icon-btn app-topbar__bell" href="notifikacie.html" aria-label="Notifications"><img class="icon" src="../assets/icons/notification.svg" alt=""></a>
+  <a class="avatar avatar--m" href="profil.html" aria-label="My profile">JN</a>
 </header>
     <div class="flow-header">
-  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Späť"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
-  <p class="flow-header__title" data-screen-title>Môj prenájom</p>
-  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Zavrieť a prejsť na prehľad"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
+  <button class="icon-btn icon-btn--text flow-header__btn" type="button" data-back-step aria-label="Back"><img class="icon" src="../assets/icons/arrow-left.svg" alt=""></button>
+  <p class="flow-header__title" data-screen-title>My rental</p>
+  <a class="icon-btn icon-btn--text flow-header__btn" href="prehlad.html" aria-label="Close and go to overview"><img class="icon" src="../assets/icons/close.svg" alt=""></a>
 </div>
     <main id="obsah" class="app__content flow" data-steps data-back="prenajmy.html" data-start="detail">
 
@@ -62,78 +64,78 @@
       <div class="flow-step" data-step="detail">
 
         <div class="rental-hero">
-          <span class="badge badge--info">Aktívny prenájom</span>
+          <span class="badge badge--info">Active rental</span>
           <div class="rental-hero__row">
             <div class="ring" aria-hidden="true">
               <svg viewBox="0 0 88 88"><circle class="ring__track" cx="44" cy="44" r="40"/><circle class="ring__value" cx="44" cy="44" r="40" stroke-dasharray="222.4 251.3"/></svg>
               <span class="ring__icon"><img class="icon" src="../assets/icons/clock-white.svg" alt=""></span>
             </div>
-            <p><span class="rental-hero__num">323</span> <span class="rental-hero__unit">dní zostáva</span></p>
+            <p><span class="rental-hero__num">323</span> <span class="rental-hero__unit">days remaining</span></p>
           </div>
-          <p class="rental-hero__meta">Prenájom platí do 30. 09. 2027.</p>
+          <p class="rental-hero__meta">The rental is valid until 30 Sep 2027.</p>
         </div>
 
         <div class="bike-card-box">
           <div class="bike-summary">
-            <img class="photo-slot" src="../assets/photos/bike-city.jpg" width="1707" height="1740" loading="lazy" alt="Žltý bajk">
+            <img class="photo-slot" src="../assets/photos/bike-city.jpg" width="1707" height="1740" loading="lazy" alt="Yellow Bike">
             <div class="bike-summary__text">
-              <p class="bike-summary__title">Bajk č. 0009</p>
-              <p class="bike-summary__sub">Mestský bicykel</p>
-              <span class="badge badge--neutral">Zamknutý</span>
+              <p class="bike-summary__title">Bike No. 0009</p>
+              <p class="bike-summary__sub">City bike</p>
+              <span class="badge badge--neutral">Locked</span>
             </div>
           </div>
-          <p class="bike-summary__place"><img class="icon" src="../assets/icons/location-pin-gray.svg" alt="">[adresa, kde je bajk zamknutý]</p>
+          <p class="bike-summary__place"><img class="icon" src="../assets/icons/location-pin-gray.svg" alt="">[Address where the bike is locked]</p>
         </div>
 
         <dl class="kv kv--box">
           <div class="kv__row">
-            <dt class="kv__key">Začiatok</dt>
+            <dt class="kv__key">Start</dt>
             <dd class="kv__value">01. 10. 2026</dd>
           </div>
           <div class="kv__row" data-handover hidden>
-            <dt class="kv__key">Prevzatý</dt>
+            <dt class="kv__key">Collected</dt>
             <dd class="kv__value">—</dd>
           </div>
           <div class="kv__row">
-            <dt class="kv__key">Koniec</dt>
+            <dt class="kv__key">End</dt>
             <dd class="kv__value">30. 09. 2027</dd>
           </div>
           <div class="kv__row">
-            <dt class="kv__key">Nájomné</dt>
-            <dd class="kv__value">30 € / 365 dní</dd>
+            <dt class="kv__key">Rent</dt>
+            <dd class="kv__value">€30 / 365 days</dd>
           </div>
           <div class="kv__row">
-            <dt class="kv__key">Platba</dt>
-            <dd class="kv__value">Zaplatené</dd>
+            <dt class="kv__key">Payment</dt>
+            <dd class="kv__value">Paid</dd>
           </div>
         </dl>
 
         <div class="flow-actions">
           <div class="btn-pair">
-            <a class="btn" href="odomknutie.html"><img class="icon" src="../assets/icons/unlock.svg" alt="">Odomknúť</a>
-            <button class="btn" type="button" disabled><img class="icon" src="../assets/icons/lock-gray-lighter.svg" alt="">Zamknúť</button>
+            <a class="btn" href="odomknutie.html"><img class="icon" src="../assets/icons/unlock.svg" alt="">Unlock</a>
+            <button class="btn" type="button" disabled><img class="icon" src="../assets/icons/lock-gray-lighter.svg" alt="">Lock</button>
           </div>
-          <a class="btn btn--outline" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Nahlásiť problém</a>
-          <button class="btn btn--text" type="button" data-go="end">Ukončiť prenájom</button>
+          <a class="btn btn--outline" href="mailto:bajkujvmeste@trnava.sk"><img class="icon" src="../assets/icons/warning.svg" alt="">Report a problem</a>
+          <button class="btn btn--text" type="button" data-go="end">End rental</button>
         </div>
       </div>
 
       <!-- Ukončenie (potvrdenie) -->
-      <section class="flow-step" data-step="end" data-header-title="Ukončiť prenájom" aria-labelledby="mp-end-title" hidden>
+      <section class="flow-step" data-step="end" data-header-title="End rental" aria-labelledby="mp-end-title" hidden>
         <form class="flow-step__form" data-validate novalidate data-async aria-labelledby="mp-end-title">
           <div class="result">
             <span class="result__icon result__icon--warning"><img class="icon" src="../assets/icons/warning-orange.svg" alt=""></span>
-            <h2 class="result__title" id="mp-end-title">Ukončiť prenájom skôr?</h2>
-            <p class="result__text">Bajk môžete vrátiť aj skôr – stačí požiadať o jeho vrátenie a uviesť dôvod. Proces vrátenia si dohodneme.</p>
+            <h2 class="result__title" id="mp-end-title">End the rental early?</h2>
+            <p class="result__text">You can return the bike early – simply request its return and provide a reason. We will agree on the return process.</p>
           </div>
           <div class="field">
-            <label class="field__label" for="mp-dovod">Dôvod predčasného vrátenia <span class="field__req" aria-hidden="true">*</span></label>
-            <select class="select" id="mp-dovod" name="dovod" required aria-describedby="mp-dovod-error"> <option value="">Vyberte dôvod</option> <option value="[Dôvod 1 – doplniť]">[Dôvod 1 – doplniť]</option><option value="[Dôvod 2 – doplniť]">[Dôvod 2 – doplniť]</option><option value="[Dôvod 3 – doplniť]">[Dôvod 3 – doplniť]</option></select>
+            <label class="field__label" for="mp-dovod">Reason for early return <span class="field__req" aria-hidden="true">*</span></label>
+            <select class="select" id="mp-dovod" name="dovod" required aria-describedby="mp-dovod-error"> <option value="">Select a reason</option> <option value="[Dôvod 1 – doplniť]">[Reason 1 – to be added]</option><option value="[Dôvod 2 – doplniť]">[Reason 2 – to be added]</option><option value="[Dôvod 3 – doplniť]">[Reason 3 – to be added]</option></select>
             <p class="field__error" id="mp-dovod-error" hidden><img class="icon" src="../assets/icons/error-red.svg" alt=""><span data-error-text></span></p>
           </div>
           <div class="flow-actions">
-            <button class="btn btn--danger" type="submit">Požiadať o ukončenie</button>
-            <button class="btn btn--text" type="button" data-back-step>Späť</button>
+            <button class="btn btn--danger" type="submit">Request termination</button>
+            <button class="btn btn--text" type="button" data-back-step>Back</button>
           </div>
         </form>
       </section>
